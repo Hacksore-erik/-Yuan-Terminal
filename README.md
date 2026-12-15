@@ -1,13 +1,14 @@
-# СЦЕНА — Teleprompter
+# СЦЕНА — Телесуфлёр
 
-A simple Russian-language teleprompter PWA for iPhone and iPad.
+Розовый минималистичный PWA-суфлёр для iPhone и iPad.
 
-- Single vertical bottom-to-top scrolling mode
-- Speed range 40–300 words per minute
-- Adjustable font size, text width and line spacing
-- Script editor, autosave, saved scripts, TXT import/export
-- Countdown, pause/resume, reset, progress and keyboard controls
-- Optional mirror modes and screen wake lock
-- Offline app shell via service worker
+- Понятный сценарий работы: написать текст → настроить → запустить.
+- Большая основная кнопка запуска и понятные подписи действий.
+- Режим чтения с закреплёнными кнопками паузы и изменения скорости.
+- Только вертикальное движение снизу вверх, 40–300 слов/мин.
+- Настройка размера и ширины текста, интервала строк и зеркального отображения.
+- Автосохранение, несколько сценариев, импорт и экспорт TXT.
+- Обратный отсчёт, прогресс, клавиатурное управление и Wake Lock.
+- Офлайн-оболочка через Service Worker.
 
 GitHub Pages: deploy from main branch, root folder.

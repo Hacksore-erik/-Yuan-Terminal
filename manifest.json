@@ -1,1 +1,19 @@
-{"name":"Yuan Terminal","short_name":"YuanTerm","start_url":"./","display":"standalone","background_color":"#f4f6fa","theme_color":"#f5f7fb","description":"Курс CNY/RUB, вечный фьючерс CNYRUBF, базис и фандинг Московской биржи","icons":[]}
+{
+  "name": "Yuan Terminal — Market Monitor",
+  "short_name": "Yuan",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081321",
+  "theme_color": "#081321",
+  "description": "Мониторинг CNY/RUB, фьючерса CNYRUBF, фандинга и акций Московской биржи",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

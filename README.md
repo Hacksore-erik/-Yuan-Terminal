@@ -1,18 +1,17 @@
-# Yuan Terminal
+# CUE — Teleprompter Studio
 
-Светлый мобильный PWA-терминал для CNY/RUB.
+Mobile-first teleprompter PWA for iPhone and iPad.
 
-## Источники данных MOEX ISS
-- Спот `CNYRUB_TOM`: `engines/currency/markets/selt/.../marketdata`.
-- Вечный фьючерс `CNYRUBF`: `engines/futures/markets/forts/.../marketdata`.
-- Фандинг: последнее доступное значение `SWAPRATE` из истории торгов `CNYRUBF`.
-- Обновление выполняется каждые 30 секунд; API-ответы обрабатываются непосредственно в браузере.
+Features:
+- Script editor with local autosave
+- Saved scripts stored on the device
+- Import and export plain text files
+- Vertical upward scroll and horizontal right-to-left ticker
+- Adjustable speed, font size, text width and line spacing
+- Horizontal and vertical mirror modes
+- Countdown, pause/resume, reset and progress
+- Full-screen mode and optional Screen Wake Lock
+- Keyboard shortcuts: Space, Escape, Arrow Up and Arrow Down
+- Installable PWA with offline app shell
 
-Фандинг MOEX для CNYRUBF публикуется в рублях без учёта лота; для оценки на один контракт значение умножается на лот 1 000 CNY. Значение из итогов торгов может быть последним рассчитанным, а не текущим внутридневным индикативным значением.
-
-## Публикация
-GitHub → Settings → Pages → Build and deployment → Deploy from a branch → main → /(root) → Save.
-
-На iPhone откройте сайт в Safari → Поделиться → На экран «Домой».
-
-Важно: MOEX ISS может отдавать задержанные данные; доступность реального времени зависит от прав/подписки. Проверяйте котировки в торговом терминале перед сделкой. Это аналитический интерфейс, не торговая система и не инвестиционная рекомендация.
+Deploy: enable GitHub Pages from main branch, root folder.

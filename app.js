@@ -69,7 +69,7 @@ async function loadMarket(market,reset=true){
  }finally{state.loadingMarkets[market]=false}
 }
 function setIndexQuote(value,change){
- const v=Number(value),c=Number(change),valueEl=$('imoexValue'),changeEl=$('imoexChange'),overviewValue=$('overviewIndexValue'),overviewChange=$('overviewIndexChange');
+ const v=Number(value),c=(change===null||change===undefined||change==='')?NaN:Number(change),valueEl=$('imoexValue'),changeEl=$('imoexChange'),overviewValue=$('overviewIndexValue'),overviewChange=$('overviewIndexChange');
  const display=Number.isFinite(v)&&v>0?fmt(v,1):'—',changeText=Number.isFinite(c)?pct(c):'Изменение н/д';
  if(valueEl)valueEl.textContent=display;
  if(overviewValue)overviewValue.textContent=display;

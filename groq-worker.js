@@ -5,7 +5,7 @@ function cors(origin) {
   return {
     "Access-Control-Allow-Origin": allowed,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Vary": "Origin"
   };
 }
@@ -25,6 +25,7 @@ export default {
       return json({ ok: true, mode: "test", model: MODEL }, 200, origin);
     }
     if (request.method !== "POST" || url.pathname !== "/analyze") return json({ error: "Not found" }, 404, origin);
+    if (!env.TEST_ACCESS_TOKEN || request.headers.get("Authorization") !== "Bearer " + env.TEST_ACCESS_TOKEN) return json({ error: "Test access token is missing or invalid" }, 401, origin);
     if (!env.GROQ_API_KEY) return json({ error: "GROQ_API_KEY secret is not configured" }, 503, origin);
     let input;
     try { input = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, origin); }

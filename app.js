@@ -175,7 +175,7 @@ async function loadLeaderUniverse(){
   const securities=[],marketdata=[];
   let offset=0,pageSize=1000;
   while(offset<10000){
-   const url=API+'/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE,SECTYPE,STATUS&marketdata.columns=SECID,LAST,LASTCHANGEPRCNT,VALTODAY,VOLTODAY,TRADEDATE,UPDATETIME,TIME,MARKETPRICE&limit='+pageSize+'&start='+offset;
+   const url=API+'/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE,SECTYPE,STATUS&marketdata.columns=SECID,LAST,LASTCHANGEPRCNT,LASTTOPREVPRICE,VALTODAY,VOLTODAY,TRADEDATE,UPDATETIME,TIME,MARKETPRICE&limit='+pageSize+'&start='+offset;
    const j=await getJSON(url,18000);
    const sec=tableRows(j.securities),md=tableRows(j.marketdata);
    if(!sec.length)break;
@@ -189,7 +189,7 @@ async function loadLeaderUniverse(){
    const md=mdMap.get(String(sec.SECID));
    if(!md)return null;
    const price=md.LAST===null||md.LAST===undefined||md.LAST===''?null:Number(md.LAST);
-   const change=md.LASTCHANGEPRCNT===null||md.LASTCHANGEPRCNT===undefined||md.LASTCHANGEPRCNT===''?null:Number(md.LASTCHANGEPRCNT);
+   const change=md.LASTTOPREVPRICE===null||md.LASTTOPREVPRICE===undefined||md.LASTTOPREVPRICE===''?null:Number(md.LASTTOPREVPRICE);
    const turnover=Number(md.VALTODAY)||0,volume=Number(md.VOLTODAY)||0;
    if(!Number.isFinite(price)||price<=0||!Number.isFinite(change)||turnover<=0||volume<=0)return null;
    return{...sec,...md,BOARDID:'TQBR',price,change,turnover,volumeToday:volume};

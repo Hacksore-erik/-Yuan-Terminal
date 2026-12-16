@@ -10,7 +10,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s||'').toLocaleLowerCase('ru-RU').replace(/ё/g,'е');
 function dateOf(v){if(!v)return null;let d=new Date(v);if(!Number.isNaN(+d))return d;let m=String(v).match(/^(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);return m?new Date(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0),+(m[6]||0)):null}
 function clean(v){let e=document.createElement('div');e.innerHTML=String(v||'');return(e.textContent||'').replace(/\s+/g,' ').replace(/\bДалее\b\s*$/i,'').trim().slice(0,1000)}
-function makeSummary(v,title){const s=clean(v);if(!s)return 'Краткое описание не предоставлено источником. Открой оригинал, чтобы прочитать подробности.';const t=s.replace(/^[\s"'«“]+|[\s"'»”]+$/g,'').replace(/\s*Подробнее\s*$/i,'').trim();return t.length>520?t.slice(0,517).replace(/[\s,;:—-]+$/,'')+'…':t}
+function makeSummary(v,title){const s=clean(v);if(!s)return '';const t=s.replace(/^[\s"'«“]+|[\s"'»”]+$/g,'').replace(/\s*Подробнее\s*$/i,'').trim();return t.length>520?t.slice(0,517).replace(/[\s,;:—-]+$/,'')+'…':t}
 function todayStartMoscow(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const o=Object.fromEntries(p.map(x=>[x.type,x.value]));return Date.UTC(+o.year,+o.month-1,+o.day)-3*3600000}
 function detectCompanies(t){const s=norm(t),found=[];for(const a of aliases){const n=norm(a.value);if(n.length<3)continue;const re=new RegExp('(^|[^a-zа-я0-9])'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-zа-я0-9]|$)','i');if(re.test(s)&&!found.some(x=>x.ticker===a.ticker))found.push({ticker:a.ticker,name:a.name})}return found}
 function make(feed,x,i){const title=clean(x.title)||'Без заголовка',url=/^https?:\/\//i.test(String(x.link||x.url||''))?String(x.link||x.url):(feed.key==='finam'?'https://www.finam.ru/analysis/conews/':'https://smart-lab.ru/allnews/');const description=makeSummary(x.description||x.content||'',title);return{id:feed.key+'-'+(x.id||url||i),title,description,url,date:dateOf(x.pubDate||x.date||x.published),source:feed.id,companies:detectCompanies(title+' '+description)}}
@@ -48,13 +48,13 @@ function render(){
  $('newsFeed').innerHTML=list.slice(0,visible).map((x,i)=>{
   const a=x.analysis,co=x.companies.slice(0,3);
   const tags=co.map(c=>'<span class="news-company-tag"><b>'+esc(c.ticker)+'</b> '+esc(c.name)+'</span>').join('');
-  const summary=x.description&&x.description.length>12?x.description:'Описание от источника отсутствует. Открой оригинал публикации для подробностей.';
+  const summary=x.description&&x.description.length>12?'<p class="story-summary">'+esc(x.description)+'</p>':'';
   return '<article class="story-card '+a.tone+(i===0?' lead-story':'')+'">'+
    '<div class="story-topline"><div class="story-meta"><span class="story-time">'+fmt(x.date)+' МСК</span><span class="meta-separator">·</span><span class="story-source">'+esc(x.source)+'</span></div><span class="story-signal '+a.tone+'"><i></i>'+a.label+'</span></div>'+
    '<h3 class="story-title">'+esc(x.title)+'</h3>'+
-   '<p class="story-summary">'+esc(summary)+'</p>'+
+   summary+
    '<div class="story-footer"><div class="story-companies">'+(tags||'<span class="company-unmatched">Эмитент не определён</span>')+'</div><a class="story-open" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Открыть источник <span>↗</span></a></div>'+
-   '<div class="story-impact"><div class="impact-mark">↗</div><div class="impact-copy"><small>КОНТЕКСТ ДЛЯ ИНВЕСТОРА · '+esc(a.category)+'</small><p>'+esc(a.impact)+'</p></div><div class="impact-score"><b>'+a.importance+'<small>/5</small></b><span>важность</span></div></div>'+
+   (a.confidence>25?'<div class="story-impact-line '+a.tone+'"><span class="impact-dot"></span><b>Влияние: '+(a.importance>=4?'высокое':a.importance>=3?'среднее':'низкое')+'</b><span>·</span><span>'+esc(a.category)+'</span><span class="impact-disclaimer">Предварительная оценка</span></div>':'')+
   '</article>';
  }).join('');
 }

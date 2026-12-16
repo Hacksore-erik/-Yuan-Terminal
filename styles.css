@@ -818,3 +818,17 @@ button,input,select,textarea{max-width:100%}
  .overview-action{min-height:39px;padding:9px 5px;font-size:9px}
  .overview-action.primary{margin-left:0;grid-column:1/-1}
 }
+
+
+/* v74 · Market overview blue accent to match Yuan Terminal */
+.overview-dashboard{background:linear-gradient(145deg,#fff 0%,#f8fbff 55%,#f2f7ff 100%)}
+.overview-dashboard:before{background:radial-gradient(circle,rgba(63,126,218,.12),rgba(63,126,218,0) 70%)}
+.overview-kicker{color:#3976c9}
+.overview-kicker:before{background:#4b88dc;box-shadow:0 0 0 4px rgba(75,136,220,.13)}
+.overview-updated{border-color:#e2ebf7;color:#71849e}
+.overview-card:hover{border-color:#d6e4f6}
+.index-card{background:linear-gradient(135deg,#fff 0%,#f7faff 100%);border-color:#e2ebf7}
+.index-chip{background:#eaf2ff;color:#326fc5}
+.overview-action:hover{border-color:#b9d1f2;background:#f5f9ff;color:#326fc5}
+.overview-action.primary{background:#3978cf;border-color:#3978cf;box-shadow:0 5px 12px rgba(57,120,207,.18)}
+.overview-action.primary:hover{background:#2868bd;border-color:#2868bd;color:#fff}

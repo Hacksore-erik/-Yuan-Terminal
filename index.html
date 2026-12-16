@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10151d"><meta name="description" content="Сканер инвестиционных идей российского рынка Московской биржи">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
+<link rel="preconnect" href="https://iss.moex.com"><link rel="stylesheet" href="./styles.css">
+<title>IDEA SCANNER — Московская биржа</title></head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#"><span class="brand-mark">I<span>·</span></span><span><b>IDEA SCANNER</b><small>MOEX MARKET INTELLIGENCE</small></span></a>
+<div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+<nav class="side-nav">
+<button class="nav-item active" data-view="overview"><i>◫</i><span>Обзор рынка</span></button>
+<button class="nav-item" data-view="shares"><i>↗</i><span>Акции</span><em id="sharesCount">—</em></button>
+<button class="nav-item" data-view="bonds"><i>▤</i><span>Облигации</span></button>
+<button class="nav-item" data-view="futures"><i>⌁</i><span>Фьючерсы</span></button>
+<button class="nav-item" data-view="scanner"><i>⌕</i><span>Сканер сигналов</span><span class="nav-dot"></span></button>
+<button class="nav-item" data-view="watchlist"><i>☆</i><span>Избранное</span><em id="watchCount">0</em></button>
+</nav>
+<div class="side-bottom"><div class="connection"><span class="pulse" id="connectionDot"></span><span><b id="connectionText">Подключение к MOEX</b><small>MOEX ISS · публичные данные</small></span></div><div class="side-foot">IDEA SCANNER <span>v1.0</span><br><small>Не является индивидуальной инвестиционной рекомендацией</small></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="top-left"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">РОССИЙСКИЙ РЫНОК <span>/</span> <b id="pageName">Обзор рынка</b></div></div><div class="top-actions"><div class="market-status"><span class="pulse"></span> <span id="marketStatus">Данные MOEX</span></div><button class="icon-btn" id="refreshBtn" title="Обновить данные">↻</button><div class="avatar">IS</div></div></header>
+<div class="content">
+<section class="welcome"><div><div class="eyebrow">СРЕДА АНАЛИТИКИ · МОСКОВСКАЯ БИРЖА</div><h1 id="welcomeTitle">Рынок под наблюдением<span>.</span></h1><p id="welcomeText">Находите рыночные ситуации, проверяйте сигналы и формируйте собственные инвестиционные идеи.</p></div><div class="welcome-date"><span>ТОРГОВАЯ ПЛОЩАДКА</span><b>MOEX · РФ</b><small id="updatedAt">Ожидание данных…</small></div></section>
+<section class="stats-grid" id="statsGrid">
+<div class="stat-card"><div class="stat-top"><span>ИНДЕКС МОСБИРЖИ</span><i>↗</i></div><div class="stat-value" id="imoexValue">—</div><div class="stat-bottom"><span id="imoexChange">Загрузка</span><small>IMOEX</small></div></div>
+<div class="stat-card"><div class="stat-top"><span>АКЦИИ В СКАНЕРЕ</span><i>◈</i></div><div class="stat-value" id="universeCount">—</div><div class="stat-bottom"><span>Основной режим торгов</span><small>TQBR</small></div></div>
+<div class="stat-card"><div class="stat-top"><span>ПОЗИТИВНЫЕ СИГНАЛЫ</span><i>⌁</i></div><div class="stat-value" id="bullCount">—</div><div class="stat-bottom"><span>Требуют проверки</span><small>ТЕХНИКА</small></div></div>
+<div class="stat-card"><div class="stat-top"><span>В ИЗБРАННОМ</span><i>☆</i></div><div class="stat-value" id="favCount">0</div><div class="stat-bottom"><span>Ваш список наблюдения</span><small>LOCAL</small></div></div>
+</section>
+<section class="toolbar"><div class="tabs" id="marketTabs"><button class="tab active" data-market="shares">Акции</button><button class="tab" data-market="bonds">Облигации</button><button class="tab" data-market="futures">Фьючерсы</button></div><div class="toolbar-right"><div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Тикер или название…" autocomplete="off"></div><button class="filter-btn" id="filterBtn">☷ <span>Фильтры</span></button></div></section>
+<section class="filter-panel hidden" id="filterPanel"><label>Изменение за день<select id="changeFilter"><option value="all">Любое</option><option value="up">Только рост</option><option value="down">Только снижение</option><option value="volatile">Движение от 2%</option></select></label><label>Сортировка<select id="sortSelect"><option value="turnover">По обороту</option><option value="change">По изменению</option><option value="name">По названию</option><option value="price">По цене</option></select></label><label>Показать<select id="limitSelect"><option>25</option><option>50</option><option>100</option></select></label><button class="clear-btn" id="clearFilters">Сбросить</button></section>
+<section class="market-layout"><div class="panel market-panel"><div class="panel-heading"><div><h2 id="tableTitle">Лидеры рынка</h2><p id="tableSubtitle">Акции основного режима торгов · TQBR</p></div><div class="live-label"><span class="pulse"></span> MOEX ISS</div></div><div class="table-wrap"><table><thead><tr><th>ИНСТРУМЕНТ</th><th>ПОСЛЕДНЯЯ ЦЕНА</th><th>ИЗМЕНЕНИЕ</th><th>МИНИ-ГРАФИК</th><th>ОБОРОТ</th><th></th></tr></thead><tbody id="marketBody"><tr><td colspan="6"><div class="loading"><span class="spinner"></span> Загружаем инструменты Московской биржи…</div></td></tr></tbody></table></div><div class="table-footer"><span id="rowsInfo">Ожидание ответа MOEX ISS</span><button id="loadMore" class="text-btn">Показать ещё ↓</button></div></div>
+<aside class="right-column"><div class="panel movers-panel"><div class="panel-heading"><div><h2>Движение рынка</h2><p>Лидеры изменения цены</p></div><span class="panel-icon">⌁</span></div><div id="moversList" class="movers-list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div></div>
+<div class="panel idea-panel"><div class="idea-head"><span class="idea-symbol">✳</span><span>IDEA RADAR</span><span class="radar-live">LIVE</span></div><h3>Ищите ситуацию,<br>а не случайную сделку.</h3><p>Сканер помогает находить бумаги с необычным движением цены и объёма. Каждый сигнал — повод для анализа, а не команда к покупке.</p><button id="goScanner" class="idea-btn">Открыть сканер <span>→</span></button></div>
+<div class="panel source-panel"><div class="source-title"><span>ⓘ</span> Источник данных</div><p>Московская биржа · ISS</p><small>Публичные данные. Возможны задержки и ограничения доступности API.</small><a href="https://www.moex.com/" target="_blank" rel="noopener">Сайт Московской биржи ↗</a></div></aside></section>
+<section class="panel scanner-section hidden" id="scannerSection"><div class="panel-heading"><div><h2>Сканер технических ситуаций</h2><p>Предварительный отбор по дневным свечам MOEX</p></div><button id="runScanner" class="primary-btn">⌕ Запустить анализ</button></div><div class="scanner-intro"><div><b>Как читать сигналы</b><p>Система оценивает положение цены относительно средних, RSI и MACD. Это технические фильтры, они не учитывают фундаментальные факторы и не гарантируют продолжение движения.</p></div><div class="signal-legend"><span class="signal buy">Восходящий импульс</span><span class="signal neutral">Нейтрально</span><span class="signal sell">Нисходящий импульс</span></div></div><div id="signalsBody" class="signals-grid"><div class="empty-state">Нажмите «Запустить анализ», чтобы проверить инструменты.</div></div></section>
+<section class="panel detail-section hidden" id="detailSection"><div class="panel-heading"><div><button class="back-btn" id="backBtn">← Назад к рынку</button><h2 id="detailTitle">Инструмент</h2><p id="detailSubtitle">Данные MOEX ISS</p></div><button class="primary-btn" id="detailFav">☆ В избранное</button></div><div class="detail-stats" id="detailStats"></div><div class="chart-area"><div class="chart-title"><b>История цены</b><select id="candlePeriod"><option value="24">День</option><option value="7">Неделя</option><option value="31">Месяц</option><option value="4">Час</option></select></div><div id="detailChart" class="detail-chart"><div class="loading">Загрузка свечей…</div></div></div><div class="detail-note" id="detailNote">Технические показатели — вспомогательная информация. Не являются инвестиционной рекомендацией.</div></section>
+<footer class="footer"><span>IDEA SCANNER · РЫНОК МОСКОВСКОЙ БИРЖИ</span><span>Данные предоставляются MOEX ISS · <a href="https://iss.moex.com/iss/reference/" target="_blank" rel="noopener">Документация API ↗</a></span></footer>
+</div></main></div>
+<div class="toast" id="toast"></div><script src="./app.js" defer></script></body></html>

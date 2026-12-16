@@ -187,7 +187,7 @@ function moscowDate(){const p=moscowParts();return p.year+'-'+p.month+'-'+p.day}
 function quoteFreshness(x,calendar){
  const price=Number(x?.price),tradeDate=String(x?.TRADEDATE||'').slice(0,10),today=moscowDate(),parts=moscowParts();
  if(!Number.isFinite(price)||price<=0)return{stale:true,age:null,time:'н/д',reason:'MOEX не вернула корректную цену'};
- if(!/^\d{4}-\d{2}-\d{2}$/.test(tradeDate))return{stale:true,age:null,time:'н/д',reason:'Нет даты последней сделки TRADEDATE'};
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(tradeDate))return{stale:true,age:null,time:'н/д',reason:'Нет TRADEDATE ни в индивидуальной котировке, ни в общем снимке рынка; время сделки: '+(rawTime||'отсутствует')};
  const rawTime=String(x?.TIME||x?.UPDATETIME||'').trim();
  const m=rawTime.match(/(?:^|\s)(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
  const time=m?m[1].padStart(2,'0')+':'+m[2]+(m[3]?':'+m[3]:''):'н/д';
@@ -207,13 +207,21 @@ function quoteFreshness(x,calendar){
  return{stale:false,age:null,time,reason:null,sessionActive:false};
 }
 async function loadScannerQuote(base){
- const url=API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(base.SECID)+'.json?iss.meta=off&iss.only=marketdata&marketdata.columns=SECID,LAST,MARKETPRICE,OPEN,HIGH,LOW,LASTCHANGEPRCNT,UPDATETIME,TIME,TRADEDATE,VALTODAY,VOLTODAY';
+ const url=API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(base.SECID)+'.json?iss.meta=off&iss.only=marketdata&marketdata.columns=SECID,LAST,MARKETPRICE,OPEN,HIGH,LOW,LASTCHANGEPRCNT,UPDATETIME,TIME,TRADEDATE,SYSTIME,VALTODAY,VOLTODAY';
  const j=await getJSON(url,12000),rows=tableRows(j.marketdata),row=rows.find(v=>v.SECID===base.SECID);
  if(!row)throw Error('Нет индивидуальной котировки '+base.SECID);
  const raw=row.LAST??row.MARKETPRICE,price=raw===null||raw===undefined||raw===''?NaN:Number(raw);
  if(!Number.isFinite(price)||price<=0)throw Error('Нет корректной цены '+base.SECID);
  const change=row.LASTCHANGEPRCNT===null||row.LASTCHANGEPRCNT===undefined?null:Number(row.LASTCHANGEPRCNT);
- return{...base,...row,price,last:price,change:Number.isFinite(change)?change:null,turnover:Number(row.VALTODAY)||base.turnover||0,volumeToday:Number(row.VOLTODAY)||0};
+ const rowTradeDate=String(row.TRADEDATE||'').slice(0,10),baseTradeDate=String(base.TRADEDATE||'').slice(0,10);
+ const hasRowDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(rowTradeDate),hasBaseDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(baseTradeDate);
+ const timeValue=String(row.TIME||row.UPDATETIME||base.TIME||base.UPDATETIME||'').trim();
+ const timeMatch=timeValue.match(/(?:^|\\s)(\\d{1,2}):(\\d{2})(?::(\\d{2}))?$/);
+ const parts=moscowParts(),minutes=Number(parts.hour)*60+Number(parts.minute),today=moscowDate(),weekday=new Date(today+'T12:00:00+03:00').getDay();
+ const workday=state.stockCalendar?.has(today)?state.stockCalendar.get(today):(weekday>=1&&weekday<=5);
+ const inferredSessionDate=!hasRowDate&&!hasBaseDate&&workday&&minutes>=600&&minutes<=1430&&!!timeMatch;
+ const resolvedTradeDate=hasRowDate?rowTradeDate:hasBaseDate?baseTradeDate:inferredSessionDate?today:'';
+ return{...base,...row,TRADEDATE:resolvedTradeDate,tradeDateSource:hasRowDate?'individual':hasBaseDate?'market-snapshot':inferredSessionDate?'moscow-session-clock':'missing',price,last:price,change:Number.isFinite(change)?change:null,turnover:Number(row.VALTODAY)||base.turnover||0,volumeToday:Number(row.VOLTODAY)||0};
 }
 async function loadStockTradingCalendar(today){
  const end=Date.parse(today+'T12:00:00+03:00');

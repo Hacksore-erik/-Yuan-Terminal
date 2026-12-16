@@ -1,4 +1,5 @@
 (()=>{'use strict';
+window.__ideaScannerReady=false;
 const API='https://iss.moex.com/iss', $=id=>document.getElementById(id);
 function loadFavorites(){try{const v=JSON.parse(localStorage.getItem('idea-scanner-favs')||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]}catch(e){return []}}
 const state={market:'shares',view:'overview',all:{shares:[],bonds:[],futures:[]},visible:25,favorites:loadFavorites(),selected:null,signals:[],candles:[],candleRequestId:0,lastUpdate:null,loadingMarkets:{}};
@@ -87,5 +88,5 @@ function drawChart(a){renderTradePlan(a);renderTechnicalStats(a);let d=a.map(x=>
 $('detailFav').onclick=()=>{if(state.selected)toggleFav(state.selected.SECID);$('detailFav').textContent=state.favorites.includes(state.selected.SECID)?'★ В избранном':'☆ В избранное'};$('backBtn').onclick=()=>{$('detailSection').classList.add('hidden');$('marketBody').closest('.market-panel').classList.remove('hidden')};$('candlePeriod').onchange=()=>state.selected&&loadCandles(state.selected.SECID);
 $('marketTabs').onclick=e=>{let b=e.target.closest('[data-market]');if(b)setMarket(b.dataset.market)};$('searchInput').oninput=render;$('filterBtn').onclick=()=>$('filterPanel').classList.toggle('hidden');['changeFilter','sortSelect','limitSelect'].forEach(id=>$(id).onchange=()=>{state.visible=+$('limitSelect').value;render()});$('clearFilters').onclick=()=>{$('changeFilter').value='all';$('sortSelect').value='turnover';$('searchInput').value='';render()};$('loadMore').onclick=()=>{state.visible+=25;render()};$('refreshBtn').onclick=()=>loadMarket(state.market);$('runScanner').onclick=scan;$('goScanner').onclick=()=>setView('scanner');document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
 setInterval(()=>{if(!document.hidden)loadMarket(state.market)},180000);
-loadMarket('shares');setView('overview');if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+loadMarket('shares');setView('overview');window.__ideaScannerReady=true;if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();

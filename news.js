@@ -3,8 +3,8 @@
 const $=id=>document.getElementById(id);
 const feeds=[
  {id:'MOEX ISS',type:'moex',url:'https://iss.moex.com/iss/sitenews.json?iss.meta=off&iss.only=sitenews&limit=100'},
- {id:'Финам · Новости компаний',type:'rss',url:'https://www.finam.ru/analysis/conews/rsspoint/'},
- {id:'Smart-Lab · Новости',type:'rss',url:'https://smart-lab.ru/news/rss'}
+ {id:'Финам · Новости компаний',type:'rss',urls:['https://www.finam.ru/analysis/conews/rsspoint','https://www.finam.ru/analysis/conews/rsspoint/']},
+ {id:'Smart-Lab · Новости',type:'rss',urls:['https://smart-lab.ru/allnews/rss/','https://smart-lab.ru/news/rss']}
 ];
 const issuers=[
  ['SBER','Сбербанк','ПАО Сбербанк'],['GAZP','Газпром','ПАО Газпром'],['LKOH','ЛУКОЙЛ','ПАО ЛУКОЙЛ'],['ROSN','Роснефть','НК Роснефть'],['NVTK','НОВАТЭК','ПАО НОВАТЭК'],['GMKN','Норникель','Норильский никель'],['YDEX','Яндекс','Яндекс'],['T','Т-Технологии','Т-Банк'],['VTBR','ВТБ','Банк ВТБ'],['ALRS','АЛРОСА','АК АЛРОСА'],['NLMK','НЛМК','Новолипецкий металлургический комбинат'],['CHMF','Северсталь','Северсталь'],['MAGN','ММК','Магнитогорский металлургический комбинат'],['MTSS','МТС','Мобильные ТелеСистемы'],['MGNT','Магнит','Магнит'],['X5','X5','X5 Group'],['FIVE','X5','X5 Retail Group'],['OZON','Ozon','Озон'],['HEAD','HeadHunter','Хэдхантер'],['POSI','Группа Позитив','Positive Technologies'],['ASTR','Группа Астра','Астра'],['SVCB','Совкомбанк','Совкомбанк'],['MOEX','Московская биржа','Мосбиржа'],['AFLT','Аэрофлот','Аэрофлот'],['IRAO','Интер РАО','Интер РАО ЕЭС'],['HYDR','РусГидро','Русгидро'],['TATN','Татнефть','Татнефть'],['SNGS','Сургутнефтегаз','Сургутнефтегаз'],['PHOR','ФосАгро','Фосагро'],['PIKK','ПИК','Группа ПИК'],['RUAL','РУСАЛ','Русал'],['ENPG','Эн+','Эн плюс'],['BSPB','Банк Санкт-Петербург','Банк Санкт-Петербург'],['CBOM','МКБ','Московский кредитный банк'],['RENI','Ренессанс Страхование','Ренессанс'],['VKCO','ВК','VK компания'],['FIXP','Fix Price','Фикс прайс'],['BELU','Новабев','Новабев групп'],['DELI','Делимобиль','Каршеринг Руссия'],['WUSH','Whoosh','ВУШ Холдинг'],['LEAS','Европлан','Европлан'],['SMLT','Самолёт','Группа Самолет'],['PLZL','Полюс','Полюс золото'],['FLOT','Совкомфлот','Совкомфлот'],['RNFT','РуссНефть','Русснефть'],['LSRG','Группа ЛСР','ЛСР'],['SELG','Селигдар','Селигдар'],['AKRN','Акрон','Акрон'],['MTLR','Мечел','Мечел'],['TRMK','ТМК','Трубная металлургическая компания'],['SOFL','Софтлайн','Софтлайн'],['DIAS','Диасофт','Диасофт'],['RASP','Распадская','Распадская'],['NMTP','НМТП','Новороссийский морской торговый порт'],['MSNG','Мосэнерго','Мосэнерго'],['RTKM','Ростелеком','Ростелеком'],['SIBN','Газпром нефть','Газпромнефть'],['KMAZ','КАМАЗ','Камаз'],['LENT','Лента','Лента'],['FESH','ДВМП','Дальневосточное морское пароходство'],['MDMG','Мать и дитя','МД Медикал']
@@ -37,25 +37,26 @@ const PROXIES=[
  url=>'https://corsproxy.io/?url='+encodeURIComponent(url),
  url=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)
 ];
-async function requestText(url){
+async function requestText(urls){
  const errors=[];
- const targets=[url,...PROXIES.map(make=>make(url))];
- for(let i=0;i<targets.length;i++){
-  const target=targets[i],controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+ const variants=(Array.isArray(urls)?urls:[urls]).filter(Boolean);
+ const targets=variants.flatMap((url,index)=>[url,...PROXIES.map(make=>make(url))].map((target,i)=>({target,variant:index,proxy:i})));
+ for(const attempt of targets){
+  const {target,variant,proxy}=attempt,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);
   try{
    const r=await fetch(target,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'follow',signal:controller.signal,headers:{'Accept':'application/rss+xml, application/atom+xml, application/xml, text/xml, application/json, */*'}});
    if(!r.ok)throw Error('HTTP '+r.status);
    const body=await r.text();
    if(!body.trim())throw Error('Пустой ответ');
    if(/^\s*<!doctype html|^\s*<html/i.test(body))throw Error('Вместо RSS получена HTML-страница');
-   return {body,via:i===0?'напрямую':'прокси '+i};
+   return {body,via:(variant?'альтернативный URL · ':'')+(proxy===0?'напрямую':'прокси '+proxy)};
   }catch(e){errors.push((e.name==='AbortError'?'тайм-аут':e.message||'ошибка сети'))}
   finally{clearTimeout(timer)}
  }
  throw Error([...new Set(errors)].join(' → '));
 }
 async function fetchFeed(feed){
- const result=await requestText(feed.url);
+ const result=await requestText(feed.urls||feed.url);
  if(feed.type==='moex'){
   let json;try{json=JSON.parse(result.body)}catch{throw Error('Некорректный JSON MOEX ('+result.via+')')}
   const rows=normalizeMOEX(json);

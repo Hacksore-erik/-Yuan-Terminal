@@ -12,7 +12,7 @@ const issuerLogoDomains={
 function issuerLogo(x,small=false){
  const ticker=String(x.SECID||'').slice(0,4),domain=issuerLogoDomains[x.SECID],size=small?' small':'';
  const fallback='<span class="issuer-logo-fallback">'+clean(ticker.slice(0,2)||'•')+'</span>';
- const image=domain?'<img src="https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=128" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':'';
+ const image=domain?'<img src="https://icons.duckduckgo.com/ip3/'+encodeURIComponent(domain)+'.ico" data-domain="'+clean(domain)+'" alt="'+clean(issuerName(x))+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.fallback){this.dataset.fallback=&#39;google&#39;;this.src=&#39;https://www.google.com/s2/favicons?domain=&#39;+encodeURIComponent(this.dataset.domain)+&#39;&sz=128&#39;}else{this.remove()}">':'';
  return '<span class="issuer-logo'+size+'" title="'+clean(issuerName(x))+'">'+fallback+image+'</span>';
 }
 const nameCache={};
@@ -252,7 +252,7 @@ async function scan(){
   while(state.loadingMarkets.shares)await new Promise(resolve=>setTimeout(resolve,150));
   await loadMarket('shares');
  }catch(e){}
- const all=[...state.all.shares],fresh=all.map(x=>({x,f:quoteFreshness(x)})).filter(z=>z.f&&Number(z.x.turnover)>0);
+ const all=state.all.shares.filter(x=>x.SECID&&!/^(RUS|IMOEX)/.test(x.SECID)&&Number(x.price)>0),fresh=all.map(x=>({x,f:quoteFreshness(x)})).filter(z=>z.f&&Number(z.x.turnover)>0);
  const pool=fresh.sort((a,b)=>(b.x.turnover||0)-(a.x.turnover||0)).slice(0,50);
  const latestStamp=pool.map(z=>z.f.time).sort().at(-1)||'—';
  if(!pool.length){

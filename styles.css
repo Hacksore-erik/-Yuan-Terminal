@@ -410,3 +410,34 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .idea-metrics>div{padding:8px 7px}
  .idea-metrics b{font-size:10px}
 }
+
+
+/* v25: resilient scanner layout, responsive workspace and visible issuer marks */
+.main,.content,.scanner-section,#signalsBody{min-width:0;width:100%}
+#signalsBody{display:block}
+#signalsBody>.freshness-banner,#signalsBody>.idea-summary,#signalsBody>.signal-filter-row,#signalsBody>.scan-progress,#signalsBody>.freshness-empty{width:100%;min-width:0}
+#signalsBody>.ideas-grid{display:grid;width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:12px}
+.idea-card,.idea-card-head,.idea-issuer{min-width:0}
+.idea-issuer>span:last-child{min-width:0;overflow-wrap:anywhere}
+.issuer-logo{isolation:isolate;background:#f7f9fc}
+.issuer-logo-fallback{position:absolute;inset:0;z-index:0}
+.issuer-logo img{z-index:1;background:#fff;object-fit:contain}
+.issuer-logo.small img{padding:3px}
+@media(max-width:900px){
+ .main{margin-left:70px;min-width:0}
+ .content{padding-left:18px;padding-right:18px}
+ .market-layout{grid-template-columns:minmax(0,1fr)}
+ .right-column{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #signalsBody>.ideas-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .main{margin-left:0}
+ .content{padding:16px 10px 18px}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .market-layout{grid-template-columns:minmax(0,1fr)}
+ .right-column{grid-template-columns:1fr}
+ .welcome{gap:12px}
+ #signalsBody>.ideas-grid{grid-template-columns:1fr}
+ .idea-card-head{align-items:flex-start}
+ .idea-status{white-space:normal;text-align:center}
+}

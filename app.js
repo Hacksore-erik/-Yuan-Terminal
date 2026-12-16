@@ -214,9 +214,9 @@ async function loadScannerQuote(base){
  if(!Number.isFinite(price)||price<=0)throw Error('Нет корректной цены '+base.SECID);
  const change=row.LASTCHANGEPRCNT===null||row.LASTCHANGEPRCNT===undefined?null:Number(row.LASTCHANGEPRCNT);
  const rowTradeDate=String(row.TRADEDATE||'').slice(0,10),baseTradeDate=String(base.TRADEDATE||'').slice(0,10);
- const hasRowDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(rowTradeDate),hasBaseDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(baseTradeDate);
+ const hasRowDate=/^\d{4}-\d{2}-\d{2}$/.test(rowTradeDate),hasBaseDate=/^\d{4}-\d{2}-\d{2}$/.test(baseTradeDate);
  const timeValue=String(row.TIME||row.UPDATETIME||base.TIME||base.UPDATETIME||'').trim();
- const timeMatch=timeValue.match(/(?:^|\\s)(\\d{1,2}):(\\d{2})(?::(\\d{2}))?$/);
+ const timeMatch=timeValue.match(/(?:^|\s)(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
  const parts=moscowParts(),minutes=Number(parts.hour)*60+Number(parts.minute),today=moscowDate(),weekday=new Date(today+'T12:00:00+03:00').getDay();
  const workday=state.stockCalendar?.has(today)?state.stockCalendar.get(today):(weekday>=1&&weekday<=5);
  const inferredSessionDate=!hasRowDate&&!hasBaseDate&&workday&&minutes>=600&&minutes<=1430&&!!timeMatch;
@@ -356,7 +356,7 @@ async function scan(){
   const ranked=universe.slice().sort((a,b)=>(Number(b.turnover)||0)-(Number(a.turnover)||0));
   const pool=ranked.slice(0,scannerSettings.universe);
   if(!pool.length){recordError('E0002','Список инструментов','MOEX не вернула акции TQBR');throw Error('E0002 · MOEX не вернула акции TQBR')}
-  const calendar=await loadStockTradingCalendar(moscowDate());
+  const calendar=await loadStockTradingCalendar(moscowDate());state.stockCalendar=calendar;
   const started=Date.now();let processed=0,failed=0,staleHistory=0,freshQuotes=0,staleQuotes=0,quoteErrors=0;
   const elapsed=()=>{const n=Math.floor((Date.now()-started)/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
   const status=()=>'<div class="scan-progress"><div class="scan-progress-head"><b>Новый сканер · топ-'+pool.length+' TQBR</b><strong>'+processed+' / '+pool.length+'</strong><span>'+elapsed()+'</span></div><div class="progress-track"><span style="width:'+Math.max(4,processed/pool.length*100)+'%;animation:none"></span></div><small>Свежие '+freshQuotes+' · устаревшие '+staleQuotes+' · ошибки котировок '+quoteErrors+' · ошибки истории '+failed+' · старая история '+staleHistory+'</small></div>';

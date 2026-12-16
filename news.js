@@ -16,7 +16,22 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function identify(text){const t=String(text||'').toLocaleLowerCase('ru-RU');const found=[];for(const a of aliases){if(a.needle.length<3)continue;const re=new RegExp('(^|[^a-zа-яё0-9])'+a.needle.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-zа-яё0-9]|$)','i');if(re.test(t)&&!found.some(x=>x.ticker===a.ticker))found.push({ticker:a.ticker,name:a.name})}return found}
 function dateVal(v){const d=new Date(v);return Number.isNaN(+d)?null:d}
 function normalizeMOEX(json){const b=json.sitenews||{},cols=b.columns||[],rows=b.data||[];return rows.map(r=>{const x=Object.fromEntries(cols.map((c,i)=>[c,r[i]]));const title=x.title||x.name||x.text||'Новость Московской биржи';return {id:'moex-'+(x.id||title),title,description:x.body||x.text||'',date:dateVal(x.published_at||x.date||x.created_at),source:'MOEX ISS',url:x.url&&/^https?:/.test(x.url)?x.url:'https://www.moex.com/ru/news/',companies:identify(title+' '+(x.body||'')),kind:'market'}})}
-function parseRSS(xml,source){const doc=new DOMParser().parseFromString(xml,'text/xml');if(doc.querySelector('parsererror'))throw Error('Источник вернул некорректный RSS');return [...doc.querySelectorAll('item')].map((n,i)=>{const title=n.querySelector('title')?.textContent?.trim()||'Без заголовка',description=n.querySelector('description')?.textContent||n.querySelector('content\\:encoded')?.textContent||'',link=n.querySelector('link')?.textContent?.trim()||'',date=n.querySelector('pubDate')?.textContent||n.querySelector('date')?.textContent||'';return {id:source+'-'+(link||i),title,description:description.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').slice(0,420),date:dateVal(date),source,url:/^https?:\/\//.test(link)?link:'https://www.finam.ru/',companies:identify(title+' '+description),kind:'company'}})}
+function parseRSS(xml,source){
+ const doc=new DOMParser().parseFromString(xml,'application/xml');
+ if(doc.querySelector('parsererror'))throw Error('Источник вернул некорректный XML/RSS');
+ const items=[...doc.querySelectorAll('item')],entries=[...doc.querySelectorAll('entry')],nodes=items.length?items:entries;
+ const read=(node,names)=>{for(const name of names){const el=node.getElementsByTagName(name)[0]||node.getElementsByTagNameNS('*',name)[0];if(el?.textContent?.trim())return el.textContent.trim()}return ''};
+ return nodes.map((node,i)=>{
+  const title=read(node,['title'])||'Без заголовка';
+  const description=read(node,['description','encoded','summary','content']);
+  const linkNode=node.getElementsByTagName('link')[0];
+  const link=linkNode?.getAttribute('href')||read(node,['link','guid']);
+  const date=read(node,['pubDate','published','updated','date']);
+  const clean=description.replace(/<!\\[CDATA\\[|\\]\\]>/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').trim().slice(0,500);
+  const fallback=source.includes('Smart-Lab')?'https://smart-lab.ru/news/':'https://www.finam.ru/analysis/conews/';
+  return {id:source+'-'+(link||i),title,description:clean,date:dateVal(date),source,url:/^https?:\\/\\//i.test(link)?link:fallback,companies:identify(title+' '+clean),kind:'company'};
+ });
+}
 const PROXIES=[
  url=>'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
  url=>'https://corsproxy.io/?url='+encodeURIComponent(url),

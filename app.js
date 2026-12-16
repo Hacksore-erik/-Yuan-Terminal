@@ -177,32 +177,34 @@ function moscowParts(){
 }
 function moscowDate(){const p=moscowParts();return p.year+'-'+p.month+'-'+p.day}
 function quoteFreshness(x){
- const timePattern=/^(\\d{1,2}):(\\d{2})(?::(\\d{2}))?$/;
- const update=String(x?.UPDATETIME||x?.TIME||'').match(timePattern);
- const trade=String(x?.TIME||x?.UPDATETIME||'').match(timePattern);
- const sys=String(x?.SYSTIME||'').match(/^(\\d{4})-(\\d{2})-(\\d{2})[ T](\\d{2}):(\\d{2}):(\\d{2})$/);
- const tradeDate=String(x?.TRADEDATE||'');
- if(!update||!trade||!(Number(x?.price)>0))return null;
- const now=Date.now(),parts=moscowParts(),date=sys?sys[1]+'-'+sys[2]+'-'+sys[3]:moscowDate();
- const serverMinutes=sys?Number(sys[4])*60+Number(sys[5]):Number(parts.hour)*60+Number(parts.minute);
- const updateMinutes=Number(update[1])*60+Number(update[2]);
- let updateDate=date;
- if(updateMinutes-serverMinutes>180){
-  const d=new Date(Date.parse(date+'T00:00:00+03:00')-86400000);
-  updateDate=d.toISOString().slice(0,10);
- }
- const updateStamp=Date.parse(updateDate+'T'+update[1].padStart(2,'0')+':'+update[2]+':'+(update[3]||'00')+'+03:00');
- const actualTradeDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(tradeDate)?tradeDate:date;
- const tradeStamp=Date.parse(actualTradeDate+'T'+trade[1].padStart(2,'0')+':'+trade[2]+':'+(trade[3]||'00')+'+03:00');
- if(!Number.isFinite(updateStamp)||!Number.isFinite(tradeStamp))return null;
- const updateAge=(now-updateStamp)/60000,tradeAge=(now-tradeStamp)/60000;
- if(updateAge< -3||tradeAge< -3)return null;
- const age=Math.max(0,updateAge,tradeAge);
- const weekday=new Date(date+'T12:00:00+03:00').getDay(),minutes=Number(parts.hour)*60+Number(parts.minute);
+ const parseClock=value=>{
+  const m=String(value??'').trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  return m?{hour:Number(m[1]),minute:Number(m[2]),second:Number(m[3]||0),text:m[0]}:null;
+ };
+ const datePattern=/^\d{4}-\d{2}-\d{2}$/;
+ const price=Number(x?.price);
+ if(!Number.isFinite(price)||price<=0)return null;
+ const parts=moscowParts(),today=moscowDate(),now=Date.now();
+ const sys=String(x?.SYSTIME||'').trim().match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})$/);
+ const tradeDate=String(x?.TRADEDATE||'').trim();
+ const tradeClock=parseClock(x?.TIME);
+ const updateClock=parseClock(x?.UPDATETIME);
+ const date=datePattern.test(tradeDate)?tradeDate:(sys?sys[1]+'-'+sys[2]+'-'+sys[3]:today);
+ // MOEX may omit TIME or UPDATETIME for individual instruments. One valid clock
+ // together with TRADEDATE is enough; never require both optional fields.
+ const clock=updateClock||tradeClock;
+ if(!clock)return null;
+ const stamp=Date.parse(date+'T'+String(clock.hour).padStart(2,'0')+':'+String(clock.minute).padStart(2,'0')+':'+String(clock.second).padStart(2,'0')+'+03:00');
+ if(!Number.isFinite(stamp))return null;
+ const age=(now-stamp)/60000;
+ if(age< -5)return null;
+ const weekday=new Date(today+'T12:00:00+03:00').getDay();
+ const minutes=Number(parts.hour)*60+Number(parts.minute);
  const sessionActive=weekday>=1&&weekday<=5&&minutes>=590&&minutes<=1430;
- if(sessionActive&&age>30)return null;
- if(!sessionActive&&age>72*60)return null;
- return{age,time:trade[0]+':'+trade[1]+(trade[3]?':'+trade[3]:''),stale:age>30,sessionActive};
+ const ageMinutes=Math.max(0,age);
+ if(sessionActive&&ageMinutes>45)return{age:ageMinutes,time:clock.text,stale:true,sessionActive,reason:'Слишком старая котировка для активной сессии'};
+ if(!sessionActive&&ageMinutes>96*60)return{age:ageMinutes,time:clock.text,stale:true,sessionActive,reason:'Последняя котировка старше четырёх суток'};
+ return{age:ageMinutes,time:clock.text,stale:false,sessionActive,reason:null};
 }
 function withLiveQuote(candles,quote){
  const rows=candles.map(x=>({...x,open:Number(x.open),high:Number(x.high),low:Number(x.low),close:Number(x.close),volume:Number(x.volume)||0}));
@@ -330,7 +332,7 @@ async function scan(){
    const score=isLong?x.longScore:isShort?x.shortScore:Math.max(x.longScore,x.shortScore);
    return '<article class="idea-card '+side+'" data-signal="'+clean(x.SECID)+'" data-direction="'+side+'"><div class="idea-card-head"><div class="idea-issuer">'+issuerLogo(x)+'<span><b>'+clean(issuerName(x))+'</b><small>'+clean(x.SECID)+'</small></span></div><span class="idea-status '+side+'">'+label+'</span></div><div class="idea-score-row"><span class="idea-score">'+score+'<small>/ 11</small></span><div class="idea-score-copy"><b>Техническая оценка</b><small>LONG '+x.longScore+'/12 · SHORT '+x.shortScore+'/12</small></div><div class="idea-score-track"><i style="width:'+Math.max(0,Math.min(100,score/12*100))+'%"></i></div></div><div class="idea-metrics"><div><small>Последняя цена</small><b>'+fmt(x.last,2)+' ₽</b></div><div><small>RSI · 14</small><b>'+fmt(x.rsi,1)+'</b></div><div><small>ADX · сила тренда</small><b>'+fmt(x.adx,1)+'</b></div><div><small>Объём / средний</small><b>'+(x.volRatio===null?'—':fmt(x.volRatio,2)+'×')+'</b></div></div><div class="idea-metrics idea-metrics-extra"><div><small>Stochastic</small><b>'+fmt(x.stoch,1)+'</b></div><div><small>Bollinger %B</small><b>'+fmt(x.bbPct,2)+'</b></div><div><small>ATR · волатильность</small><b>'+(x.atrPct===null?'—':fmt(x.atrPct,1)+'%')+'</b></div><div><small>Относительно IMOEX</small><b class="'+(x.relative20>0?'positive':x.relative20<0?'negative':'')+'">'+(x.relative20===null?'—':(x.relative20>0?'+':'')+fmt(x.relative20,1)+' п.п.')+'</b></div></div><div class="idea-reasons">'+(reasons||'<span class="idea-reason">Нет сильных подтверждений</span>')+risks+patternHtml+'</div>'+levels+'<div class="idea-card-foot"><span class="quote-fresh"><i></i> Котировка '+clean(x.quoteTime)+' · '+(x.quoteAge===null?'возраст н/д':x.quoteAge+' мин назад')+(x.quoteStale?' · последняя доступная':'')+'</span><button type="button" class="idea-copy-btn" data-copy-idea="'+clean(x.SECID)+'">Скопировать</button><span>Открыть анализ →</span></div></article>';
   };
-  $('signalsBody').innerHTML=out.length?'<div class="freshness-banner"><span class="freshness-live-dot"></span><div><b>Анализ по свежим котировкам MOEX</b><small>Топ-60 по обороту среди акций TQBR · '+out.length+' обработано · без свежей котировки '+out.filter(x=>x.quoteStale).length+' · последний срез '+clean(latestStamp)+'</small></div><span class="freshness-date">'+clean(moscowDate())+'</span></div><div class="idea-summary"><b>Результат сканирования</b><span>Вселенная TQBR · выбрано '+pool.length+' бумаг · проверено '+out.length+' из '+pool.length+' самых оборотных · без свежей котировки '+out.filter(x=>x.quoteStale).length+' · LONG '+out.filter(x=>x.status==='long').length+' · SHORT '+out.filter(x=>x.status==='short').length+' · наблюдение '+out.filter(x=>x.status==='neutral').length+' · '+failed+' ошибок · '+staleHistory+' устаревших историй</span><p>Для подтверждённых сигналов нужна свежая котировка. Если котировка устарела или отсутствует, техническая картина показывается только как «Наблюдение» — без LONG/SHORT. История старше 7 календарных дней исключается.</p></div><div class="signal-filter-row"><button class="signal-filter active" data-signal-filter="all">Все идеи</button><button class="signal-filter" data-signal-filter="long">LONG · покупки</button><button class="signal-filter" data-signal-filter="short">SHORT · продажи</button><button class="signal-filter" data-signal-filter="neutral">Наблюдение</button></div><div class="ideas-grid">'+out.map(card).join('')+'</div>':'<div class="freshness-empty"><b>Нет бумаг, прошедших проверку актуальности</b><p>Свежие котировки есть, но свечная история по выбранным инструментам не прошла проверку. Повторите сканирование во время торгов.</p></div>';
+  $('signalsBody').innerHTML=out.length?'<div class="freshness-banner"><span class="freshness-live-dot"></span><div><b>Анализ по свежим котировкам MOEX</b><small>Топ-60 по обороту среди акций TQBR · '+out.length+' обработано · без свежей котировки '+out.filter(x=>x.quoteStale).length+' · свежие '+pool.filter(z=>z.f&&!z.f.stale).length+' · устаревшие '+pool.filter(z=>z.f?.stale).length+' · без времени '+pool.filter(z=>!z.f).length+' · последний срез '+clean(latestStamp)+'</small></div><span class="freshness-date">'+clean(moscowDate())+'</span></div><div class="idea-summary"><b>Результат сканирования</b><span>Вселенная TQBR · выбрано '+pool.length+' бумаг · проверено '+out.length+' из '+pool.length+' самых оборотных · без свежей котировки '+out.filter(x=>x.quoteStale).length+' · LONG '+out.filter(x=>x.status==='long').length+' · SHORT '+out.filter(x=>x.status==='short').length+' · наблюдение '+out.filter(x=>x.status==='neutral').length+' · '+failed+' ошибок · '+staleHistory+' устаревших историй</span><p>Для подтверждённых сигналов нужна свежая котировка. Если котировка устарела или отсутствует, техническая картина показывается только как «Наблюдение» — без LONG/SHORT. История старше 7 календарных дней исключается.</p></div><div class="signal-filter-row"><button class="signal-filter active" data-signal-filter="all">Все идеи</button><button class="signal-filter" data-signal-filter="long">LONG · покупки</button><button class="signal-filter" data-signal-filter="short">SHORT · продажи</button><button class="signal-filter" data-signal-filter="neutral">Наблюдение</button></div><div class="ideas-grid">'+out.map(card).join('')+'</div>':'<div class="freshness-empty"><b>Нет бумаг, прошедших проверку актуальности</b><p>Свежие котировки есть, но свечная история по выбранным инструментам не прошла проверку. Повторите сканирование во время торгов.</p></div>';
   document.querySelectorAll('[data-signal]').forEach(b=>b.onclick=()=>openDetail(b.dataset.signal));
   document.querySelectorAll('[data-signal-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-signal-filter]').forEach(z=>z.classList.toggle('active',z===b));document.querySelectorAll('[data-signal]').forEach(z=>z.classList.toggle('filtered-out',b.dataset.signalFilter!=='all'&&z.dataset.direction!==b.dataset.signalFilter))});
   document.querySelectorAll('[data-copy-idea]').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=state.signals.find(z=>z.SECID===b.dataset.copyIdea);if(!x)return;const msg=[issuerName(x)+' · '+x.SECID,'Сценарий: '+(x.status==='long'?'LONG':x.status==='short'?'SHORT':'наблюдение'),'Цена: '+fmt(x.last,2)+' ₽','Котировка: '+x.quoteTime+' · '+(x.quoteAge===null?'возраст н/д':x.quoteAge+' мин назад'),'Оценка LONG: '+x.longScore+'/12 · SHORT: '+x.shortScore+'/12','RSI: '+fmt(x.rsi,1)+' · ADX: '+fmt(x.adx,1)+' · Stochastic: '+fmt(x.stoch,1),'Факторы: '+(x.reasons||[]).join('; '),'Риски: '+(x.risks||[]).join('; '),'Расчётный стоп: '+fmt(x.stop,2)+' ₽','Расчётная цель: '+fmt(x.target,2)+' ₽','Проверить ликвидность и доступность шорта; не является инвестиционной рекомендацией.'].join('\n');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(msg).then(()=>toast('Карточка '+x.SECID+' скопирована')).catch(()=>toast('Не удалось скопировать карточку'));else toast('Копирование недоступно в этом браузере')});

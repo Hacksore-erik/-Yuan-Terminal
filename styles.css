@@ -225,3 +225,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .candle-chart-svg .chart-axis-label{font-size:14px}
  .chart-legend{gap:7px 11px}
 }
+
+/* Scanner result wrapper: summary spans full width above idea cards */
+.signals-grid{display:block}
+.ideas-grid{display:grid}

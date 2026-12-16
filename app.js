@@ -272,11 +272,16 @@ function calcSignal(candles){
  const obvRising=obvSeries.length>6&&obvSeries.at(-1)>obvSeries.at(-6),obvFalling=obvSeries.length>6&&obvSeries.at(-1)<obvSeries.at(-6);
  let relative20=null;const idx=state.indexCandles||[];if(idx.length>=21&&rows.length>=21){const a=rows.at(-1).close/rows.at(-21).close-1,b=Number(idx.at(-1).close)/Number(idx.at(-21).close)-1;if(Number.isFinite(a)&&Number.isFinite(b))relative20=(a-b)*100}
  let longScore=0,shortScore=0,longReasons=[],shortReasons=[],risks=[];
- const factor=(condition,longText,shortText)=>{if(condition){longScore++;longReasons.push(longText)}else{shortScore++;shortReasons.push(shortText)}};
- factor(s20!==null&&last>s20,'Цена выше SMA 20','Цена ниже SMA 20');
- factor(s20!==null&&s50!==null&&s20>s50,'SMA 20 выше SMA 50','SMA 20 ниже SMA 50');
- factor(rising50,'SMA 50 направлена вверх','SMA 50 не подтверждает рост');
- if(macdHist!==null){factor(macdHist>0,'MACD выше сигнальной линии','MACD ниже сигнальной линии')}
+ // Score bullish and bearish evidence independently. A neutral/missing factor must not be
+ // be counted as evidence for the opposite direction.
+ const factor=(bullish,bearish,longText,shortText)=>{
+  if(bullish){longScore++;longReasons.push(longText)}
+  else if(bearish){shortScore++;shortReasons.push(shortText)}
+ };
+ factor(s20!==null&&last>s20,s20!==null&&last<s20,'Цена выше SMA 20','Цена ниже SMA 20');
+ factor(s20!==null&&s50!==null&&s20>s50,s20!==null&&s50!==null&&s20<s50,'SMA 20 выше SMA 50','SMA 20 ниже SMA 50');
+ factor(rising50,s50!==null&&s50prev!==null&&s50<s50prev,'SMA 50 направлена вверх','SMA 50 направлена вниз');
+ if(macdHist!==null){factor(macdHist>0,macdHist<0,'MACD выше сигнальной линии','MACD ниже сигнальной линии')}
  if(rv!==null){if(rv>=50&&rv<=70){longScore++;longReasons.push('RSI подтверждает бычий импульс')}if(rv<=50&&rv>=30){shortScore++;shortReasons.push('RSI подтверждает медвежий импульс')}if(rv>78)risks.push('RSI: зона перегретости');if(rv<22)risks.push('RSI: зона перепроданности')}
  if(volRatio!==null&&volRatio>=1.2){if(rows.at(-1).close>rows.at(-1).open){longScore++;longReasons.push('Объём выше среднего на зелёной свече')}else if(rows.at(-1).close<rows.at(-1).open){shortScore++;shortReasons.push('Объём выше среднего на красной свече')}}
  if(adx!==null&&adx>=20){if(plusDI>minusDI){longScore++;longReasons.push('ADX подтверждает восходящее направленное движение')}else if(minusDI>plusDI){shortScore++;shortReasons.push('ADX подтверждает нисходящее направленное движение')}}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f8"><meta name="description" content="Новости российских публичных компаний и рынка акций">
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./news.css">
+<title>Новости компаний · IDEA SCANNER</title></head>
+<body class="news-page">
+<div class="news-shell">
+<aside class="news-side">
+<a class="news-brand" href="./index.html"><span class="news-brand-mark">I<span>·</span></span><span><b>IDEA SCANNER</b><small>MARKET INTELLIGENCE</small></span></a>
+<div class="news-side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+<a class="news-side-link" href="./index.html">◫ <span>Обзор рынка</span></a>
+<a class="news-side-link active" href="./news.html">▤ <span>Новости компаний</span><em>TEST</em></a>
+<div class="news-side-bottom"><span class="news-status-dot"></span><span><b>Новостные источники</b><small>MOEX ISS · RSS агрегатор</small></span></div>
+</aside>
+<main class="news-main">
+<header class="news-topbar"><div><span>РОССИЙСКИЙ РЫНОК</span><i>/</i><b>Новости компаний</b></div><div class="news-top-actions"><span id="newsConnection">ПОДКЛЮЧЕНИЕ К ИСТОЧНИКАМ</span><button id="newsRefresh" aria-label="Обновить новости">↻</button></div></header>
+<div class="news-content">
+<section class="news-hero"><div><span class="news-eyebrow">CORPORATE NEWS · MOEX</span><h1>Новости компаний<span>.</span></h1><p>Новости российских эмитентов, рыночные события и корпоративные публикации — в одной ленте.</p></div><div class="news-hero-side"><small>ОБНОВЛЕНО</small><b id="newsUpdated">—</b><span>Автообновление вручную</span></div></section>
+<section class="news-metrics">
+<div class="news-metric"><small>НОВОСТЕЙ В ЛЕНТЕ</small><b id="newsTotal">—</b><span>После объединения источников</span></div>
+<div class="news-metric"><small>КОМПАНИЙ УПОМИНАЕТСЯ</small><b id="newsCompanies">—</b><span>Совпадения по тикерам и названиям</span></div>
+<div class="news-metric"><small>ИСТОЧНИКОВ ДОСТУПНО</small><b id="newsSourcesOk">—</b><span>MOEX ISS и открытые RSS</span></div>
+</section>
+<section class="news-controls">
+<div class="news-search"><span>⌕</span><input id="newsSearch" placeholder="Компания, тикер или ключевое слово…" autocomplete="off"></div>
+<div class="news-filters" id="newsFilters"><button class="active" data-filter="all">Все новости</button><button data-filter="company">По компаниям</button><button data-filter="market">Рынок</button></div>
+<select id="newsSort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="old">Сначала старые</option></select>
+</section>
+<div class="news-layout">
+<section class="news-feed-wrap"><div class="news-feed-head"><div><span>LIVE NEWS FLOW</span><h2>Лента новостей</h2></div><span id="newsFeedCount">Ожидание данных</span></div>
+<div id="newsFeed" class="news-feed"><div class="news-loading"><span class="news-spinner"></span> Подключаем новостные источники…</div></div>
+<button id="newsLoadMore" class="news-load-more" hidden>Показать ещё</button>
+</section>
+<aside class="news-aside">
+<div class="news-aside-card"><span class="news-aside-kicker">AI MARKET ANALYST</span><div class="news-ai-icon">✳</div><h3>Анализ влияния новости</h3><p>Следующий этап — подключение OpenAI API: оценка тональности, значимости, затронутых эмитентов и возможного влияния на котировки.</p><div class="news-ai-state"><i></i> ИИ-анализ пока не подключён</div></div>
+<div class="news-aside-card news-source-card"><h3>Источники данных</h3><div id="newsSourceList"><div class="source-row"><span>MOEX ISS</span><b>Ожидание</b></div><div class="source-row"><span>Финам · Новости компаний</span><b>Ожидание</b></div><div class="source-row"><span>Smart-Lab · Новости</span><b>Ожидание</b></div></div><p>Публикуем заголовок, дату и ссылку на исходную публикацию. Доступность RSS зависит от внешнего агрегатора.</p><a href="https://www.moex.com/ru/news/" target="_blank" rel="noopener">Новости Московской биржи ↗</a></div>
+<div class="news-aside-card news-method-card"><h3>Как привязывается новость</h3><p>На тестовом этапе — поиск тикера и названия эмитента в заголовке и описании. Совпадение не означает, что новость обязательно повлияет на цену акции.</p></div>
+</aside>
+</div>
+<footer class="news-footer"><span>IDEA SCANNER · NEWS TEST PAGE</span><span>Открытые источники · возможны задержки и пропуски</span></footer>
+</div></main></div>
+<script src="./news.js" defer></script></body></html>

@@ -171,10 +171,10 @@ function moscowParts(){
 }
 function moscowDate(){const p=moscowParts();return p.year+'-'+p.month+'-'+p.day}
 function quoteFreshness(x){
- const timePattern=/^(\\d{1,2}):(\\d{2})(?::(\\d{2}))?$/;
+ const timePattern=/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/;
  const update=String(x?.UPDATETIME||'').match(timePattern);
  const trade=String(x?.TIME||'').match(timePattern);
- const sys=String(x?.SYSTIME||'').match(/^(\\d{4})-(\\d{2})-(\\d{2})[ T](\\d{2}):(\\d{2}):(\\d{2})$/);
+ const sys=String(x?.SYSTIME||'').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})$/);
  const tradeDate=String(x?.TRADEDATE||'');
  if(!update||!trade||!sys||!(Number(x?.price)>0))return null;
  const now=Date.now(),date=sys[1]+'-'+sys[2]+'-'+sys[3];
@@ -186,7 +186,7 @@ function quoteFreshness(x){
   updateDate=d.toISOString().slice(0,10);
  }
  const updateStamp=Date.parse(updateDate+'T'+update[1].padStart(2,'0')+':'+update[2]+':'+(update[3]||'00')+'+03:00');
- const actualTradeDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(tradeDate)?tradeDate:date;
+ const actualTradeDate=/^\d{4}-\d{2}-\d{2}$/.test(tradeDate)?tradeDate:date;
  const tradeStamp=Date.parse(actualTradeDate+'T'+trade[1].padStart(2,'0')+':'+trade[2]+':'+(trade[3]||'00')+'+03:00');
  if(!Number.isFinite(updateStamp)||!Number.isFinite(tradeStamp))return null;
  const updateAge=(now-updateStamp)/60000,tradeAge=(now-tradeStamp)/60000;

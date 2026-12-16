@@ -221,7 +221,7 @@ async function loadStockTradingCalendar(today){
  try{
   const url=API+'/calendars/?show_all_days=1&from='+fromDate+'&till='+encodeURIComponent(today)+'&iss.meta=off&iss.only=off_days&off_days.columns=tradedate,stock_workday,stock_trade_session_date,stock_reason';
   const j=await getJSON(url,12000),rows=tableRows(j.off_days),map=new Map();
-  rows.forEach(r=>{const d=String(r.tradedate||'').slice(0,10);if(/^\\d{4}-\\d{2}-\\d{2}$/.test(d))map.set(d,Number(r.stock_workday)===1)});
+  rows.forEach(r=>{const d=String(r.tradedate||'').slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(d))map.set(d,Number(r.stock_workday)===1)});
   return map.size?map:null;
  }catch(e){console.warn('MOEX stock calendar unavailable; using weekday fallback',e);return null}
 }

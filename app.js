@@ -219,7 +219,8 @@ function withLiveQuote(candles,quote){
  if(!last||!Number.isFinite(price)||price<=0)return null;
  const parsed=Date.parse(quoteDate+'T00:00:00+03:00'),todayMs=Date.parse(today+'T00:00:00+03:00');
  const ageDays=(todayMs-parsed)/86400000;
- const sessionAge=tradingSessionAgeDays(quoteDate,today);\n if(!Number.isFinite(ageDays)||ageDays<0||ageDays>7||sessionAge===null||sessionAge>5)return null;
+ const sessionAge=tradingSessionAgeDays(quoteDate,today);
+ if(!Number.isFinite(ageDays)||ageDays<0||ageDays>7||sessionAge===null||sessionAge>5)return null;
  if(quoteDate===today){
   last.close=price;last.high=Math.max(last.high,price);last.low=Math.min(last.low,price);
   if(Number(quote.volumeToday)>0)last.volume=Number(quote.volumeToday);

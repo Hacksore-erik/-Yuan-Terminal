@@ -880,21 +880,33 @@ button,input,select,textarea{max-width:100%}
 .breadth-legend>div{grid-template-columns:9px auto auto}
 .breadth-donut{background:#edf1f6}
 
-/* v82 · Rebuilt market pulse: IMOEX, sector indices, and TQBR movers */
-.overview-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch}
-.index-card,.sector-card{min-height:100%}
-.pulse-card-title{font-size:12px;letter-spacing:-.2px;color:#344256;margin:8px 0 0;font-family:Manrope,sans-serif;font-weight:800}
-#sectorGrid.sector-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:0;margin-top:8px}
-#sectorGrid .sector-row{min-height:35px;padding:7px 0;gap:8px}
-#sectorGrid .sector-row b{font-size:10px;line-height:1.2}
-#sectorGrid .sector-row small{font-size:8px;line-height:1.2;margin-top:2px}
-#sectorGrid .sector-row strong{font-size:10px}
-.sector-disclaimer{font-size:8px;line-height:1.4;color:#9aa6b5;margin:8px 0 0}
-.overview-lower{grid-template-columns:minmax(0,1fr);margin-top:12px}
-.movers-card .leader-columns{margin-top:12px}
-.movers-card .leader-row{padding:9px 0}
-.movers-card .leader-row b{font-size:10px}
-.movers-card .leader-row small{font-size:8px}
-.movers-card .leader-row strong{font-size:11px}
-@media(max-width:900px){.overview-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
-@media(max-width:620px){.overview-grid{grid-template-columns:1fr;gap:9px}#sectorGrid.sector-grid{grid-template-columns:1fr;column-gap:0}.overview-lower{grid-template-columns:1fr}.movers-card .leader-columns{gap:12px}}
+/* v83 · Restore familiar pulse layout with richer index and sector infographics */
+.breadth-legend>div:nth-child(3){display:none!important}
+.breadth-legend>div{grid-template-columns:9px minmax(0,1fr) auto}
+.index-range-track{height:7px;position:relative;margin:15px 2px 8px;border-radius:20px;background:linear-gradient(90deg,#dce5ef,#b9c9dc);overflow:visible}
+.index-range-track:before{content:"";position:absolute;left:0;right:0;top:-4px;height:15px;border-left:1px solid #9aa8b8;border-right:1px solid #9aa8b8;opacity:.5}
+.index-range-track>i{position:absolute;top:-4px;width:3px;height:15px;border-radius:3px;background:#3978cf;box-shadow:0 0 0 3px #3978cf25;transform:translateX(-50%)}
+#rangeSessionDate{margin-top:11px}
+.sector-summary{font-size:8px;color:#8794a5;margin:9px 0 2px}
+#sectorGrid.sector-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:5px}
+#sectorGrid .sector-row{min-height:44px;padding:7px 0;gap:10px}
+#sectorGrid .sector-name{display:block;min-width:0;flex:1}
+#sectorGrid .sector-name b{font-size:9px}
+#sectorGrid .sector-name small{font-size:8px;margin-top:2px}
+.sector-meter{height:5px;display:block;position:relative;max-width:180px;margin-top:6px;border-radius:8px;background:#eef1f5;overflow:hidden}
+.sector-zero{position:absolute;left:50%;top:-1px;height:7px;width:1px;background:#9ba7b6;z-index:2}
+.sector-fill{position:absolute;top:0;height:100%;border-radius:8px}
+.sector-fill.positive{background:#15956e}
+.sector-fill.negative{background:#d05b62}
+#sectorGrid .sector-row>strong{font-size:10px;min-width:54px;text-align:right}
+.leader-row{align-items:center}
+.leader-instrument{min-width:0;flex:1}
+.leader-instrument>span{min-width:0}
+.leader-row b{font-size:9px;white-space:normal;line-height:1.3}
+.leader-row small{font-size:8px;margin-top:2px}
+.leader-change-track{display:block;height:3px;max-width:110px;margin-top:5px;border-radius:8px;background:#eef1f5;overflow:hidden}
+.leader-change-track i{display:block;height:100%;border-radius:8px;background:#15956e}
+#overviewLosers .leader-change-track i{background:#d05b62}
+.leader-row strong{min-width:58px;text-align:right}
+@media(max-width:900px){.overview-grid{grid-template-columns:1fr 1fr}.index-card{grid-column:1/-1}.overview-lower{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.overview-grid{grid-template-columns:1fr}.index-card{grid-column:auto}.overview-lower{grid-template-columns:1fr}#sectorGrid .sector-row{min-height:42px}.sector-meter{max-width:220px}}

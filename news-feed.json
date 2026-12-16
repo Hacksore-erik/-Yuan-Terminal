@@ -1,0 +1,17 @@
+{
+  "updatedAt": null,
+  "sources": {
+    "finam": {
+      "ok": false,
+      "items": [],
+      "count": 0,
+      "error": "Ожидает первого обновления GitHub Actions"
+    },
+    "smartlab": {
+      "ok": false,
+      "items": [],
+      "count": 0,
+      "error": "Ожидает первого обновления GitHub Actions"
+    }
+  }
+}

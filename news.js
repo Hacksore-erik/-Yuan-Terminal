@@ -27,9 +27,9 @@ function parseRSS(xml,source){
   const linkNode=node.getElementsByTagName('link')[0];
   const link=linkNode?.getAttribute('href')||read(node,['link','guid']);
   const date=read(node,['pubDate','published','updated','date']);
-  const clean=description.replace(/<!\\[CDATA\\[|\\]\\]>/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').trim().slice(0,500);
+  const clean=description.replace(/<!\[CDATA\[|\]\]>/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').trim().slice(0,500);
   const fallback=source.includes('Smart-Lab')?'https://smart-lab.ru/news/':'https://www.finam.ru/analysis/conews/';
-  return {id:source+'-'+(link||i),title,description:clean,date:dateVal(date),source,url:/^https?:\\/\\//i.test(link)?link:fallback,companies:identify(title+' '+clean),kind:'company'};
+  return {id:source+'-'+(link||i),title,description:clean,date:dateVal(date),source,url:/^https?:\/\//i.test(link)?link:fallback,companies:identify(title+' '+clean),kind:'company'};
  });
 }
 const PROXIES=[

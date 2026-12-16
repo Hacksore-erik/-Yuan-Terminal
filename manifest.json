@@ -1,0 +1,1 @@
+{"name":"IDEA SCANNER — Московская биржа","short_name":"IDEA SCANNER","description":"Сканер инвестиционных идей российского рынка MOEX","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#f4f6f8","theme_color":"#101a26","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

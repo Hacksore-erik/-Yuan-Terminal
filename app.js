@@ -54,7 +54,7 @@ async function loadMarket(market,reset=true){
   state.all[market]=rows;
   state.lastUpdate=new Date();
   resolveNames(rows);
-  if(market==='shares'){renderMarketOverview();loadIndex()}
+  if(market==='shares'){renderMarketOverview()}
   if(state.market===market){
    $('connectionDot').classList.add('ok');$('connectionText').textContent='MOEX ISS подключён';
    $('marketStatus').textContent='Данные получены';
@@ -281,8 +281,9 @@ function drawChart(a){
 }
 $('showAdvancers').onclick=()=>{setView('shares');$('changeFilter').value='up';render()};$('showDecliners').onclick=()=>{setView('shares');$('changeFilter').value='down';render()};$('showTurnover').onclick=()=>{setView('shares');$('changeFilter').value='all';$('sortSelect').value='turnover';render()};$('overviewScanner').onclick=()=>setView('scanner');
 $('detailFav').onclick=()=>{if(state.selected)toggleFav(state.selected.SECID);$('detailFav').textContent=state.favorites.includes(state.selected.SECID)?'★ В избранном':'☆ В избранное'};$('backBtn').onclick=()=>{$('detailSection').classList.add('hidden');if(state.view==='scanner'){$('marketLayout').classList.add('hidden');$('scannerSection').classList.remove('hidden')}else{$('marketLayout').classList.remove('hidden');$('overviewDashboard').classList.toggle('hidden',state.view!=='overview')}};document.querySelectorAll('[data-chart-range]').forEach(b=>b.onclick=()=>{state.chartRange=b.dataset.chartRange;document.querySelectorAll('[data-chart-range]').forEach(x=>x.classList.toggle('active',x===b));if(state.selected)loadCandles(state.selected.SECID)});$('toggleSMA20').onchange=e=>{state.showSMA20=e.target.checked;if(state.candles.length)drawChart(state.candles)};$('toggleSMA50').onchange=e=>{state.showSMA50=e.target.checked;if(state.candles.length)drawChart(state.candles)};
-$('marketTabs').onclick=e=>{let b=e.target.closest('[data-market]');if(b)setMarket(b.dataset.market)};$('searchInput').oninput=render;$('filterBtn').onclick=()=>$('filterPanel').classList.toggle('hidden');['changeFilter','sortSelect','limitSelect'].forEach(id=>$(id).onchange=()=>{state.visible=+$('limitSelect').value;render()});$('clearFilters').onclick=()=>{$('changeFilter').value='all';$('sortSelect').value='turnover';$('searchInput').value='';render()};$('loadMore').onclick=()=>{state.visible+=25;render()};$('refreshBtn').onclick=()=>{loadMarket(state.market);if(state.market==='shares')loadIndex()};$('runScanner').onclick=scan;$('goScanner').onclick=()=>setView('scanner');document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+$('marketTabs').onclick=e=>{let b=e.target.closest('[data-market]');if(b)setMarket(b.dataset.market)};$('searchInput').oninput=render;$('filterBtn').onclick=()=>$('filterPanel').classList.toggle('hidden');['changeFilter','sortSelect','limitSelect'].forEach(id=>$(id).onchange=()=>{state.visible=+$('limitSelect').value;render()});$('clearFilters').onclick=()=>{$('changeFilter').value='all';$('sortSelect').value='turnover';$('searchInput').value='';render()};$('loadMore').onclick=()=>{state.visible+=25;render()};$('refreshBtn').onclick=()=>{loadMarket(state.market);loadIndex()};$('runScanner').onclick=scan;$('goScanner').onclick=()=>setView('scanner');document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
 setInterval(()=>{if(!document.hidden)loadMarket(state.market)},180000);
+ setInterval(()=>{if(!document.hidden)loadIndex(false)},60000);
 setInterval(()=>{if(state.selected&&!$('detailSection').classList.contains('hidden'))refreshDetailLive()},30000);
-loadMarket('shares');setView('overview');window.__ideaScannerReady=true;if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+loadMarket('shares');loadIndex();setView('overview');window.__ideaScannerReady=true;if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();

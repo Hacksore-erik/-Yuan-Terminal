@@ -616,3 +616,12 @@ button,input,select,textarea{max-width:100%}
 .diag-log>div{padding:7px;background:#fff;border-radius:7px;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
 .diag-copy{margin-top:9px;border:1px solid #e8c99e;background:#fff;border-radius:8px;padding:7px 10px;color:#81521e;font-size:11px;font-weight:700}
 @media(max-width:600px){.scanner-diagnostics{padding:12px}.diag-item>small{overflow-wrap:anywhere}}
+
+/* Issuer marks in instrument detail */
+.detail-issuer-head{display:flex;align-items:center;gap:11px;margin-top:8px}
+.detail-issuer-head h2{margin:0!important;min-width:0}
+.detail-issuer-logo .issuer-logo{width:46px;height:46px;border-radius:13px}
+.detail-issuer-logo .issuer-logo img{padding:6px}
+.fix-price-mark{display:block;width:100%;height:100%;padding:3px}
+.issuer-logo.fix-price-logo{background:#fff;border-color:#e4ebf2}
+@media(max-width:600px){.detail-issuer-head{gap:9px}.detail-issuer-logo .issuer-logo{width:40px;height:40px}}

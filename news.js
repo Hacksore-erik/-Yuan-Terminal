@@ -11,6 +11,7 @@ const issuers=[
 ];
 const aliases=issuers.flatMap(([ticker,name,full])=>[ticker,name,full].filter(Boolean).map(s=>({ticker,name,needle:s.toLocaleLowerCase('ru-RU')})));
 let items=[],visible=30,filter='all',sourceStatus={};
+const aiConfig=window.YUAN_AI_CONFIG||{mode:'test',workerUrl:''};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function identify(text){const t=String(text||'').toLocaleLowerCase('ru-RU');const found=[];for(const a of aliases){if(a.needle.length<3)continue;const re=new RegExp('(^|[^a-zа-яё0-9])'+a.needle.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-zа-яё0-9]|$)','i');if(re.test(t)&&!found.some(x=>x.ticker===a.ticker))found.push({ticker:a.ticker,name:a.name})}return found}
 function dateVal(v){const d=new Date(v);return Number.isNaN(+d)?null:d}
@@ -66,5 +67,25 @@ function render(){const q=$('newsSearch').value.trim().toLocaleLowerCase('ru-RU'
  if(!list.length){$('newsFeed').innerHTML='<div class="news-empty">По выбранным условиям публикаций не найдено.<br>Попробуйте другой фильтр или обновите ленту.</div>';return}
  $('newsFeed').innerHTML=list.slice(0,visible).map(x=>'<article class="news-item"><div class="news-item-meta"><span>'+timeText(x.date)+'</span><span>·</span><span class="news-source-tag">'+esc(x.source)+'</span>'+(x.companies.length?x.companies.slice(0,3).map(c=>'<span class="news-company-tag">'+esc(c.ticker)+' · '+esc(c.name)+'</span>').join(''):'')+'</div><h3>'+esc(x.title)+'</h3>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a></article>').join('')}
 async function refresh(){ $('newsFeed').innerHTML='<div class="news-loading"><span class="news-spinner"></span> Получаем публикации из источников…</div>';$('newsRefresh').textContent='…';sourceStatus={};const results=await Promise.allSettled(feeds.map(fetchFeed));let merged=[];results.forEach((r,i)=>{sourceStatus[feeds[i].id]=r.status==='fulfilled'?{ok:true,error:'Получено через '+r.value.via}:{ok:false,error:r.reason?.message||'Ошибка загрузки'};if(r.status==='fulfilled')merged.push(...r.value.items)});items=merge(merged);visible=30;updateSourceList();$('newsUpdated').textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('newsRefresh').textContent='↻';if(!items.length){$('newsFeed').innerHTML='<div class="news-empty news-error">Не удалось получить новости из доступных источников. Проверьте подключение и повторите запрос.<br><a href="https://www.moex.com/ru/news/" target="_blank" rel="noopener">Открыть новости MOEX ↗</a></div>';}else render()}
-$('newsRefresh').addEventListener('click',refresh);$('newsSearch').addEventListener('input',()=>{visible=30;render()});$('newsSort').addEventListener('change',render);$('newsFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;visible=30;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});$('newsLoadMore').addEventListener('click',()=>{visible+=30;render()});refresh();
+$('newsRefresh').addEventListener('click',refresh);$('newsSearch').addEventListener('input',()=>{visible=30;render()});$('newsSort').addEventListener('change',render);$('newsFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;visible=30;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});$('newsLoadMore').addEventListener('click',()=>{visible+=30;render()});
+const aiButton=$('newsAiTest');
+if(aiButton)aiButton.addEventListener('click',runAiTest);
+async function runAiTest(){
+ const state=$('newsAiState'),result=$('newsAiResult');
+ if(!items.length){state.textContent='Сначала загрузите новости';return}
+ if(!aiConfig.workerUrl){state.textContent='Worker ещё не развёрнут. Нужен URL Cloudflare Worker.';return}
+ const item=items[0];aiButton.disabled=true;aiButton.textContent='Анализируем…';state.textContent='Проверяем соединение с Groq…';result.innerHTML='';
+ try{
+  const health=await fetch(aiConfig.workerUrl.replace(/\/$/,'')+'/health',{cache:'no-store'});
+  if(!health.ok)throw Error('Worker health: HTTP '+health.status);
+  const response=await fetch(aiConfig.workerUrl.replace(/\/$/,'')+'/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:item.title,description:item.description,companies:item.companies})});
+  const data=await response.json();if(!response.ok||!data.ok)throw Error(data.error||('HTTP '+response.status));
+  const a=data.analysis||{};
+  const escv=esc;
+  result.innerHTML='<div class="news-ai-result-head"><b>ИИ-разбор · '+escv(data.model||'Groq')+'</b><span>'+escv(a.sentiment||'neutral').toUpperCase()+' · важность '+escv(a.importance??'—')+'/5</span></div><p><b>'+escv(a.summary||'')+'</b></p><p>'+escv(a.impact||'')+'</p><p>Горизонт: '+escv(a.horizon||'не определён')+' · Уверенность: '+escv(a.confidence||'—')+'</p>'+(Array.isArray(a.tickers)&&a.tickers.length?'<p>Тикеры: '+a.tickers.map(escv).join(', ')+'</p>':'')+(Array.isArray(a.risks)&&a.risks.length?'<ul>'+a.risks.map(x=>'<li>'+escv(x)+'</li>').join('')+'</ul>':'');
+  state.textContent='Groq подключён · тестовый запрос выполнен';
+ }catch(e){state.textContent='Ошибка ИИ: '+e.message}
+ finally{aiButton.disabled=false;aiButton.textContent='Повторить тест ИИ'}
+}
+refresh();
 })();

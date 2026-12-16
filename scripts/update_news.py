@@ -3,7 +3,7 @@ import re
 import urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urljoin
@@ -38,6 +38,10 @@ def parse_date(value):
     value = (value or "").strip()
     if not value:
         return ""
+    if re.fullmatch(r"\\d{1,2}:\\d{2}", value):
+        now = datetime.now(timezone(timedelta(hours=3)))
+        hour, minute = map(int, value.split(":"))
+        return now.replace(hour=hour, minute=minute, second=0, microsecond=0).astimezone(timezone.utc).isoformat()
     try:
         return parsedate_to_datetime(value).astimezone(timezone.utc).isoformat()
     except Exception:
@@ -115,7 +119,7 @@ class SmartLabParser(HTMLParser):
         if self.anchor:
             self.anchor["title"] += " " + data
         else:
-            match = re.search(r"(?:сегодня|вчера)?\\s*[,|]?\\s*(\\d{1,2}[. ]\\d{1,2}[. ]\\d{4}\\s+\\d{1,2}:\\d{2}|\\d{1,2}:\\d{2})", data, re.I)
+            match = re.search(r"(?:сегодня|вчера)?\s*[,|]?\s*(\d{1,2}[. ]\d{1,2}[. ]\d{4}\s+\d{1,2}:\d{2}|\d{1,2}:\d{2})", data, re.I)
             if match:
                 self.last_text_date = parse_date(match.group(1))
 

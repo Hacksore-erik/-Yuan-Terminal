@@ -177,32 +177,31 @@ function moscowParts(){
 }
 function moscowDate(){const p=moscowParts();return p.year+'-'+p.month+'-'+p.day}
 function quoteFreshness(x){
- const parseClock=value=>{
-  const m=String(value??'').trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
-  return m?{hour:Number(m[1]),minute:Number(m[2]),second:Number(m[3]||0),text:m[0]}:null;
- };
- const datePattern=/^\d{4}-\d{2}-\d{2}$/;
  const price=Number(x?.price);
- if(!Number.isFinite(price)||price<=0)return null;
+ if(!Number.isFinite(price)||price<=0)return{age:null,time:'н/д',stale:true,sessionActive:false,reason:'Нет корректной последней цены'};
  const parts=moscowParts(),today=moscowDate(),now=Date.now();
- const sys=String(x?.SYSTIME||'').trim().match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})$/);
+ const datePattern=/^\d{4}-\d{2}-\d{2}$/;
+ const parseStamp=value=>{
+  const s=String(value??'').trim();
+  const m=s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if(m)return{date:m[1],hour:Number(m[2]),minute:Number(m[3]),second:Number(m[4]||0),text:m[2].padStart(2,'0')+':'+m[3]+(m[4]?':'+m[4]:'')};
+  const t=s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  return t?{date:null,hour:Number(t[1]),minute:Number(t[2]),second:Number(t[3]||0),text:t[0]}:null;
+ };
  const tradeDate=String(x?.TRADEDATE||'').trim();
- const tradeClock=parseClock(x?.TIME);
- const updateClock=parseClock(x?.UPDATETIME);
- const date=datePattern.test(tradeDate)?tradeDate:(sys?sys[1]+'-'+sys[2]+'-'+sys[3]:today);
- // MOEX may omit TIME or UPDATETIME for individual instruments. One valid clock
- // together with TRADEDATE is enough; never require both optional fields.
- const clock=updateClock||tradeClock;
- if(!clock)return null;
+ const candidates=[parseStamp(x?.UPDATETIME),parseStamp(x?.TIME),parseStamp(x?.SYSTIME)].filter(Boolean);
+ if(!candidates.length)return{age:null,time:'н/д',stale:true,sessionActive:false,reason:'MOEX не передала время последней сделки'};
+ const clock=candidates[0];
+ const date=datePattern.test(tradeDate)?tradeDate:(clock.date||today);
  const stamp=Date.parse(date+'T'+String(clock.hour).padStart(2,'0')+':'+String(clock.minute).padStart(2,'0')+':'+String(clock.second).padStart(2,'0')+'+03:00');
- if(!Number.isFinite(stamp))return null;
+ if(!Number.isFinite(stamp))return{age:null,time:clock.text,stale:true,sessionActive:false,reason:'Не удалось разобрать время котировки'};
  const age=(now-stamp)/60000;
- if(age< -5)return null;
+ if(age< -5)return{age:0,time:clock.text,stale:true,sessionActive:false,reason:'Время котировки позже текущего времени'};
  const weekday=new Date(today+'T12:00:00+03:00').getDay();
  const minutes=Number(parts.hour)*60+Number(parts.minute);
  const sessionActive=weekday>=1&&weekday<=5&&minutes>=590&&minutes<=1430;
  const ageMinutes=Math.max(0,age);
- if(sessionActive&&ageMinutes>45)return{age:ageMinutes,time:clock.text,stale:true,sessionActive,reason:'Слишком старая котировка для активной сессии'};
+ if(sessionActive&&ageMinutes>45)return{age:ageMinutes,time:clock.text,stale:true,sessionActive,reason:'Котировка старше 45 минут в активную сессию'};
  if(!sessionActive&&ageMinutes>96*60)return{age:ageMinutes,time:clock.text,stale:true,sessionActive,reason:'Последняя котировка старше четырёх суток'};
  return{age:ageMinutes,time:clock.text,stale:false,sessionActive,reason:null};
 }

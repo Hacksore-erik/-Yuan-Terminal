@@ -347,7 +347,7 @@ async function scan(){
    const results=await Promise.all(batch.map(async base=>{
     const [q,c]=await Promise.allSettled([
      loadScannerQuote(base),
-     getJSON(API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(base.SECID)+'/candles.json?from='+encodeURIComponent(new Date(Date.now()-400*86400000).toISOString().slice(0,10))+'&till='+encodeURIComponent(moscowDate())+'&interval=24&iss.meta=off&limit=500',18000)
+     getJSON(API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(base.SECID)+'/candles.json?from='+encodeURIComponent(new Date(Date.now()-90*86400000).toISOString().slice(0,10))+'&till='+encodeURIComponent(moscowDate())+'&interval=24&iss.meta=off&limit=500',18000)
     ]);
     if(q.status!=='fulfilled'){quoteErrors++;return null}
     if(c.status!=='fulfilled'){failed++;return null}

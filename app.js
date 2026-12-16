@@ -174,19 +174,19 @@ async function loadLeaderUniverse(){
  let securities=[],marketdata=[],offset=0,limit=1000;
  try{
   while(offset<5000){
-   const url=API+'/engines/stock/markets/shares/securities.json?marketprice_board=1&iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,BOARDID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE,SECTYPE&marketdata.columns=SECID,BOARDID,LAST,OPEN,LOW,HIGH,VALTODAY,VOLTODAY,LASTCHANGEPRCNT,UPDATETIME,TIME,TRADEDATE,SYSTIME,MARKETPRICE&limit='+limit+'&start='+offset;
+   const url=API+'/engines/stock/markets/shares/securities.json?iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,BOARDID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE,SECTYPE&marketdata.columns=SECID,BOARDID,LAST,OPEN,LOW,HIGH,VALTODAY,VOLTODAY,LASTCHANGEPRCNT,UPDATETIME,TIME,TRADEDATE,SYSTIME,MARKETPRICE&limit='+limit+'&start='+offset;
    const j=await getJSON(url,18000),sec=tableRows(j.securities),md=tableRows(j.marketdata);
    if(!sec.length)break;
    securities.push(...sec);marketdata.push(...md);offset+=sec.length;
    if(sec.length<limit)break;
   }
-  const mdMap=new Map(marketdata.map(x=>[x.SECID,x]));
-  state.leaderRows=securities.map(sec=>{
-   const md=mdMap.get(sec.SECID)||{},raw=md.LAST??md.MARKETPRICE??sec.PREVPRICE,last=raw===null||raw===undefined||raw===''?null:Number(raw);
+  const mdMap=new Map(marketdata.map(x=>[String(x.SECID)+'|'+String(x.BOARDID||''),x]));
+  state.leaderRows=securities.filter(sec=>String(sec.BOARDID||'').toUpperCase()==='TQBR').map(sec=>{
+   const md=mdMap.get(String(sec.SECID)+'|'+String(sec.BOARDID||''))||{},raw=md.LAST??md.MARKETPRICE??sec.PREVPRICE,last=raw===null||raw===undefined||raw===''?null:Number(raw);
    let change=md.LASTCHANGEPRCNT===null||md.LASTCHANGEPRCNT===undefined?null:Number(md.LASTCHANGEPRCNT);
    if(change===null&&last!==null&&Number(sec.PREVPRICE))change=(last/Number(sec.PREVPRICE)-1)*100;
-   return{...sec,...md,price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,turnover:Number(md.VALTODAY)||0,volumeToday:Number(md.VOLTODAY)||0};
-  }).filter(x=>x.SECID&&String(x.BOARDID||'').toUpperCase()==='TQBR'&&x.change!==null&&Number.isFinite(x.change)&&!/(ОПИФ|ИПИФ|БПИФ|ЗПИФ|ПАЕВ|ETF|ФОНД|ИНВЕСТИЦИОННЫЙ ПАЙ)/i.test(String(x.SHORTNAME||'')+' '+String(x.SECNAME||'')));
+   return{...sec,...md,BOARDID:sec.BOARDID,price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,turnover:Number(md.VALTODAY)||0,volumeToday:Number(md.VOLTODAY)||0};
+  }).filter(x=>x.SECID&&x.change!==null&&Number.isFinite(x.change));
   resolveNames(state.leaderRows);
   return state.leaderRows.length;
  }catch(e){console.error('MOEX leaders universe:',e);state.leaderRows=[];return 0}

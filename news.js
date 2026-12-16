@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const feeds=[
  {id:'MOEX ISS',type:'moex',url:'https://iss.moex.com/iss/sitenews.json?iss.meta=off&iss.only=sitenews&limit=100'},
- {id:'Финам · Новости компаний',type:'rss',url:'https://www.finam.ru/analysis/conews/rsspoint'},
+ {id:'Финам · Новости компаний',type:'rss',url:'https://www.finam.ru/analysis/conews/rsspoint/'},
  {id:'Smart-Lab · Новости',type:'rss',url:'https://smart-lab.ru/news/rss'}
 ];
 const issuers=[
@@ -16,14 +16,55 @@ function identify(text){const t=String(text||'').toLocaleLowerCase('ru-RU');cons
 function dateVal(v){const d=new Date(v);return Number.isNaN(+d)?null:d}
 function normalizeMOEX(json){const b=json.sitenews||{},cols=b.columns||[],rows=b.data||[];return rows.map(r=>{const x=Object.fromEntries(cols.map((c,i)=>[c,r[i]]));const title=x.title||x.name||x.text||'Новость Московской биржи';return {id:'moex-'+(x.id||title),title,description:x.body||x.text||'',date:dateVal(x.published_at||x.date||x.created_at),source:'MOEX ISS',url:x.url&&/^https?:/.test(x.url)?x.url:'https://www.moex.com/ru/news/',companies:identify(title+' '+(x.body||'')),kind:'market'}})}
 function parseRSS(xml,source){const doc=new DOMParser().parseFromString(xml,'text/xml');if(doc.querySelector('parsererror'))throw Error('Источник вернул некорректный RSS');return [...doc.querySelectorAll('item')].map((n,i)=>{const title=n.querySelector('title')?.textContent?.trim()||'Без заголовка',description=n.querySelector('description')?.textContent||n.querySelector('content\\:encoded')?.textContent||'',link=n.querySelector('link')?.textContent?.trim()||'',date=n.querySelector('pubDate')?.textContent||n.querySelector('date')?.textContent||'';return {id:source+'-'+(link||i),title,description:description.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').slice(0,420),date:dateVal(date),source,url:/^https?:\/\//.test(link)?link:'https://www.finam.ru/',companies:identify(title+' '+description),kind:'company'}})}
-async function fetchFeed(feed){if(feed.type==='moex'){const r=await fetch(feed.url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return normalizeMOEX(await r.json())}
- const proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(feed.url);const r=await fetch(proxy,{cache:'no-store'});if(!r.ok)throw Error('Прокси HTTP '+r.status);return parseRSS(await r.text(),feed.id)}
+const PROXIES=[
+ url=>'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
+ url=>'https://corsproxy.io/?url='+encodeURIComponent(url),
+ url=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)
+];
+async function requestText(url){
+ const errors=[];
+ const targets=[url,...PROXIES.map(make=>make(url))];
+ for(const target of targets){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  try{
+   const r=await fetch(target,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/rss+xml, application/xml, text/xml, application/json, */*'}});
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const body=await r.text();
+   if(!body.trim())throw Error('Пустой ответ');
+   return {body,via:target===url?'напрямую':'резервный прокси'};
+  }catch(e){errors.push((e.name==='AbortError'?'тайм-аут':e.message||'ошибка сети'))}
+  finally{clearTimeout(timer)}
+ }
+ throw Error([...new Set(errors)].join('; '));
+}
+async function fetchFeed(feed){
+ const result=await requestText(feed.url);
+ if(feed.type==='moex'){
+  let json;try{json=JSON.parse(result.body)}catch{throw Error('Некорректный JSON MOEX ('+result.via+')')}
+  const rows=normalizeMOEX(json);
+  if(!rows.length)throw Error('MOEX ответила, но список новостей пуст ('+result.via+')');
+  return {items:rows,via:result.via};
+ }
+ const rows=parseRSS(result.body,feed.id);
+ if(!rows.length)throw Error('RSS доступен, но не содержит элементов item ('+result.via+')');
+ return {items:rows,via:result.via};
+}
 function timeText(d){if(!d)return 'Дата не указана';return d.toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
-function updateSourceList(){ $('newsSourceList').innerHTML=feeds.map(f=>'<div class="source-row"><span>'+esc(f.id)+'</span><b class="'+(sourceStatus[f.id]?'ok':'fail')+'">'+(sourceStatus[f.id]?'Подключён':'Недоступен')+'</b></div>').join('');const ok=Object.values(sourceStatus).filter(Boolean).length;$('newsSourcesOk').textContent=ok+'/'+feeds.length;$('newsConnection').textContent=ok?'ИСТОЧНИКИ: '+ok+'/'+feeds.length:'ИСТОЧНИКИ НЕДОСТУПНЫ'}
+function updateSourceList(){
+ $('newsSourceList').innerHTML=feeds.map(f=>{
+  const s=sourceStatus[f.id]||{ok:false,error:'Нет ответа'};
+  const label=s.ok?'Подключён':'Ошибка';
+  return '<div class="source-row" title="'+esc(s.error||'Источник отвечает')+'"><span>'+esc(f.id)+'</span><b class="'+(s.ok?'ok':'fail')+'">'+label+'</b></div>';
+ }).join('');
+ const ok=Object.values(sourceStatus).filter(s=>s.ok).length;
+ $('newsSourcesOk').textContent=ok+'/'+feeds.length;
+ $('newsConnection').textContent=ok?'ИСТОЧНИКИ: '+ok+'/'+feeds.length:'ИСТОЧНИКИ НЕДОСТУПНЫ';
+}
 function merge(list){const seen=new Set();return list.filter(x=>{const key=(x.url||x.title).toLowerCase().replace(/\?.*$/,'');if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>(b.date?.getTime()||0)-(a.date?.getTime()||0))}
 function render(){const q=$('newsSearch').value.trim().toLocaleLowerCase('ru-RU'),sort=$('newsSort').value;let list=items.filter(x=>filter==='company'?x.companies.length>0:filter==='market'?x.companies.length===0:true);if(q)list=list.filter(x=>(x.title+' '+x.description+' '+x.companies.map(c=>c.ticker+' '+c.name).join(' ')).toLocaleLowerCase('ru-RU').includes(q));list.sort((a,b)=>{const d=(a.date?.getTime()||0)-(b.date?.getTime()||0);return sort==='old'?d:-d});$('newsFeedCount').textContent=list.length+' публикаций';$('newsTotal').textContent=items.length;$('newsCompanies').textContent=new Set(items.flatMap(x=>x.companies.map(c=>c.ticker))).size;$('newsLoadMore').hidden=list.length<=visible;
  if(!list.length){$('newsFeed').innerHTML='<div class="news-empty">По выбранным условиям публикаций не найдено.<br>Попробуйте другой фильтр или обновите ленту.</div>';return}
  $('newsFeed').innerHTML=list.slice(0,visible).map(x=>'<article class="news-item"><div class="news-item-meta"><span>'+timeText(x.date)+'</span><span>·</span><span class="news-source-tag">'+esc(x.source)+'</span>'+(x.companies.length?x.companies.slice(0,3).map(c=>'<span class="news-company-tag">'+esc(c.ticker)+' · '+esc(c.name)+'</span>').join(''):'')+'</div><h3>'+esc(x.title)+'</h3>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a></article>').join('')}
-async function refresh(){ $('newsFeed').innerHTML='<div class="news-loading"><span class="news-spinner"></span> Получаем публикации из источников…</div>';$('newsRefresh').textContent='…';sourceStatus={};const results=await Promise.allSettled(feeds.map(fetchFeed));let merged=[];results.forEach((r,i)=>{sourceStatus[feeds[i].id]=r.status==='fulfilled';if(r.status==='fulfilled')merged.push(...r.value)});items=merge(merged);visible=30;updateSourceList();$('newsUpdated').textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('newsRefresh').textContent='↻';if(!items.length){$('newsFeed').innerHTML='<div class="news-empty news-error">Не удалось получить новости из доступных источников. Проверьте подключение и повторите запрос.<br><a href="https://www.moex.com/ru/news/" target="_blank" rel="noopener">Открыть новости MOEX ↗</a></div>';}else render()}
+async function refresh(){ $('newsFeed').innerHTML='<div class="news-loading"><span class="news-spinner"></span> Получаем публикации из источников…</div>';$('newsRefresh').textContent='…';sourceStatus={};const results=await Promise.allSettled(feeds.map(fetchFeed));let merged=[];results.forEach((r,i)=>{sourceStatus[feeds[i].id]=r.status==='fulfilled'?{ok:true,error:'Получено через '+r.value.via}:{ok:false,error:r.reason?.message||'Ошибка загрузки'};if(r.status==='fulfilled')merged.push(...r.value.items)});items=merge(merged);visible=30;updateSourceList();$('newsUpdated').textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('newsRefresh').textContent='↻';if(!items.length){$('newsFeed').innerHTML='<div class="news-empty news-error">Не удалось получить новости из доступных источников. Проверьте подключение и повторите запрос.<br><a href="https://www.moex.com/ru/news/" target="_blank" rel="noopener">Открыть новости MOEX ↗</a></div>';}else render()}
 $('newsRefresh').addEventListener('click',refresh);$('newsSearch').addEventListener('input',()=>{visible=30;render()});$('newsSort').addEventListener('change',render);$('newsFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;visible=30;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});$('newsLoadMore').addEventListener('click',()=>{visible+=30;render()});refresh();
 })();

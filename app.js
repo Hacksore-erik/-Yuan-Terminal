@@ -194,8 +194,43 @@ function openTradeModal(mode,trade){
  modal.dataset.mode=mode;modal.dataset.tradeId=isClose?String(t.id):'';modal.dataset.payload=isClose?'':JSON.stringify(t);modal.classList.remove('hidden');document.body.classList.add('trade-modal-open');
  const form=$('tradeEntryForm');form.onsubmit=e=>{e.preventDefault();const fd=new FormData(form);
  if(isClose){const current=state.trades.find(x=>String(x.id)===modal.dataset.tradeId);if(!current)return;const exit=Number(fd.get('exit'));if(!Number.isFinite(exit)||exit<=0){toast('Укажи корректную цену выхода');return}current.exit=exit;current.exitDate=String(fd.get('exitDate')||localDateValue());current.status='closed';current.closedAt=new Date().toISOString();saveTrades();closeTradeModal();renderTrades();toast('Сделка '+current.ticker+' закрыта')}
- else{const snap=JSON.parse(modal.dataset.payload||'{}'),entry=Number(fd.get('entry')),quantity=Number(fd.get('quantity'));if(!Number.isFinite(entry)||entry<=0){toast('Укажи корректную цену входа');return}const item={id:Date.now()+'-'+Math.random().toString(36).slice(2,8),ticker:String(snap.SECID||snap.ticker||''),name:String(snap.name||''),direction:snap.status==='short'||snap.direction==='short'?'short':'long',entry,entryDate:String(fd.get('entryDate')||localDateValue()),quantity:Number.isFinite(quantity)&&quantity>0?quantity:null,status:'open',exit:null,exitDate:null,qualityScore:Number(snap.qualityScore)||null,modelLabel:String(snap.modelLabel||''),reasons:Array.isArray(snap.reasons)?snap.reasons.slice(0,4):[],createdAt:new Date().toISOString()};state.trades.unshift(item);saveTrades();closeTradeModal();renderTrades();toast('Сделка '+item.ticker+' добавлена в журнал')}
+ else{const snap=JSON.parse(modal.dataset.payload||'{}'),entry=Number(fd.get('entry')),quantity=Number(fd.get('quantity'));if(!Number.isFinite(entry)||entry<=0){toast('Укажи корректную цену входа');return}const item={id:Date.now()+'-'+Math.random().toString(36).slice(2,8),ticker:String(snap.SECID||snap.ticker||''),name:String(snap.name||''),direction:snap.status==='short'||snap.direction==='short'?'short':'long',entry,entryDate:String(fd.get('entryDate')||localDateValue()),quantity:Number.isFinite(quantity)&&quantity>0?quantity:null,status:'open',exit:null,exitDate:null,qualityScore:Number(snap.qualityScore)||null,stop:Number(snap.stop)>0?Number((entry*(1+(snap.status==='short'?1:-1)*Math.abs(Number(snap.stop)-Number(snap.entry||snap.last||entry))/Number(snap.entry||snap.last||entry))).toFixed(6)):null,target:Number(snap.target)>0?Number((entry*(1+(snap.status==='short'?-1:1)*Math.abs(Number(snap.target)-Number(snap.entry||snap.last||entry))/Number(snap.entry||snap.last||entry))).toFixed(6)):null,modelLabel:String(snap.modelLabel||''),reasons:Array.isArray(snap.reasons)?snap.reasons.slice(0,4):[],createdAt:new Date().toISOString()};state.trades.unshift(item);saveTrades();closeTradeModal();renderTrades();toast('Сделка '+item.ticker+' добавлена в журнал')}
  };
+}
+let tradeMonitorBusy=false;
+async function monitorOpenTrades(){
+ if(tradeMonitorBusy||document.hidden)return;
+ const open=state.trades.filter(t=>t.status==='open'&&Number(t.entry)>0&&Number(t.stop)>0&&Number(t.target)>0);
+ if(!open.length)return;
+ tradeMonitorBusy=true;let changed=false;
+ try{
+  const ids=[...new Set(open.map(t=>t.ticker))];
+  for(let i=0;i<ids.length;i+=4){
+   const batch=ids.slice(i,i+4);
+   const results=await Promise.allSettled(batch.map(async id=>{
+    const url=API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(id)+'.json?iss.meta=off&iss.only=marketdata&marketdata.columns=SECID,LAST,MARKETPRICE,TRADEDATE,TIME,UPDATETIME,SYSTIME';
+    const j=await getJSON(url,10000),row=tableRows(j.marketdata).find(x=>x.SECID===id);
+    if(!row)throw Error('Нет котировки '+id);
+    const raw=row.LAST??row.MARKETPRICE,price=Number(raw);
+    if(!Number.isFinite(price)||price<=0)throw Error('Нет корректной цены '+id);
+    const freshness=quoteFreshness({...row,price},null);
+    if(freshness.stale)throw Error('Котировка '+id+' не прошла проверку свежести: '+freshness.reason);
+    return{id,price};
+   }));
+   for(const result of results){
+    if(result.status!=='fulfilled')continue;
+    const {id,price}=result.value;
+    for(const t of open.filter(x=>x.ticker===id&&x.status==='open')){
+     const stopHit=t.direction==='short'?price>=Number(t.stop):price<=Number(t.stop);
+     const targetHit=t.direction==='short'?price<=Number(t.target):price>=Number(t.target);
+     if(!stopHit&&!targetHit)continue;
+     t.status='closed';t.exit=price;t.exitDate=moscowDate();t.closedAt=new Date().toISOString();t.closeReason=stopHit?'stop':'target';t.closeSource='MOEX auto';changed=true;
+    }
+   }
+  }
+  if(changed){saveTrades();renderTrades();const recent=state.trades.filter(t=>t.status==='closed'&&t.closeSource==='MOEX auto'&&Date.now()-Date.parse(t.closedAt||0)<15000);recent.forEach(t=>toast(t.ticker+' автоматически закрыта: '+(t.closeReason==='stop'?'стоп-лосс':'тейк-профит')))}
+ }catch(e){console.warn('Trade monitor:',e)}
+ finally{tradeMonitorBusy=false}
 }
 function closeTradeModal(){const modal=$('tradeModal');if(modal)modal.classList.add('hidden');document.body.classList.remove('trade-modal-open')}
 function renderTrades(){
@@ -204,7 +239,7 @@ function renderTrades(){
  $('journalStats').innerHTML=stat('WIN RATE',winRate===null?'—':winRate.toFixed(1).replace('.',',')+'%',closed.length+' закрытых сделок')+stat('ЗАКРЫТЫЕ / ОТКРЫТЫЕ',closed.length+' / '+open.length,wins.length+' прибыльных · '+losses.length+' убыточных'+(flat.length?' · '+flat.length+' без изменения':''))+stat('СРЕДНИЙ РЕЗУЛЬТАТ',avg===null?'—':(avg>0?'+':'')+avg.toFixed(2).replace('.',',')+'%','По закрытым сделкам')+stat('ФИНАНСОВЫЙ РЕЗУЛЬТАТ',rubKnown?(rub>0?'+':'')+rub.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽':'—',rubKnown?'По сделкам с указанным количеством':'Укажи количество акций для расчёта ₽');
  $('journalCount').textContent=state.trades.length+' записей · '+open.length+' открытых · '+closed.length+' закрытых';$('tradeNavCount').textContent=String(open.length);
  const filter=$('journalFilter')?.value||'all',list=state.trades.filter(x=>filter==='all'||x.status===filter);
- $('journalList').innerHTML=list.length?list.map(t=>{const p=tradePnl(t),r=tradePnlRub(t),isOpen=t.status==='open',dir=t.direction==='short'?'SHORT':'LONG',sign=p>0?'+':'';return '<article class="journal-trade '+(isOpen?'is-open':'is-closed')+'"><div class="journal-trade-main"><div class="journal-trade-title"><b>'+clean(t.ticker)+'</b><span class="trade-direction '+t.direction+'">'+dir+'</span><span class="trade-state '+(isOpen?'open':'closed')+'">'+(isOpen?'Открыта':'Закрыта')+'</span></div><small>'+clean(t.name||'')+' · Вход '+tradeDateLabel(t.entryDate)+' · '+(t.quantity?Number(t.quantity).toLocaleString('ru-RU')+' шт.':'количество не задано')+'</small><div class="journal-trade-prices"><span>Вход <b>'+fmt(t.entry,2)+' ₽</b></span><span>Выход <b>'+(isOpen?'—':fmt(t.exit,2)+' ₽')+'</b></span>'+(isOpen?'':'<span>Результат <b class="'+(p>0?'positive':p<0?'negative':'')+'">'+sign+p.toFixed(2).replace('.',',')+'%'+(r!==null?' · '+(r>0?'+':'')+r.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽':'')+'</b></span>')+'</div>'+(t.modelLabel?'<div class="journal-trade-model">'+clean(t.modelLabel)+(t.qualityScore?' · рейтинг '+t.qualityScore+'/100':'')+'</div>':'')+'</div><div class="journal-trade-actions">'+(isOpen?'<button class="primary-btn" data-close-trade="'+clean(t.id)+'">Закрыть</button>':'<button class="secondary-btn" data-delete-trade="'+clean(t.id)+'">Удалить</button>')+'</div></article>'}).join(''):'<div class="empty-state">'+(state.trades.length?'По этому фильтру сделок нет.':'Пока нет сделок. Нажми «＋ Сделка» в карточке сигнала, чтобы зафиксировать вход.')+'</div>';
+ $('journalList').innerHTML=list.length?list.map(t=>{const p=tradePnl(t),r=tradePnlRub(t),isOpen=t.status==='open',dir=t.direction==='short'?'SHORT':'LONG',sign=p>0?'+':'';return '<article class="journal-trade '+(isOpen?'is-open':'is-closed')+'"><div class="journal-trade-main"><div class="journal-trade-title"><b>'+clean(t.ticker)+'</b><span class="trade-direction '+t.direction+'">'+dir+'</span><span class="trade-state '+(isOpen?'open':'closed')+'">'+(isOpen?'Открыта':'Закрыта')+'</span></div><small>'+clean(t.name||'')+' · Вход '+tradeDateLabel(t.entryDate)+' · '+(t.quantity?Number(t.quantity).toLocaleString('ru-RU')+' шт.':'количество не задано')+'</small><div class="journal-trade-prices"><span>Вход <b>'+fmt(t.entry,2)+' ₽</b></span>'+(isOpen?'<span>Стоп <b>'+fmt(t.stop,2)+' ₽</b></span><span>Цель <b>'+fmt(t.target,2)+' ₽</b></span>':'<span>Выход <b>'+fmt(t.exit,2)+' ₽</b></span>')+(isOpen?'':'<span>Результат <b class="'+(p>0?'positive':p<0?'negative':'')+'">'+sign+p.toFixed(2).replace('.',',')+'%'+(r!==null?' · '+(r>0?'+':'')+r.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽':'')+'</b></span>')+'</div>'+(t.closeReason?'<div class="journal-trade-model">Автозакрытие: '+(t.closeReason==='stop'?'стоп-лосс':'тейк-профит')+'</div>':'')+(t.modelLabel?'<div class="journal-trade-model">'+clean(t.modelLabel)+(t.qualityScore?' · рейтинг '+t.qualityScore+'/100':'')+'</div>':'')+'</div><div class="journal-trade-actions">'+(isOpen?'<button class="primary-btn" data-close-trade="'+clean(t.id)+'">Закрыть</button>':'<button class="secondary-btn" data-delete-trade="'+clean(t.id)+'">Удалить</button>')+'</div></article>'}).join(''):'<div class="empty-state">'+(state.trades.length?'По этому фильтру сделок нет.':'Пока нет сделок. Нажми «＋ Сделка» в карточке сигнала, чтобы зафиксировать вход.')+'</div>';
  document.querySelectorAll('[data-close-trade]').forEach(b=>b.onclick=()=>{const t=state.trades.find(x=>String(x.id)===b.dataset.closeTrade);if(t)openTradeModal('close',t)});
  document.querySelectorAll('[data-delete-trade]').forEach(b=>b.onclick=()=>{const id=b.dataset.deleteTrade;state.trades=state.trades.filter(x=>String(x.id)!==id);saveTrades();renderTrades();toast('Запись удалена')});
 }
@@ -634,5 +669,7 @@ $('marketTabs').onclick=e=>{let b=e.target.closest('[data-market]');if(b)setMark
 setInterval(()=>{if(!document.hidden)loadMarket(state.market)},180000);
  setInterval(()=>{if(!document.hidden)loadIndex(false)},60000);
 setInterval(()=>{if(state.selected&&!$('detailSection').classList.contains('hidden'))refreshDetailLive()},30000);
+setInterval(()=>{monitorOpenTrades()},30000);
+setTimeout(()=>{monitorOpenTrades()},5000);
 loadMarket('shares');loadIndex();setView('overview');window.__ideaScannerReady=true;if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();

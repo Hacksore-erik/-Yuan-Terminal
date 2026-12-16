@@ -836,3 +836,21 @@ button,input,select,textarea{max-width:100%}
 
 /* v75 · Remove the four redundant top summary tiles */
 .stats-grid{display:none!important}
+
+
+/* v76 · Full constituent lists from official MOEX sector indices */
+.sector-grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.sector-group{border:1px solid #e8edf4;border-radius:11px;background:#fff;overflow:hidden}
+.sector-group-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:11px 12px;background:#f7faff;border-bottom:1px solid #edf1f6}
+.sector-group-head b,.sector-group-head small{display:block}
+.sector-group-head b{font-size:10px;color:#304158}
+.sector-group-head small{font-size:8px;color:#8b98a9;margin-top:3px}
+.sector-index{font:8px 'DM Mono',monospace;color:#8c9bb0}
+.sector-group-head>strong{font:10px 'DM Mono',monospace;white-space:nowrap}
+.sector-constituents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;padding:2px 12px}
+.sector-constituent{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:8px 0;border-bottom:1px solid #f0f3f7}
+.sector-constituent b{display:block;font:700 9px 'DM Mono',monospace;color:#34465e}
+.sector-constituent small{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;color:#9aa5b3;margin-top:3px}
+.sector-constituent strong{font:9px 'DM Mono',monospace;white-space:nowrap}
+.sector-no-quote{color:#aab3bf}
+@media(max-width:620px){.sector-group-head{gap:7px;padding:10px}.sector-constituents{grid-template-columns:1fr;column-gap:0;padding:2px 10px}.sector-constituent small{max-width:220px}}

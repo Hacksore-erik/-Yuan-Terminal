@@ -6,7 +6,7 @@
 - MOEX ISS: https://iss.moex.com/iss/
 - Документация: https://iss.moex.com/iss/reference/
 - Акции: основной режим TQBR.
-- Облигации: доска TQOB (если доступна в ISS).
+- Облигации: фондовый рынок bonds (список инструментов MOEX ISS).
 - Фьючерсы: срочный рынок FORTS.
 - Индекс IMOEX.
 

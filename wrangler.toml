@@ -1,0 +1,4 @@
+name = "yuan-terminal-news-ai-test"
+main = "groq-worker.js"
+compatibility_date = "2026-12-16"
+workers_dev = true

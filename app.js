@@ -7,7 +7,7 @@ function loadScannerSettings(){try{return{...scannerDefaults,...JSON.parse(local
 const scannerSettings=loadScannerSettings();
 function saveScannerSettings(){scannerSettings.universe=Number($('scannerUniverse').value);scannerSettings.minCandles=Number($('scannerMinCandles').value);scannerSettings.maxHistoryAge=Number($('scannerMaxAge').value);try{localStorage.setItem('idea-scanner-settings',JSON.stringify(scannerSettings))}catch(e){}const note=$('scannerSettingsNote');if(note)note.textContent='Настройки сохранены на этом устройстве';}
 function resetScannerSettings(){Object.assign(scannerSettings,scannerDefaults);$('scannerUniverse').value=scannerSettings.universe;$('scannerMinCandles').value=scannerSettings.minCandles;$('scannerMaxAge').value=scannerSettings.maxHistoryAge;saveScannerSettings();toast('Настройки сканера сброшены');}
-const state={market:'shares',view:'overview',all:{shares:[],bonds:[],futures:[]},visible:25,favorites:loadFavorites(),selected:null,signals:[],trades:loadTrades(),candles:[],candleRequestId:0,lastUpdate:null,chartRange:'3M',showSMA20:true,showSMA50:true,liveBusy:false,indexCandles:[],indexQuote:null,indexMembers:[],sectorConstituents:null,sectorLoadPromise:null,loadingMarkets:{}};
+const state={market:'shares',view:'overview',all:{shares:[],bonds:[],futures:[]},visible:25,favorites:loadFavorites(),selected:null,signals:[],trades:loadTrades(),candles:[],candleRequestId:0,lastUpdate:null,chartRange:'3M',showSMA20:true,showSMA50:true,liveBusy:false,indexCandles:[],indexQuote:null,marketStats:null,indexMembers:[],sectorConstituents:null,sectorLoadPromise:null,loadingMarkets:{}};
 const config={shares:{title:'Акции',board:'TQBR',path:'/engines/stock/markets/shares/boards/TQBR/securities.json',subtitle:'Акции основного режима торгов · TQBR'},bonds:{title:'Облигации',board:'',path:'/engines/stock/markets/bonds/securities.json',subtitle:'Облигации фондового рынка Московской биржи'},futures:{title:'Фьючерсы',board:'',path:'/engines/futures/markets/forts/securities.json',subtitle:'Срочный рынок Московской биржи · FORTS'}};
 
 const issuerNames={SBER:'Сбербанк',SBERP:'Сбербанк (привилегированные)',GAZP:'Газпром',LKOH:'ЛУКОЙЛ',ROSN:'Роснефть',NVTK:'НОВАТЭК',GMKN:'Норильский никель',YDEX:'Яндекс',YNDX:'Яндекс',T:'Т-Технологии',TCSG:'Т-Технологии',VTBR:'Банк ВТБ',ALRS:'АЛРОСА',NLMK:'НЛМК',CHMF:'Северсталь',MAGN:'ММК',MTSS:'МТС',MGNT:'Магнит',FIVE:'X5 Group',X5:'X5 Group',OZON:'Ozon',HEAD:'HeadHunter',POSI:'Группа Позитив',ASTR:'Группа Астра',SVCB:'Совкомбанк',MOEX:'Московская биржа',AFLT:'Аэрофлот',IRAO:'Интер РАО',HYDR:'РусГидро',FEES:'Россети',TRNFP:'Транснефть — привилегированные',TATN:'Татнефть',TATNP:'Татнефть — привилегированные',SNGS:'Сургутнефтегаз',SNGSP:'Сургутнефтегаз — привилегированные',PHOR:'ФосАгро',PIKK:'ПИК',ETLN:'Эталон',SGZH:'Сегежа',RUAL:'РУСАЛ',ENPG:'Эн+ Групп',BSPB:'Банк Санкт-Петербург',BSPBP:'Банк Санкт-Петербург — привилегированные',CBOM:'Московский кредитный банк',RENI:'Ренессанс Страхование',SPBE:'СПБ Биржа',VKCO:'ВК',MAIL:'ВК',FIXP:'Fix Price',BELU:'Новабев Групп',ABIO:'Артген биотех',MVID:'М.Видео',DELI:'Делимобиль',WUSH:'Whoosh',LEAS:'Европлан',SMLT:'Самолёт',CARM:'КарМани',GEMC:'Юнайтед Медикал Груп'};
@@ -50,7 +50,7 @@ async function loadMarket(market,reset=true){
  try{
   let sec=[],md=[],offset=0,pageSize=1000;
   while(offset<5000){
-   const url=API+c.path+'?iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE,INSTRID,SECTYPE&marketdata.columns=SECID,LAST,OPEN,LOW,HIGH,VALTODAY,VOLTODAY,LASTCHANGEPRCNT,UPDATETIME,TIME,TRADEDATE,SYSTIME,MARKETPRICE&limit='+pageSize+'&start='+offset;
+   const url=API+c.path+'?iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE,INSTRID,SECTYPE&marketdata.columns=SECID,LAST,OPEN,LOW,HIGH,VALTODAY,VOLTODAY,NUMTRADES,LASTCHANGEPRCNT,UPDATETIME,TIME,TRADEDATE,SYSTIME,MARKETPRICE&limit='+pageSize+'&start='+offset;
    const j=await getJSON(url,18000);
    const pageSec=tableRows(j.securities),pageMd=tableRows(j.marketdata);
    if(!pageSec.length)break;
@@ -66,7 +66,7 @@ async function loadMarket(market,reset=true){
    if(change===null&&last!==null&&Number(s.PREVPRICE))change=(last/Number(s.PREVPRICE)-1)*100;
    const marketLast=m.LAST===null||m.LAST===undefined||m.LAST===''?NaN:Number(m.LAST),marketChange=m.LASTCHANGEPRCNT===null||m.LASTCHANGEPRCNT===undefined||m.LASTCHANGEPRCNT===''?NaN:Number(m.LASTCHANGEPRCNT);return{...s,...m,price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,marketLast:Number.isFinite(marketLast)&&marketLast>0?marketLast:null,marketChange:Number.isFinite(marketChange)?marketChange:null,turnover:Number(m.VALTODAY)||0,volumeToday:Number(m.VOLTODAY)||0};
   }).filter(x=>x.SECID);
-  if(market==='shares')rows=rows.filter(x=>x.SECID&&!/^(RUS|IMOEX)/.test(x.SECID)&&String(x.INSTRID||'').toUpperCase()==='EQIN');
+  if(market==='shares'){const equities=rows.filter(x=>x.SECID&&!/^(RUS|IMOEX)/.test(x.SECID)&&String(x.INSTRID||'').toUpperCase()==='EQIN'&&!isFundInstrument(x));state.marketStats={turnover:equities.reduce((sum,x)=>sum+(Number(x.VALTODAY)||0),0),trades:equities.reduce((sum,x)=>sum+(Number(x.NUMTRADES)||0),0),instruments:equities.filter(x=>(Number(x.VALTODAY)||0)>0).length,fetchedAt:new Date(),source:'MOEX ISS · TQBR'};rows=rows.filter(x=>x.SECID&&!/^(RUS|IMOEX)/.test(x.SECID)&&String(x.INSTRID||'').toUpperCase()==='EQIN')}
   state.all[market]=rows;
   state.lastUpdate=new Date();state.quoteSnapshotAt=state.lastUpdate;
   resolveNames(rows);
@@ -96,7 +96,7 @@ async function loadMarket(market,reset=true){
  }finally{state.loadingMarkets[market]=false}
 }
 function setIndexQuote(value,change){
- const v=Number(value),c=(change===null||change===undefined||change==='')?NaN:Number(change);state.indexQuote={value:Number.isFinite(v)&&v>0?v:null,change:Number.isFinite(c)?c:null};
+ const v=Number(value),c=(change===null||change===undefined||change==='')?NaN:Number(change);state.indexQuote={...state.indexQuote,value:Number.isFinite(v)&&v>0?v:null,change:Number.isFinite(c)?c:null};
  const valueEl=$('imoexValue'),changeEl=$('imoexChange'),overviewValue=$('overviewIndexValue'),overviewChange=$('overviewIndexChange');
  const display=Number.isFinite(v)&&v>0?fmt(v,1):'—',changeText=Number.isFinite(c)?pct(c):'Изменение н/д';
  if(valueEl)valueEl.textContent=display;
@@ -109,7 +109,7 @@ let indexRequestId=0;
 async function loadIndex(){
  const request=++indexRequestId;
  let quote=null,errors=[];
- const columns='SECID,CURRENTVALUE,CHANGE,VALUE,UPDATETIME';
+ const columns='SECID,CURRENTVALUE,CHANGE,VALUE,UPDATETIME,SYSTIME';
  const endpoints=[
   API+'/engines/stock/markets/index/securities/IMOEX.json?iss.meta=off&iss.only=marketdata&marketdata.columns='+columns,
   API+'/engines/stock/markets/index/securities.json?iss.meta=off&iss.only=marketdata&marketdata.columns='+columns
@@ -120,33 +120,24 @@ async function loadIndex(){
    if(!row)throw Error('MOEX ISS не вернул строку IMOEX');
    const value=[row.CURRENTVALUE,row.LAST,row.LASTVALUE,row.VALUE].map(Number).find(n=>Number.isFinite(n)&&n>0);
    const rawChange=[row.CHANGE,row.LASTCHANGEPRCNT,row.CHANGEPRCNT].map(Number).find(n=>Number.isFinite(n));
-   if(value){quote={value,change:rawChange??null,updated:row.UPDATETIME||null};break}
+   if(value){quote={value,change:rawChange??null,updated:row.UPDATETIME||row.SYSTIME||null,fetchedAt:new Date()};break}
    throw Error('В ответе MOEX нет текущего значения индекса');
   }catch(e){errors.push(e.message||'ошибка запроса')}
  }
  if(request!==indexRequestId)return;
  if(quote){
-  setIndexQuote(quote.value,quote.change);
+  state.indexQuote={...state.indexQuote,updated:quote.updated,fetchedAt:quote.fetchedAt,source:'MOEX ISS · текущая котировка'};setIndexQuote(quote.value,quote.change);
   const stamp=$('imoexChange'),overviewStamp=$('overviewIndexChange');
-  const label=quote.updated?'MOEX · '+quote.updated:'MOEX · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  const label=quote.updated?'Время MOEX · '+quote.updated:'Получено · '+quote.fetchedAt.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
   if(stamp)stamp.title=label;if(overviewStamp)overviewStamp.title=label;
  }
  await loadIndexHistory();
  if(request!==indexRequestId)return;
  if(!quote){
-  const last=state.indexCandles.at(-1),prev=state.indexCandles.at(-2);
-  const close=Number(last?.close),previous=Number(prev?.close);
-  if(Number.isFinite(close)&&close>0){
-   const change=Number.isFinite(previous)&&previous>0?(close/previous-1)*100:null;
-   setIndexQuote(close,change);
-   const label='Резерв: последняя дневная свеча MOEX · '+(last.begin||'дата не указана');
-   if($('imoexChange'))$('imoexChange').title=label;
-   if($('overviewIndexChange'))$('overviewIndexChange').title=label;
-  }else{
-   setIndexQuote(null,null);
-   if($('imoexChange')){$('imoexChange').textContent='Индекс временно недоступен';$('imoexChange').title=errors.join(' · ')}
-   if($('overviewIndexChange'))$('overviewIndexChange').title=errors.join(' · ');
-  }
+  state.indexQuote={value:null,change:null,updated:null,fetchedAt:null,error:errors.join(' · '),source:'MOEX ISS недоступен'};
+  setIndexQuote(null,null);
+  if($('imoexChange')){$('imoexChange').textContent='Нет актуальной котировки';$('imoexChange').title=errors.join(' · ')}
+  if($('overviewIndexChange')){$('overviewIndexChange').title=errors.join(' · ')}
  }
 }
 async function loadIndexHistory(){
@@ -221,14 +212,11 @@ function renderMarketOverview(){
  const low=Number(last.low),high=Number(last.high),close=Number(last.close);
  const hasRange=Number.isFinite(low)&&Number.isFinite(high)&&low>0&&high>low;
  const rangeCurrent=Number.isFinite(idxValue)&&idxValue>0?idxValue:close;
- set('marketTurnover',hasRange?fmt(high-low,1)+' п.':'—');
- set('marketAvgChange',hasRange?fmt(low,1)+' п.':'—');
- set('marketCoverage',hasRange?fmt(high,1)+' п.':'—');
- set('rangeSessionDate',last.begin||'Последняя доступная сессия');
+ const stats=state.marketStats||{};set('marketTurnover',stats.fetchedAt?money(stats.turnover):'—');set('marketAvgChange',stats.fetchedAt?fmt(stats.trades,0):'—');set('marketCoverage',stats.fetchedAt?fmt(stats.instruments,0):'—');set('rangeSessionDate',stats.fetchedAt?'Акции TQBR · данные MOEX ISS':'Ожидаем обороты MOEX');
  const marker=$('indexRangeMarker');
  if(marker){const pos=hasRange&&Number.isFinite(rangeCurrent)?Math.max(0,Math.min(100,(rangeCurrent-low)/(high-low)*100)):null;marker.style.left=pos===null?'50%':pos+'%';marker.style.display=pos===null?'none':'block'}
  const rangeTrack=$('indexRangeTrack');if(rangeTrack)rangeTrack.style.opacity=hasRange?'1':'.35';
- set('overviewStamp',state.lastUpdate?'Обновлено '+state.lastUpdate.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Ожидание данных');
+ const qAt=idx.fetchedAt,age=qAt?Math.max(0,Math.floor((Date.now()-qAt.getTime())/60000)):null;set('overviewStamp',age===null?(idx.error?'Нет связи с MOEX':'Ожидание данных'):age<=2?'MOEX · обновлено только что':age<=5?'MOEX · '+age+' мин. назад':'Устаревшие данные · '+age+' мин.');
  const equityMovers=rows.filter(x=>String(x.INSTRID||'').toUpperCase()==='EQIN'&&!isFundInstrument(x)&&Number.isFinite(x.marketLast)&&x.marketLast>0&&Number.isFinite(x.marketChange));
  const top=[...equityMovers].sort((a,b)=>b.marketChange-a.marketChange).slice(0,5),bottom=[...equityMovers].sort((a,b)=>a.marketChange-b.marketChange).slice(0,5);
  const topMax=Math.max(.01,...top.map(x=>Math.abs(x.marketChange))),bottomMax=Math.max(.01,...bottom.map(x=>Math.abs(x.marketChange)));
@@ -782,8 +770,8 @@ function drawChart(a){
 $('showAdvancers').onclick=()=>{setView('shares');$('changeFilter').value='up';render()};$('showDecliners').onclick=()=>{setView('shares');$('changeFilter').value='down';render()};$('showTurnover').onclick=()=>{setView('shares');$('changeFilter').value='all';$('sortSelect').value='turnover';render()};$('overviewScanner').onclick=()=>setView('scanner');
 $('detailFav').onclick=()=>{if(state.selected)toggleFav(state.selected.SECID);$('detailFav').textContent=state.favorites.includes(state.selected.SECID)?'★ В избранном':'☆ В избранное'};$('backBtn').onclick=()=>{$('detailSection').classList.add('hidden');if(state.view==='scanner'){$('marketLayout').classList.add('hidden');$('scannerSection').classList.remove('hidden')}else{$('marketLayout').classList.remove('hidden');$('overviewDashboard').classList.toggle('hidden',state.view!=='overview')}};document.querySelectorAll('[data-chart-range]').forEach(b=>b.onclick=()=>{state.chartRange=b.dataset.chartRange;document.querySelectorAll('[data-chart-range]').forEach(x=>x.classList.toggle('active',x===b));if(state.selected)loadCandles(state.selected.SECID)});$('toggleSMA20').onchange=e=>{state.showSMA20=e.target.checked;if(state.candles.length)drawChart(state.candles)};$('toggleSMA50').onchange=e=>{state.showSMA50=e.target.checked;if(state.candles.length)drawChart(state.candles)};
 $('marketTabs').onclick=e=>{let b=e.target.closest('[data-market]');if(b)setMarket(b.dataset.market)};$('searchInput').oninput=render;$('filterBtn').onclick=()=>$('filterPanel').classList.toggle('hidden');['changeFilter','sortSelect','limitSelect'].forEach(id=>$(id).onchange=()=>{state.visible=+$('limitSelect').value;render()});$('clearFilters').onclick=()=>{$('changeFilter').value='all';$('sortSelect').value='turnover';$('searchInput').value='';render()};$('loadMore').onclick=()=>{state.visible+=25;render()};$('refreshBtn').onclick=()=>{loadMarket(state.market);loadIndex()};$('scannerSettingsToggle').onclick=()=>{const body=$('scannerSettingsBody'),btn=$('scannerSettingsToggle'),opening=body.classList.contains('hidden');body.classList.toggle('hidden');btn.setAttribute('aria-expanded',String(opening));btn.textContent=opening?'✕ Свернуть':'⚙ Настроить'};$('scannerUniverse').value=scannerSettings.universe;$('scannerMinCandles').value=scannerSettings.minCandles;$('scannerMaxAge').value=scannerSettings.maxHistoryAge;['scannerUniverse','scannerMinCandles','scannerMaxAge'].forEach(id=>$(id).onchange=saveScannerSettings);$('scannerSettingsReset').onclick=resetScannerSettings;$('runScanner').onclick=scan;$('refreshResearch').onclick=()=>{researchState.loaded=false;renderResearch()};$('journalRefresh').onclick=renderTrades;$('journalFilter').onchange=renderTrades;$('journalDirection').onchange=renderTrades;$('journalSort').onchange=renderTrades;$('journalSearch').oninput=renderTrades;$('tradeModal').addEventListener('click',e=>{if(e.target.closest('[data-close-trade-modal]'))closeTradeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTradeModal()});document.querySelectorAll('[data-research-tab]').forEach(b=>b.onclick=()=>researchTab(b.dataset.researchTab));$('peerGroup').onchange=renderPeers;$('goSharesResearch').onclick=()=>setView('shares');$('goScanner').onclick=()=>setView('scanner');document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
-setInterval(()=>{if(!document.hidden)loadMarket(state.market)},180000);
- setInterval(()=>{if(!document.hidden)loadIndex(false)},60000);
+setInterval(()=>{if(!document.hidden)loadMarket('shares')},60000);
+ setInterval(()=>{if(!document.hidden)loadIndex()},30000);
 setInterval(()=>{if(state.selected&&!$('detailSection').classList.contains('hidden'))refreshDetailLive()},30000);
 setInterval(()=>{monitorOpenTrades()},30000);
 setTimeout(()=>{monitorOpenTrades()},5000);

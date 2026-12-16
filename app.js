@@ -328,14 +328,26 @@ async function scan(){
  state.signals=[];
  $('signalsBody').innerHTML='<div class="scan-progress"><b>Запрашиваем актуальные данные Московской биржи…</b><small>Предыдущие результаты очищены. Каждый тикер проверяется отдельно.</small></div>';
  let ticker=null;
+ const diagnostics=[];
+ const recordError=(code,stage,message,secid='')=>{
+  const msg=String(message||'Неизвестная ошибка').replace(/\\s+/g,' ').slice(0,220);
+  diagnostics.push({code,stage,message:msg,secid:String(secid||'—'),time:new Date().toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit'})});
+ };
+ const diagnosticPanel=()=>{
+  if(!diagnostics.length)return '';
+  const groups=new Map();
+  diagnostics.forEach(d=>{const key=d.code+'|'+d.message;const g=groups.get(key)||{...d,count:0,tickers:[]};g.count++;if(d.secid!=='—'&&!g.tickers.includes(d.secid))g.tickers.push(d.secid);groups.set(key,g)});
+  const items=[...groups.values()].sort((a,b)=>b.count-a.count).map(g=>'<div class="diag-item"><div class="diag-code">'+clean(g.code)+' · '+clean(g.stage)+'</div><b>'+clean(g.message)+'</b><small>Повторений: '+g.count+(g.tickers.length?' · Тикеры: '+clean(g.tickers.slice(0,10).join(', '))+(g.tickers.length>10?' …':''):'')+'</small></div>').join('');
+  return '<section class="scanner-diagnostics"><div class="diag-head"><b>Диагностика сканирования</b><span>'+diagnostics.length+' событий</span></div><p>Код показывает этап сбоя. Передайте этот блок вместе с тикером и временем при обращении.</p>'+items+'<details><summary>Журнал событий · '+diagnostics.length+'</summary><div class="diag-log">'+diagnostics.map(d=>'<div><b>'+clean(d.code)+'</b> · '+clean(d.time)+' · '+clean(d.secid)+'<br>'+clean(d.message)+'</div>').join('')+'</div><button type="button" class="diag-copy" id="copyScannerDiagnostics">Скопировать журнал ошибок</button></details></section>';
+ };
  try{
   while(state.loadingMarkets.shares)await new Promise(resolve=>setTimeout(resolve,120));
   const loaded=await loadMarket('shares');
-  if(!loaded)throw Error('MOEX не обновила список акций');
+  if(!loaded){recordError('E0001','Список инструментов','MOEX не обновила список акций');throw Error('E0001 · MOEX не обновила список акций')}
   const universe=(state.all.shares||[]).filter(x=>x.SECID&&!isFundInstrument(x));
   const ranked=universe.slice().sort((a,b)=>(Number(b.turnover)||0)-(Number(a.turnover)||0));
   const pool=ranked.slice(0,scannerSettings.universe);
-  if(!pool.length)throw Error('MOEX не вернула акции TQBR');
+  if(!pool.length){recordError('E0002','Список инструментов','MOEX не вернула акции TQBR');throw Error('E0002 · MOEX не вернула акции TQBR')}
   const calendar=await loadStockTradingCalendar(moscowDate());
   const started=Date.now();let processed=0,failed=0,staleHistory=0,freshQuotes=0,staleQuotes=0,quoteErrors=0;
   const elapsed=()=>{const n=Math.floor((Date.now()-started)/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
@@ -349,17 +361,17 @@ async function scan(){
      loadScannerQuote(base),
      getJSON(API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(base.SECID)+'/candles.json?from='+encodeURIComponent(new Date(Date.now()-90*86400000).toISOString().slice(0,10))+'&till='+encodeURIComponent(moscowDate())+'&interval=24&iss.meta=off&limit=500',18000)
     ]);
-    if(q.status!=='fulfilled'){quoteErrors++;return null}
-    if(c.status!=='fulfilled'){failed++;return null}
+    if(q.status!=='fulfilled'){quoteErrors++;recordError('E1001','Котировка',q.reason?.message||'Не удалось получить индивидуальную котировку',base.SECID);return null}
+    if(c.status!=='fulfilled'){failed++;recordError('E2001','Свечная история',c.reason?.message||'Не удалось загрузить свечи MOEX',base.SECID);return null}
     const quote=q.value,freshness=quoteFreshness(quote,calendar);
-    if(freshness.stale){staleQuotes++;return null}
+    if(freshness.stale){staleQuotes++;recordError('E1002','Актуальность котировки',freshness.reason||'Котировка устарела',base.SECID);return null}
     freshQuotes++;
     const candles=tableRows(c.value.candles).filter(x=>[x.open,x.high,x.low,x.close].every(v=>Number.isFinite(Number(v))&&Number(v)>0)).sort((a,b)=>String(a.begin||'').localeCompare(String(b.begin||'')));
-    if(candles.length<Math.max(50,scannerSettings.minCandles)){failed++;return null}
+    if(candles.length<Math.max(50,scannerSettings.minCandles)){failed++;recordError('E2002','Количество свечей','Получено '+candles.length+', требуется минимум '+Math.max(50,scannerSettings.minCandles),base.SECID);return null}
     const candleDate=String(candles.at(-1)?.begin||'').slice(0,10),age=tradingSessionAgeDays(candleDate,moscowDate(),calendar);
-    if(age===null||age>scannerSettings.maxHistoryAge){staleHistory++;return null}
-    const liveCandles=withLiveQuote(candles,quote,calendar);if(!liveCandles){staleHistory++;return null}
-    let analysis;try{analysis=calcSignal(liveCandles)}catch(e){failed++;return null}
+    if(age===null||age>scannerSettings.maxHistoryAge){staleHistory++;recordError('E2003','Свежесть истории','Последняя свеча '+(candleDate||'без даты')+'; возраст '+(age===null?'не определён':age+' торговых сессий')+', максимум '+scannerSettings.maxHistoryAge,base.SECID);return null}
+    const liveCandles=withLiveQuote(candles,quote,calendar);if(!liveCandles){staleHistory++;recordError('E2004','Сопоставление котировки и свечей','Дата котировки '+String(quote.TRADEDATE||'н/д')+' не совпадает с последней свечой '+(candleDate||'н/д')+'; объединение данных отменено',base.SECID);return null}
+    let analysis;try{analysis=calcSignal(liveCandles)}catch(e){failed++;recordError('E3001','Расчёт индикаторов',e?.message||'Не удалось рассчитать технические индикаторы',base.SECID);return null}
     analysis.last=quote.price;analysis.entry=quote.price;
     if(analysis.status!=='neutral'&&analysis.atr){analysis.stop=analysis.status==='long'?quote.price-analysis.atr*1.5:quote.price+analysis.atr*1.5;analysis.target=analysis.status==='long'?quote.price+analysis.atr*3:quote.price-analysis.atr*3}
     else{analysis.stop=null;analysis.target=null}
@@ -382,13 +394,14 @@ async function scan(){
    return '<article class="idea-card '+side+'" data-signal="'+clean(x.SECID)+'" data-direction="'+side+'"><div class="idea-card-head"><div class="idea-issuer">'+issuerLogo(x)+'<span><b>'+clean(issuerName(x))+'</b><small>'+clean(x.SECID)+' · АКЦИЯ TQBR</small></span></div><span class="idea-status '+side+'">'+label+'</span></div><div class="idea-card-primary"><div class="idea-card-price"><small>ПОСЛЕДНЯЯ ЦЕНА</small><b>'+fmt(x.last,2)+' <i>₽</i></b><span class="'+(Number(x.change)>=0?'positive':'negative')+'">'+pct(x.change)+'</span></div><div class="idea-score-row"><span class="idea-score">'+score+'<small>/ 12</small></span><div class="idea-score-copy"><b>Сила сценария</b><small>LONG '+x.longScore+'/12 · SHORT '+x.shortScore+'/12</small><div class="idea-score-track"><i style="width:'+Math.max(0,Math.min(100,score/12*100))+'%"></i></div></div></div></div><div class="idea-metrics"><div><small>RSI · 14</small><b>'+fmt(x.rsi,1)+'</b></div><div><small>ADX · тренд</small><b>'+fmt(x.adx,1)+'</b></div><div><small>Объём / средний</small><b>'+(x.volRatio===null?'—':fmt(x.volRatio,2)+'×')+'</b></div><div><small>Stochastic</small><b>'+fmt(x.stoch,1)+'</b></div></div><div class="idea-metrics idea-metrics-extra"><div><small>Bollinger %B</small><b>'+fmt(x.bbPct,2)+'</b></div><div><small>ATR · волатильность</small><b>'+(x.atrPct===null?'—':fmt(x.atrPct,1)+'%')+'</b></div><div><small>Относительно IMOEX</small><b class="'+(x.relative20>0?'positive':x.relative20<0?'negative':'')+'">'+(x.relative20===null?'—':(x.relative20>0?'+':'')+fmt(x.relative20,1)+' п.п.')+'</b></div><div><small>Торговый режим</small><b>TQBR · RUB</b></div></div><div class="idea-reasons">'+(reasons||'<span class="idea-reason">Нет сильных подтверждений</span>')+risks+patternHtml+'</div>'+levels+'<div class="idea-card-foot"><span class="quote-fresh"><i></i> '+clean(x.quoteTime)+' · '+(x.quoteAge===null?'возраст н/д':x.quoteAge+' мин назад')+(x.quoteStale?' · '+clean(x.quoteReason||'последняя доступная'):'')+'</span><button type="button" class="idea-copy-btn" data-copy-idea="'+clean(x.SECID)+'">Скопировать</button><span>Открыть анализ →</span></div></article>';
   };
   $('signalsBody').innerHTML=out.length?'<div class="freshness-banner"><span class="freshness-live-dot"></span><div><b>Проверка котировок MOEX</b><small>Топ-'+scannerSettings.universe+' по обороту · обработано '+out.length+' · свежие '+freshQuotes+' · устаревшие '+staleQuotes+' · ошибок обновления '+quoteErrors+'</small></div><span class="freshness-date">'+clean(moscowDate())+'</span></div><div class="idea-summary"><b>Результат сканирования</b><span>Вселенная TQBR · выбрано '+pool.length+' бумаг · проверено '+out.length+' из '+pool.length+' самых оборотных · без свежей котировки '+out.filter(x=>x.quoteStale).length+' · котировки запрошены отдельно по каждому тикеру · LONG '+out.filter(x=>x.status==='long').length+' · SHORT '+out.filter(x=>x.status==='short').length+' · наблюдение '+out.filter(x=>x.status==='neutral').length+' · '+failed+' ошибок · '+staleHistory+' устаревших историй</span><p>Для подтверждённых сигналов нужна свежая котировка. Если котировка устарела или отсутствует, техническая картина показывается только как «Наблюдение» — без LONG/SHORT. История старше '+scannerSettings.maxHistoryAge+' торговых сессий MOEX исключается; праздники и переносы учитываются по официальному календарю биржи.</p></div><div class="signal-filter-row"><button class="signal-filter active" data-signal-filter="all">Все идеи</button><button class="signal-filter" data-signal-filter="long">LONG · покупки</button><button class="signal-filter" data-signal-filter="short">SHORT · продажи</button><button class="signal-filter" data-signal-filter="neutral">Наблюдение</button></div><div class="ideas-grid">'+out.map(card).join('')+'</div>':'<div class="freshness-empty"><b>Нет бумаг, прошедших проверку актуальности</b><p>Свежие котировки есть, но свечная история по выбранным инструментам не прошла проверку. Повторите сканирование во время торгов.</p></div>';
+  if(diagnostics.length){$('signalsBody').insertAdjacentHTML('afterbegin',diagnosticPanel());const copy=$('copyScannerDiagnostics');if(copy)copy.onclick=()=>{const payload=diagnostics.map(d=>d.code+' | '+d.time+' | '+d.secid+' | '+d.stage+' | '+d.message).join('\\n');navigator.clipboard?.writeText(payload).then(()=>toast('Журнал ошибок скопирован')).catch(()=>toast('Не удалось скопировать журнал'))}}
   document.querySelectorAll('[data-signal]').forEach(b=>b.onclick=()=>openDetail(b.dataset.signal));
   document.querySelectorAll('[data-signal-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-signal-filter]').forEach(z=>z.classList.toggle('active',z===b));document.querySelectorAll('[data-signal]').forEach(z=>z.classList.toggle('filtered-out',b.dataset.signalFilter!=='all'&&z.dataset.direction!==b.dataset.signalFilter))});
   document.querySelectorAll('[data-copy-idea]').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=state.signals.find(z=>z.SECID===b.dataset.copyIdea);if(!x)return;const msg=[issuerName(x)+' · '+x.SECID,'Сценарий: '+(x.status==='long'?'LONG':x.status==='short'?'SHORT':'наблюдение'),'Цена: '+fmt(x.last,2)+' ₽','Котировка: '+x.quoteTime+' · '+(x.quoteAge===null?'возраст н/д':x.quoteAge+' мин назад'),'Оценка LONG: '+x.longScore+'/12 · SHORT: '+x.shortScore+'/12','RSI: '+fmt(x.rsi,1)+' · ADX: '+fmt(x.adx,1)+' · Stochastic: '+fmt(x.stoch,1),'Факторы: '+(x.reasons||[]).join('; '),'Риски: '+(x.risks||[]).join('; '),'Расчётный стоп: '+fmt(x.stop,2)+' ₽','Расчётная цель: '+fmt(x.target,2)+' ₽','Проверить ликвидность и доступность шорта; не является инвестиционной рекомендацией.'].join('\n');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(msg).then(()=>toast('Карточка '+x.SECID+' скопирована')).catch(()=>toast('Не удалось скопировать карточку'));else toast('Копирование недоступно в этом браузере')});
   toast('Проверено '+out.length+' бумаг по свежим котировкам MOEX');
  }catch(error){
-  console.error('Scanner failed',error);state.signals=[];$('bullCount').textContent='0 / 0';
-  $('signalsBody').innerHTML='<div class="freshness-empty"><b>Не удалось завершить сканирование</b><p>'+clean(error?.message||'Ошибка получения данных MOEX')+'</p><button class="primary-btn" id="retryFreshScan">Повторить сканирование</button></div>';
+  console.error('Scanner failed',error);recordError('E9001','Общее сканирование',error?.message||'Неизвестная ошибка');state.signals=[];$('bullCount').textContent='0 / 0';
+  $('signalsBody').innerHTML='<div class="freshness-empty"><b>Не удалось завершить сканирование · E9001</b><p>'+clean(error?.message||'Ошибка получения данных MOEX')+'</p>'+diagnosticPanel()+'<button class="primary-btn" id="retryFreshScan">Повторить сканирование</button></div>';
   const retry=$('retryFreshScan');if(retry)retry.onclick=scan;
  }finally{clearInterval(ticker);if(runButton){runButton.disabled=false;runButton.textContent='↻ Обновить и сканировать'}}
 }

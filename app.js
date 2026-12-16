@@ -331,12 +331,12 @@ async function scan(){
      const lastDate=String(candles.at(-1)?.begin||'').slice(0,10),lastMs=Date.parse(lastDate+'T00:00:00+03:00'),todayMs=Date.parse(moscowDate()+'T00:00:00+03:00'),ageDays=(todayMs-lastMs)/86400000,sessionAge=tradingSessionAgeDays(lastDate,moscowDate());
      if(!Number.isFinite(ageDays)||ageDays<0||ageDays>7||sessionAge===null||sessionAge>5){staleHistory++;return null}
      const quoteConfirmed=!!z.f&&!z.f.stale;
-     // A quote without an intraday timestamp may still be verified by MOEX TRADEDATE.
-     // Keep the live quote only when it is confirmed; otherwise analyse the candles as watch-only.
+     // Always retain a valid technical setup for inspection. Only inject the live price
+     // into the daily candle when quote freshness is confirmed.
      const live=quoteConfirmed?withLiveQuote(candles,x):candles;
      if(!live){staleHistory++;return null}
      const analysis=calcSignal(live);
-     if(!quoteConfirmed){analysis.status='neutral';analysis.reasons=['Нет подтверждённой свежей котировки — только наблюдение',...analysis.reasons];analysis.risks=[...(analysis.risks||[]),'Котировка устарела или не подтверждена'];analysis.stop=null;analysis.target=null}
+     if(!quoteConfirmed){analysis.status='neutral';analysis.reasons=['Техническая картина рассчитана по дневным свечам; свежесть последней цены не подтверждена',...analysis.reasons];analysis.risks=[...(analysis.risks||[]),z.f?.reason||'MOEX не передала подтверждённое время котировки'];analysis.stop=null;analysis.target=null}
      return{...x,...analysis,quoteTime:z.f?.time||x.UPDATETIME||x.TIME||'н/д',quoteAge:z.f?.age??null,quoteStale:!quoteConfirmed,quoteReason:z.f?.reason||(!z.f?'Время котировки отсутствует':'Котировка устарела'),quoteConfirmed,candleDate:lastDate};
     }catch(e){failed++;return null}
    }));

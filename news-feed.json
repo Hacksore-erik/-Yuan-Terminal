@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T17:47:17.965921+00:00",
+  "updatedAt": "2026-12-16T17:47:46.396920+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -614,12 +614,6 @@
       "ok": true,
       "items": [
         {
-          "title": "Книжные рецензии",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/reviews/",
-          "pubDate": ""
-        },
-        {
           "title": "🔥 по комментам",
           "description": "",
           "link": "https://smart-lab.ru/news/list/order_by_comment/desc/",
@@ -1064,7 +1058,7 @@
           "pubDate": ""
         }
       ],
-      "count": 75,
+      "count": 74,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

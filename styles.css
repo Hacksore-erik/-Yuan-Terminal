@@ -246,3 +246,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .chart-readout span{white-space:nowrap}
 #chartHitArea{pointer-events:all}
 @media(max-width:620px){.chart-range-controls{width:100%;gap:3px}.chart-range-controls button{flex:1;padding:8px 4px}.chart-overlay-controls{gap:10px}.chart-overlay-controls>span{width:100%;margin-left:0}.chart-readout{gap:7px;font-size:9px}.chart-readout span{font-size:9px}}
+
+/* Issuer identity marks in the equities market */
+.issuer-logo{position:relative;width:34px;height:34px;flex:none;display:inline-grid;place-items:center;overflow:hidden;border:1px solid #e8edf3;border-radius:10px;background:#fff;box-shadow:0 1px 2px #17243808}
+.issuer-logo-fallback{display:grid;place-items:center;width:100%;height:100%;font:700 10px 'DM Mono',monospace;letter-spacing:-.4px;color:#49658e;background:linear-gradient(145deg,#f3f6fb,#e8eef7)}
+.issuer-logo img{position:absolute;inset:0;width:100%;height:100%;padding:5px;object-fit:contain;background:#fff}
+.issuer-logo.small{width:26px;height:26px;border-radius:8px}
+.issuer-logo.small img{padding:3px}
+.mover-instrument,.leader-instrument{display:flex;align-items:center;gap:8px;min-width:0}
+.mover-instrument>span:last-child,.leader-instrument>span:last-child{min-width:0}

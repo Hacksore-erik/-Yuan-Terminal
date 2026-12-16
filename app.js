@@ -216,7 +216,7 @@ function renderMarketOverview(){
  const marker=$('indexRangeMarker');
  if(marker){const pos=hasRange&&Number.isFinite(rangeCurrent)?Math.max(0,Math.min(100,(rangeCurrent-low)/(high-low)*100)):null;marker.style.left=pos===null?'50%':pos+'%';marker.style.display=pos===null?'none':'block'}
  const rangeTrack=$('indexRangeTrack');if(rangeTrack)rangeTrack.style.opacity=hasRange?'1':'.35';
- const qAt=idx.fetchedAt,age=qAt?Math.max(0,Math.floor((Date.now()-qAt.getTime())/60000)):null;set('overviewStamp',age===null?(idx.error?'Нет связи с MOEX':'Ожидание данных'):age<=2?'MOEX · обновлено только что':age<=5?'MOEX · '+age+' мин. назад':'Устаревшие данные · '+age+' мин.');
+ const qAt=idx.fetchedAt,age=qAt?Math.max(0,Math.floor((Date.now()-qAt.getTime())/60000)):null;set('overviewStamp',age===null?(idx.error?'Нет связи с MOEX':'Ожидание данных'):age<=2?'MOEX · обновлено только что':age<=5?'MOEX · '+age+' мин. назад':'Устаревшие данные · '+age+' мин.');const live=$('indexLiveStatus');if(live){live.textContent=age===null?'НЕТ ДАННЫХ':age<=2?'LIVE':age<=5?'ЗАДЕРЖКА':'УСТАРЕЛО';live.className='overview-live'+(age===null?' offline':age>2?' stale':'');}
  const equityMovers=rows.filter(x=>String(x.INSTRID||'').toUpperCase()==='EQIN'&&!isFundInstrument(x)&&Number.isFinite(x.marketLast)&&x.marketLast>0&&Number.isFinite(x.marketChange));
  const top=[...equityMovers].sort((a,b)=>b.marketChange-a.marketChange).slice(0,5),bottom=[...equityMovers].sort((a,b)=>a.marketChange-b.marketChange).slice(0,5);
  const topMax=Math.max(.01,...top.map(x=>Math.abs(x.marketChange))),bottomMax=Math.max(.01,...bottom.map(x=>Math.abs(x.marketChange)));

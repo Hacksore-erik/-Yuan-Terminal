@@ -15,7 +15,7 @@ function issuerLogo(x,small=false){
  const fallback='<span class="issuer-logo-fallback">'+clean(initials)+'</span>';
  const google=domain?'https://www.google.com/s2/favicons?domain_url='+encodeURIComponent('https://'+domain)+'&sz=128':'';
  const ddg=domain?'https://icons.duckduckgo.com/ip3/'+encodeURIComponent(domain)+'.ico':'';
- const image=google?'<img src="'+google+'" data-fallbacks="'+clean(ddg)+'" alt="'+clean(issuerName(x))+'" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fallbacks){this.src=this.dataset.fallbacks;this.dataset.fallbacks=\\'\\'}else{this.remove()}">':'';
+ const image=google?'<img src="'+google+'" data-fallbacks="'+clean(ddg)+'" alt="'+clean(issuerName(x))+'" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fallbacks){this.src=this.dataset.fallbacks;this.dataset.fallbacks=\'\'}else{this.remove()}">':'';
  return '<span class="issuer-logo'+size+'" title="'+clean(issuerName(x))+'" aria-label="Логотип '+clean(issuerName(x))+'">'+fallback+image+'</span>';
 }
 function isFundInstrument(x){

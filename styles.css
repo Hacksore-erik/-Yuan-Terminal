@@ -874,3 +874,8 @@ button,input,select,textarea{max-width:100%}
 #sectorGrid .sector-row strong{font-size:10px}
 .sector-disclaimer{display:none!important}
 @media(max-width:620px){#sectorGrid.sector-grid{grid-template-columns:1fr;column-gap:0}#sectorGrid .sector-row{min-height:33px;padding:6px 0}}
+
+/* v80 · Index-only market summary */
+.breadth-legend>div:nth-child(3){display:none!important}
+.breadth-legend>div{grid-template-columns:9px auto auto}
+.breadth-donut{background:#edf1f6}

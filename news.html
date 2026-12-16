@@ -33,11 +33,11 @@
 <button id="newsLoadMore" class="news-load-more" hidden>Показать ещё</button>
 </section>
 <aside class="news-aside">
-<div class="news-aside-card"><span class="news-aside-kicker">AI MARKET ANALYST</span><div class="news-ai-icon">✳</div><h3>Анализ влияния новости</h3><p>Следующий этап — подключение OpenAI API: оценка тональности, значимости, затронутых эмитентов и возможного влияния на котировки.</p><div class="news-ai-state"><i></i> ИИ-анализ пока не подключён</div></div>
+<div class="news-aside-card"><span class="news-aside-kicker">AI MARKET ANALYST</span><div class="news-ai-icon">✳</div><h3>Анализ влияния новости</h3><p>Тестовый разбор через Groq: тональность, важность, тикеры, горизонт и возможное влияние на котировки.</p><button id="newsAiTest" class="news-load-more" type="button">Проверить ИИ на последней новости</button><div id="newsAiState" class="news-ai-state"><i></i> Тестовый режим · ожидает подключения Worker</div><div id="newsAiResult" class="news-ai-result" aria-live="polite"></div></div>
 <div class="news-aside-card news-source-card"><h3>Источники данных</h3><div id="newsSourceList"><div class="source-row"><span>MOEX ISS</span><b>Ожидание</b></div><div class="source-row"><span>Финам · Новости компаний</span><b>Ожидание</b></div><div class="source-row"><span>Smart-Lab · Новости</span><b>Ожидание</b></div></div><p>Публикуем заголовок, дату и ссылку на исходную публикацию. Доступность RSS зависит от внешнего агрегатора.</p><a href="https://www.moex.com/ru/news/" target="_blank" rel="noopener">Новости Московской биржи ↗</a></div>
 <div class="news-aside-card news-method-card"><h3>Как привязывается новость</h3><p>На тестовом этапе — поиск тикера и названия эмитента в заголовке и описании. Совпадение не означает, что новость обязательно повлияет на цену акции.</p></div>
 </aside>
 </div>
 <footer class="news-footer"><span>IDEA SCANNER · NEWS TEST PAGE</span><span>Открытые источники · возможны задержки и пропуски</span></footer>
 </div></main></div>
-<script src="./news.js" defer></script></body></html>
+<script src="./ai-config.js"></script><script src="./news.js" defer></script></body></html>

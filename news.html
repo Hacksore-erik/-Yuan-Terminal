@@ -11,16 +11,16 @@
 <div class="news-side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
 <a class="news-side-link" href="./index.html">◫ <span>Обзор рынка</span></a>
 <a class="news-side-link active" href="./news.html">▤ <span>Новости компаний</span><em>TEST</em></a>
-<div class="news-side-bottom"><span class="news-status-dot"></span><span><b>Новостные источники</b><small>MOEX ISS · RSS агрегатор</small></span></div>
+<div class="news-side-bottom"><span class="news-status-dot"></span><span><b>Новостные источники</b><small>Финам · Smart-Lab</small></span></div>
 </aside>
 <main class="news-main">
 <header class="news-topbar"><div><span>РОССИЙСКИЙ РЫНОК</span><i>/</i><b>Новости компаний</b></div><div class="news-top-actions"><span id="newsConnection">ПОДКЛЮЧЕНИЕ К ИСТОЧНИКАМ</span><button id="newsRefresh" aria-label="Обновить новости">↻</button></div></header>
 <div class="news-content">
-<section class="news-hero"><div><span class="news-eyebrow">CORPORATE NEWS · MOEX</span><h1>Новости компаний<span>.</span></h1><p>Новости российских эмитентов, рыночные события и корпоративные публикации — в одной ленте.</p></div><div class="news-hero-side"><small>ОБНОВЛЕНО</small><b id="newsUpdated">—</b><span>Автообновление вручную</span></div></section>
+<section class="news-hero"><div><span class="news-eyebrow">CORPORATE NEWS · FINAM / SMART-LAB</span><h1>Новости компаний<span>.</span></h1><p>Публикации Финам и Smart-Lab о российских компаниях и фондовом рынке — в одной ленте.</p></div><div class="news-hero-side"><small>ОБНОВЛЕНО</small><b id="newsUpdated">—</b><span>Автообновление вручную</span></div></section>
 <section class="news-metrics">
 <div class="news-metric"><small>НОВОСТЕЙ В ЛЕНТЕ</small><b id="newsTotal">—</b><span>После объединения источников</span></div>
 <div class="news-metric"><small>КОМПАНИЙ УПОМИНАЕТСЯ</small><b id="newsCompanies">—</b><span>Совпадения по тикерам и названиям</span></div>
-<div class="news-metric"><small>ИСТОЧНИКОВ ДОСТУПНО</small><b id="newsSourcesOk">—</b><span>MOEX ISS и открытые RSS</span></div>
+<div class="news-metric"><small>ИСТОЧНИКОВ ДОСТУПНО</small><b id="newsSourcesOk">—</b><span>Финам и Smart-Lab</span></div>
 </section>
 <section class="news-controls">
 <div class="news-search"><span>⌕</span><input id="newsSearch" placeholder="Компания, тикер или ключевое слово…" autocomplete="off"></div>
@@ -34,7 +34,7 @@
 </section>
 <aside class="news-aside">
 <div class="news-aside-card"><span class="news-aside-kicker">AI MARKET ANALYST</span><div class="news-ai-icon">✳</div><h3>Анализ влияния новости</h3><p>Тестовый разбор через Groq: тональность, важность, тикеры, горизонт и возможное влияние на котировки.</p><input id="newsAiToken" type="password" autocomplete="off" placeholder="Тестовый токен доступа" aria-label="Тестовый токен доступа"><button id="newsAiTest" class="news-load-more" type="button">Проверить ИИ на последней новости</button><div id="newsAiState" class="news-ai-state"><i></i> Тестовый режим · ожидает подключения Worker</div><div id="newsAiResult" class="news-ai-result" aria-live="polite"></div></div>
-<div class="news-aside-card news-source-card"><h3>Источники данных</h3><div id="newsSourceList"><div class="source-row"><span>MOEX ISS</span><b>Ожидание</b></div><div class="source-row"><span>Финам · Новости компаний</span><b>Ожидание</b></div><div class="source-row"><span>Smart-Lab · Новости</span><b>Ожидание</b></div></div><p>Публикуем заголовок, дату и ссылку на исходную публикацию. Доступность RSS зависит от внешнего агрегатора.</p><a href="https://www.moex.com/ru/news/" target="_blank" rel="noopener">Новости Московской биржи ↗</a></div>
+<div class="news-aside-card news-source-card"><h3>Источники данных</h3><div id="newsSourceList"><div class="source-row"><span>Финам · Новости компаний</span><b>Ожидание</b></div><div class="source-row"><span>Smart-Lab · Новости</span><b>Ожидание</b></div></div><p>Публикуем заголовок, дату и ссылку на исходную публикацию. Доступность RSS зависит от внешнего агрегатора.</p><a href="https://www.finam.ru/analysis/conews/" target="_blank" rel="noopener">Финам ↗</a> · <a href="https://smart-lab.ru/news/" target="_blank" rel="noopener">Smart-Lab ↗</a></div>
 <div class="news-aside-card news-method-card"><h3>Как привязывается новость</h3><p>На тестовом этапе — поиск тикера и названия эмитента в заголовке и описании. Совпадение не означает, что новость обязательно повлияет на цену акции.</p></div>
 </aside>
 </div>

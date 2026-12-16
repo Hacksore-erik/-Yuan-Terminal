@@ -3,16 +3,29 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101a2b"><meta name="description" content="Новости российских компаний и события, влияющие на рынок">
 <link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
-<link rel="stylesheet" href="./styles.css?v=75"><link rel="stylesheet" href="./news.css?v=14">
+<link rel="stylesheet" href="./styles.css?v=75"><link rel="stylesheet" href="./news.css?v=15">
 <title>Newsroom · IDEA SCANNER</title></head>
 <body class="news-page">
-<div class="news-app">
-<header class="news-header">
- <a class="news-brand" href="./index.html"><span class="brand-symbol">I<span>·</span></span><span><b>IDEA SCANNER</b><small>MARKET INTELLIGENCE</small></span></a>
- <nav class="news-nav"><a href="./index.html">Обзор рынка</a><a class="active" href="./news.html">Новости</a></nav>
- <div class="header-right"><span class="live-indicator"><i id="sideStatusDot"></i><span id="newsConnection">ПОДКЛЮЧЕНИЕ К ИСТОЧНИКАМ</span></span><button id="newsRefresh" aria-label="Обновить новости" title="Обновить">↻</button></div>
-</header>
-<main class="news-content">
+<div class="app-shell news-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="./index.html"><span class="brand-mark">I<span>·</span></span><span><b>IDEA SCANNER</b><small>MOEX MARKET INTELLIGENCE</small></span></a>
+<div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+<nav class="side-nav">
+<a class="nav-item" href="./index.html"><i>◫</i><span>Обзор рынка</span></a>
+<a class="nav-item" href="./index.html"><i>↗</i><span>Акции</span></a>
+<a class="nav-item" href="./index.html"><i>▤</i><span>Облигации</span></a>
+<a class="nav-item" href="./index.html"><i>⌁</i><span>Фьючерсы</span></a>
+<a class="nav-item" href="./index.html"><i>⌕</i><span>Сканер сигналов</span></a>
+<a class="nav-item" href="./index.html"><i>◈</i><span>Исследования</span></a>
+<a class="nav-item active" href="./news.html" aria-current="page"><i>▤</i><span>Новости компаний</span><em>NEW</em></a>
+<a class="nav-item" href="./index.html"><i>▣</i><span>Журнал сделок</span></a>
+<a class="nav-item" href="./index.html"><i>☆</i><span>Избранное</span></a>
+</nav>
+<div class="side-bottom"><div class="connection"><span class="pulse" id="sideStatusDot"></span><span><b id="newsConnection">Подключение к источникам</b><small>Финам · Smart-Lab</small></span></div><div class="side-foot">IDEA SCANNER <span>v1.1</span><br><small>Не является индивидуальной инвестиционной рекомендацией</small></div></div>
+</aside>
+<main class="main news-main">
+<header class="topbar"><div class="top-left"><button class="mobile-menu" id="newsMenuBtn" aria-label="Открыть меню">☰</button><div class="crumb">РОССИЙСКИЙ РЫНОК <span>/</span> <b>Новости компаний</b></div></div><div class="top-actions"><div class="market-status"><span class="pulse" id="newsTopPulse"></span> <span>Новостная лента</span></div><button class="icon-btn" id="newsRefresh" title="Обновить новости" aria-label="Обновить новости">↻</button><div class="avatar">IS</div></div></header>
+<div class="news-content">
  <section class="news-masthead">
   <div class="masthead-copy"><div class="masthead-kicker"><span></span> MARKET NEWSROOM <b> / </b> 16 ДЕКАБРЯ · МОСКВА</div><h1>Пульс <em>рынка.</em></h1><p>События дня, важные для инвестора. Коротко о главном — с контекстом и оценкой влияния на эмитентов.</p></div>
   <div class="masthead-aside"><div class="masthead-live"><i></i> DAILY EDITION</div><small>ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ</small><b id="newsUpdated">—</b><span id="newsFreshness">Ожидание данных</span></div>

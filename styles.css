@@ -441,3 +441,72 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .idea-card-head{align-items:flex-start}
  .idea-status{white-space:normal;text-align:center}
 }
+
+
+/* v26: fix main width with fixed sidebar and prevent responsive clipping */
+.main{width:auto;max-width:none;min-width:0}
+.content{width:100%;max-width:1680px;min-width:0}
+.app-shell,.main,.content,.topbar,.overview-dashboard,.market-layout,
+.market-panel,.detail-section,.research-section,.scanner-section,
+.analysis-block,.chart-area,.right-column,.overview-grid,.overview-lower{
+  min-width:0;max-width:100%;
+}
+.content>*{min-width:0;max-width:100%}
+.overview-grid,.overview-lower,.market-layout,.right-column,
+.detail-stats,.technical-grid,.fund-grid,.research-fund-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
+}
+.table-wrap,.fundamental-table-wrap,.research-table-wrap{
+  width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
+}
+.table-wrap table{min-width:650px}
+img,svg,video,canvas{max-width:100%}
+button,input,select,textarea{max-width:100%}
+.panel-heading,.overview-head,.scanner-hero,.scanner-hero-actions,
+.chart-title,.analysis-head,.research-section-head{
+  min-width:0;flex-wrap:wrap;
+}
+.panel-heading>* ,.overview-head>* ,.scanner-hero>*,
+.chart-title>* ,.analysis-head>* ,.research-section-head>*{
+  min-width:0;max-width:100%;
+}
+.instrument,.ticker,.idea-issuer,.idea-card-head,.idea-card-foot,
+.leader-row,.sector-row,.research-row{min-width:0;max-width:100%}
+.instrument-name,.idea-issuer>span:last-child,.research-row-main,
+.leader-row>*,.sector-row>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){
+  .main{width:auto;margin-left:70px}
+  .content{padding-left:16px;padding-right:16px}
+  .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .overview-lower{grid-template-columns:minmax(0,1fr)}
+  .market-layout{grid-template-columns:minmax(0,1fr)}
+  .right-column{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .main{width:auto;margin-left:0}
+  .content{padding:14px 10px 18px}
+  .topbar{width:100%;padding-left:10px;padding-right:10px}
+  .overview-grid,.overview-lower,.right-column,
+  .detail-stats,.technical-grid,.fund-grid,.research-fund-grid{
+    grid-template-columns:minmax(0,1fr)
+  }
+  .overview-card,.panel,.stat-card{min-width:0}
+  .overview-head{align-items:flex-start}
+  .toolbar,.toolbar-right{min-width:0;width:100%}
+  .tabs{max-width:100%;overflow-x:auto}
+  .filter-panel{min-width:0}
+  .scanner-hero-actions{min-width:0;flex-wrap:wrap}
+  .chart-title{align-items:flex-start;gap:10px}
+  .chart-range-controls{max-width:100%;overflow-x:auto}
+  .fund-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .content{padding-left:8px;padding-right:8px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat-card{padding:10px}
+  .stat-value{font-size:18px}
+  .scanner-section{padding-left:9px;padding-right:9px}
+  .scanner-section>.scanner-hero{margin-left:-9px;margin-right:-9px;padding-left:11px;padding-right:11px}
+  .idea-card{padding:11px 9px}
+}

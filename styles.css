@@ -854,3 +854,13 @@ button,input,select,textarea{max-width:100%}
 .sector-constituent strong{font:9px 'DM Mono',monospace;white-space:nowrap}
 .sector-no-quote{color:#aab3bf}
 @media(max-width:620px){.sector-group-head{gap:7px;padding:10px}.sector-constituents{grid-template-columns:1fr;column-gap:0;padding:2px 10px}.sector-constituent small{max-width:220px}}
+
+
+/* v77 · Compact sector index performance table */
+.sector-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:12px}
+.sector-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #edf1f6}
+.sector-row:last-child{border-bottom:0}
+.sector-row>span{min-width:0}
+.sector-row b{font-size:10px;color:#34465e}
+.sector-row small{font-size:8px;color:#96a2b1;margin-top:3px}
+.sector-row strong{font:700 11px 'DM Mono',monospace;white-space:nowrap}

@@ -24,19 +24,19 @@ const PROXIES=[
 async function requestText(url){
  const errors=[];
  const targets=[url,...PROXIES.map(make=>make(url))];
- for(const target of targets){
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),12000);
+ for(let i=0;i<targets.length;i++){
+  const target=targets[i],controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
   try{
-   const r=await fetch(target,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/rss+xml, application/xml, text/xml, application/json, */*'}});
+   const r=await fetch(target,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'follow',signal:controller.signal,headers:{'Accept':'application/rss+xml, application/atom+xml, application/xml, text/xml, application/json, */*'}});
    if(!r.ok)throw Error('HTTP '+r.status);
    const body=await r.text();
    if(!body.trim())throw Error('Пустой ответ');
-   return {body,via:target===url?'напрямую':'резервный прокси'};
+   if(/^\s*<!doctype html|^\s*<html/i.test(body))throw Error('Вместо RSS получена HTML-страница');
+   return {body,via:i===0?'напрямую':'прокси '+i};
   }catch(e){errors.push((e.name==='AbortError'?'тайм-аут':e.message||'ошибка сети'))}
   finally{clearTimeout(timer)}
  }
- throw Error([...new Set(errors)].join('; '));
+ throw Error([...new Set(errors)].join(' → '));
 }
 async function fetchFeed(feed){
  const result=await requestText(feed.url);
@@ -47,7 +47,7 @@ async function fetchFeed(feed){
   return {items:rows,via:result.via};
  }
  const rows=parseRSS(result.body,feed.id);
- if(!rows.length)throw Error('RSS доступен, но не содержит элементов item ('+result.via+')');
+ if(!rows.length)throw Error('RSS доступен, но не содержит item/entry ('+result.via+')');
  return {items:rows,via:result.via};
 }
 function timeText(d){if(!d)return 'Дата не указана';return d.toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}

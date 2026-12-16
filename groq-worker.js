@@ -4,7 +4,7 @@ function cors(origin) {
   const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
     "Access-Control-Allow-Origin": allowed,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Vary": "Origin"
   };
@@ -23,6 +23,38 @@ export default {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
       return json({ ok: true, mode: "test", model: MODEL }, 200, origin);
+    }
+    if (request.method === "GET" && url.pathname === "/rss") {
+      const source = url.searchParams.get("source");
+      const feeds = { finam: "https://www.finam.ru/analysis/conews/rsspoint/", smartlab: "https://smart-lab.ru/allnews/rss/" };
+      if (!feeds[source]) return json({ error: "Unknown RSS source" }, 400, origin);
+      const cacheKey = new Request("https://rss-cache.local/" + source);
+      const cached = await caches.default.match(cacheKey);
+      if (cached) return new Response(cached.body, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=120", ...cors(origin) } });
+      try {
+        const upstream = await fetch(feeds[source], { headers: {
+          "User-Agent": "Mozilla/5.0 (compatible; YuanTerminalNews/1.0; +https://hacksore-erik.github.io)",
+          "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+          "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.7"
+        }, cf: { cacheTtl: 120, cacheEverything: true } });
+        if (!upstream.ok) return json({ error: "Upstream RSS returned HTTP " + upstream.status, source }, 502, origin);
+        const xml = await upstream.text();
+        if (!xml || !/<(?:rss|feed|rdf:RDF)\b/i.test(xml)) return json({ error: "Upstream response is not RSS/Atom XML", source }, 502, origin);
+        const decode = value => String(value || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/\s+/g, " ").trim();
+        const blocks = [...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(match => match[2]);
+        const field = (block, names) => { for (const name of names) { const re = new RegExp("<" + name + "\\b[^>]*>([\\s\\S]*?)<\\/" + name + ">", "i"); const m = block.match(re); if (m) return decode(m[1]); } return ""; };
+        const items = blocks.map(block => {
+          const title = field(block, ["title"]);
+          const description = field(block, ["description", "summary", "content:encoded", "content"]);
+          const linkTag = block.match(/<link\b([^>]*)\/?\s*>/i);
+          const href = linkTag && (linkTag[1].match(/href=["']([^"']+)/i) || [])[1];
+          return { title, description, link: href || field(block, ["link", "guid", "id"]), pubDate: field(block, ["pubDate", "published", "updated", "dc:date", "date"]) };
+        }).filter(item => item.title);
+        if (!items.length) return json({ error: "RSS contains no readable items", source }, 502, origin);
+        const response = new Response(JSON.stringify({ ok: true, source, items }), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=120", ...cors(origin) } });
+        await caches.default.put(cacheKey, response.clone());
+        return response;
+      } catch (error) { return json({ error: error.message || "RSS fetch failed", source }, 502, origin); }
     }
     if (request.method !== "POST" || url.pathname !== "/analyze") return json({ error: "Not found" }, 404, origin);
     if (!env.TEST_ACCESS_TOKEN || request.headers.get("Authorization") !== "Bearer " + env.TEST_ACCESS_TOKEN) return json({ error: "Test access token is missing or invalid" }, 401, origin);

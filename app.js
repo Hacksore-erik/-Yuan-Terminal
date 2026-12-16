@@ -64,7 +64,7 @@ async function loadMarket(market,reset=true){
    const last=raw===null||raw===undefined||raw===''?null:Number(raw);
    let change=m.LASTCHANGEPRCNT===null||m.LASTCHANGEPRCNT===undefined?null:Number(m.LASTCHANGEPRCNT);
    if(change===null&&last!==null&&Number(s.PREVPRICE))change=(last/Number(s.PREVPRICE)-1)*100;
-   return{...s,...m,price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,turnover:Number(m.VALTODAY)||0,volumeToday:Number(m.VOLTODAY)||0};
+   const marketLast=m.LAST===null||m.LAST===undefined||m.LAST===''?NaN:Number(m.LAST),marketChange=m.LASTCHANGEPRCNT===null||m.LASTCHANGEPRCNT===undefined||m.LASTCHANGEPRCNT===''?NaN:Number(m.LASTCHANGEPRCNT);return{...s,...m,price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,marketLast:Number.isFinite(marketLast)&&marketLast>0?marketLast:null,marketChange:Number.isFinite(marketChange)?marketChange:null,turnover:Number(m.VALTODAY)||0,volumeToday:Number(m.VOLTODAY)||0};
   }).filter(x=>x.SECID);
   if(market==='shares')rows=rows.filter(x=>x.SECID&&!/^(RUS|IMOEX)/.test(x.SECID)&&String(x.INSTRID||'').toUpperCase()==='EQIN');
   state.all[market]=rows;
@@ -219,10 +219,9 @@ function renderMarketOverview(){
  set('marketAvgChange',hasChange?pct(idxChange):'—');
  set('marketCoverage',idxValue?'IMOEX':'—');
  set('overviewStamp',state.lastUpdate?'Обновлено '+state.lastUpdate.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Ожидание данных');
- const valid=rows.filter(x=>x.change!==null&&Number.isFinite(x.change));
- const equityMovers=valid.filter(x=>String(x.INSTRID||'').toUpperCase()==='EQIN'&&!isFundInstrument(x));
- const top=[...equityMovers].sort((a,b)=>b.change-a.change).slice(0,5),bottom=[...equityMovers].sort((a,b)=>a.change-b.change).slice(0,5);
- const item=x=>'<div class="leader-row"><span class="leader-instrument">'+issuerLogo(x,true)+'<span><b>'+clean(x.SECID)+'</b><small>'+clean(issuerName(x))+'</small></span></span><strong class="'+(x.change>=0?'positive':'negative')+'">'+pct(x.change)+'</strong></div>';
+ const equityMovers=rows.filter(x=>String(x.INSTRID||'').toUpperCase()==='EQIN'&&!isFundInstrument(x)&&Number.isFinite(x.marketLast)&&x.marketLast>0&&Number.isFinite(x.marketChange));
+ const top=[...equityMovers].sort((a,b)=>b.marketChange-a.marketChange).slice(0,5),bottom=[...equityMovers].sort((a,b)=>a.marketChange-b.marketChange).slice(0,5);
+ const item=x=>'<div class="leader-row"><span class="leader-instrument">'+issuerLogo(x,true)+'<span><b>'+clean(x.SECID)+'</b><small>'+clean(issuerName(x))+'</small></span></span><strong class="'+(x.marketChange>=0?'positive':'negative')+'">'+pct(x.marketChange)+'</strong></div>';
  setHTML('overviewLeaders',top.map(item).join('')||'<div class="overview-empty">Нет данных.</div>');
  setHTML('overviewLosers',bottom.map(item).join('')||'<div class="overview-empty">Нет данных.</div>');
  const sectorData=state.sectorConstituents;

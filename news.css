@@ -52,3 +52,24 @@
  .news-shell .sidebar.open .side-bottom{margin-top:auto}
  .news-shell .mobile-menu{display:grid!important;place-items:center;position:relative;z-index:1002;touch-action:manipulation}
 }
+
+/* Shared v76 navigation skin on newsroom */
+.news-shell .sidebar{width:258px;padding:24px 16px 18px;background:linear-gradient(180deg,#111c2c 0%,#101927 58%,#0d1725 100%);border-right:1px solid rgba(255,255,255,.055);box-shadow:8px 0 30px rgba(13,25,42,.06)}
+.news-shell .brand{gap:12px;padding:2px 9px 27px;margin-bottom:8px;position:relative}
+.news-shell .brand:after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,0))}
+.news-shell .brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#4b83e8,#2856b4);box-shadow:0 8px 22px rgba(45,99,201,.32)}
+.news-shell .brand b{font-size:11px;letter-spacing:1.55px;color:#f4f7fc}.news-shell .brand small{font-size:8px;letter-spacing:1px;color:#8092aa}
+.news-shell .side-label{padding:9px 11px 11px;color:#71849e;font-size:8px;letter-spacing:1.45px}
+.news-shell .side-nav{gap:4px;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 10px}
+.news-shell .nav-item{position:relative;min-height:43px;height:43px;padding:0 11px;gap:12px;border:1px solid transparent;border-radius:10px;color:#a6b3c5;font-size:11px;font-weight:650}
+.news-shell .nav-item i{width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:rgba(255,255,255,.045);font-size:15px;color:#9aabc1}
+.news-shell .nav-item:hover{background:rgba(255,255,255,.065);border-color:rgba(255,255,255,.045);color:#fff}
+.news-shell .nav-item.active{background:linear-gradient(100deg,rgba(62,112,204,.29),rgba(53,91,151,.15));border-color:rgba(111,157,237,.18);color:#fff;box-shadow:inset 3px 0 #75a4ff,0 5px 16px rgba(3,12,25,.12)}
+.news-shell .nav-item.active i{background:rgba(113,160,244,.18);color:#a9c7ff}
+.news-shell .nav-item em{font-size:8px;font-weight:700;color:#9eb6dd;background:rgba(91,135,205,.16);border:1px solid rgba(112,155,224,.13);padding:4px 6px;border-radius:6px}
+.news-shell .side-bottom{padding-top:10px;border-top:1px solid rgba(255,255,255,.07)}
+.news-shell .connection{padding:12px 11px;border-color:rgba(255,255,255,.09);border-radius:11px;background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.025))}
+.news-shell .connection b{font-size:9px;color:#e5edf8}.news-shell .connection small{font-size:8px;color:#8292a8}
+.news-shell .side-foot{padding:13px 9px 0;font-size:8px;color:#8190a4}.news-shell .side-foot small{font-size:8px;color:#65768d}
+@media(max-width:900px){.news-shell .sidebar{width:76px;padding:21px 9px 15px}.news-shell .brand{justify-content:center;padding:0 0 22px}.news-shell .nav-item{justify-content:center;padding:0;gap:0}.news-shell .nav-item i{width:36px;height:36px;font-size:17px}.news-shell .nav-item em,.news-shell .nav-item span,.news-shell .side-label,.news-shell .brand>span:last-child,.news-shell .side-bottom{display:none}}
+@media(max-width:620px){.news-shell .sidebar{display:flex;position:fixed;inset:0 auto 0 0;width:min(292px,86vw);height:100dvh;padding:23px 15px 17px;transform:translateX(-105%);visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility .24s;z-index:1001;box-shadow:18px 0 55px rgba(4,13,26,.35)}.news-shell .sidebar.open{display:flex!important;transform:translateX(0);visibility:visible;width:min(292px,86vw);padding:23px 15px 17px}.news-shell .sidebar.open .brand{justify-content:flex-start;padding:2px 9px 27px}.news-shell .sidebar.open .brand>span:last-child,.news-shell .sidebar.open .side-label,.news-shell .sidebar.open .nav-item span,.news-shell .sidebar.open .nav-item em,.news-shell .sidebar.open .side-bottom{display:block}.news-shell .sidebar.open .nav-item{justify-content:flex-start;padding:0 11px;gap:12px}.news-shell .sidebar.open .nav-item i{width:20px;height:20px}.news-shell .sidebar.open .side-bottom{margin-top:auto}.news-shell .mobile-menu{display:grid!important;place-items:center;width:37px;height:37px;border:1px solid #e5eaf1;border-radius:11px;background:#fff;color:#40536d;font-size:18px;touch-action:manipulation}}

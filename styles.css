@@ -701,3 +701,7 @@ button,input,select,textarea{max-width:100%}
 .diag-toggle.is-open i{transform:rotate(180deg)}
 .scanner-diagnostics-wrap .scanner-diagnostics{margin:8px 0 0;padding:12px 14px}
 .scanner-diagnostics-wrap .scanner-diagnostics[hidden]{display:none!important}
+
+/* Scanner cards stay compact; full thesis is shown in the opened instrument detail. */
+.idea-card .idea-explanation,
+.idea-card .idea-reasons{display:none!important}

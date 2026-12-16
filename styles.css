@@ -711,3 +711,13 @@ button,input,select,textarea{max-width:100%}
 /* v36: restore only scanner trigger chips; hide thesis and long explanations. */
 .idea-card .idea-reasons{display:flex!important;flex-wrap:wrap;gap:6px;margin-top:11px}
 .idea-card .idea-explanation{display:none!important}
+
+/* Yuan Terminal Intelligence v67 */
+.market-regime-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;margin:0 0 12px;border:1px solid var(--line);border-radius:14px;background:#f7f9fc}
+.market-regime-banner>div{display:flex;flex-direction:column;gap:4px}.market-regime-banner b{font-size:13px}.market-regime-banner small{font-size:11px;color:var(--muted);line-height:1.5}.market-regime-banner>span{font-size:11px;font-weight:800;white-space:nowrap;color:var(--muted)}
+.market-regime-banner.bull{background:#edf8f3;border-color:#cfe9dc}.market-regime-banner.bull b{color:#16805e}.market-regime-banner.bear{background:#fff1f1;border-color:#f0d7d7}.market-regime-banner.bear b{color:#bd4d55}.market-regime-banner.range{background:#fff8eb;border-color:#f0e2c6}.market-regime-banner.unknown{background:#f4f6f8}
+.idea-intelligence{display:flex;align-items:center;gap:10px;margin:12px 0;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#fafbfd}
+.idea-quality-score{font-size:23px;font-weight:800;letter-spacing:-1px;white-space:nowrap;color:var(--ink)}.idea-quality-score small{font-size:10px;color:var(--muted);letter-spacing:0;margin-left:2px}
+.idea-quality-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.idea-quality-copy b{font-size:11px}.idea-quality-copy small{font-size:10px;color:var(--muted);line-height:1.35}
+.idea-quality-bar{height:5px;flex:1;min-width:28px;max-width:90px;border-radius:8px;background:#e8edf2;overflow:hidden}.idea-quality-bar i{display:block;height:100%;border-radius:8px;background:#356de0}
+@media(max-width:600px){.market-regime-banner{align-items:flex-start;flex-direction:column;gap:7px}.idea-quality-bar{max-width:54px}}

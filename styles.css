@@ -879,3 +879,22 @@ button,input,select,textarea{max-width:100%}
 .breadth-legend>div:nth-child(3){display:none!important}
 .breadth-legend>div{grid-template-columns:9px auto auto}
 .breadth-donut{background:#edf1f6}
+
+/* v82 · Rebuilt market pulse: IMOEX, sector indices, and TQBR movers */
+.overview-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch}
+.index-card,.sector-card{min-height:100%}
+.pulse-card-title{font-size:12px;letter-spacing:-.2px;color:#344256;margin:8px 0 0;font-family:Manrope,sans-serif;font-weight:800}
+#sectorGrid.sector-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:0;margin-top:8px}
+#sectorGrid .sector-row{min-height:35px;padding:7px 0;gap:8px}
+#sectorGrid .sector-row b{font-size:10px;line-height:1.2}
+#sectorGrid .sector-row small{font-size:8px;line-height:1.2;margin-top:2px}
+#sectorGrid .sector-row strong{font-size:10px}
+.sector-disclaimer{font-size:8px;line-height:1.4;color:#9aa6b5;margin:8px 0 0}
+.overview-lower{grid-template-columns:minmax(0,1fr);margin-top:12px}
+.movers-card .leader-columns{margin-top:12px}
+.movers-card .leader-row{padding:9px 0}
+.movers-card .leader-row b{font-size:10px}
+.movers-card .leader-row small{font-size:8px}
+.movers-card .leader-row strong{font-size:11px}
+@media(max-width:900px){.overview-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+@media(max-width:620px){.overview-grid{grid-template-columns:1fr;gap:9px}#sectorGrid.sector-grid{grid-template-columns:1fr;column-gap:0}.overview-lower{grid-template-columns:1fr}.movers-card .leader-columns{gap:12px}}

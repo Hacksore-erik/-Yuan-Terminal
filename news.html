@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101a2b"><meta name="description" content="Новости российских компаний и события, влияющие на рынок">
 <link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
-<link rel="stylesheet" href="./styles.css?v=75"><link rel="stylesheet" href="./news.css?v=15">
+<link rel="stylesheet" href="./styles.css?v=75"><link rel="stylesheet" href="./news.css?v=16">
 <title>Newsroom · IDEA SCANNER</title></head>
 <body class="news-page">
 <div class="app-shell news-shell">
@@ -56,4 +56,6 @@
  </div>
  <footer class="news-footer"><span>IDEA SCANNER <i>·</i> MARKET NEWSROOM</span><span>Публикации за текущий день · Europe/Moscow</span></footer>
 </main></div>
-<script src="./news.js?v=13" defer></script></body></html>
+<script src="./news.js?v=13" defer></script><script>
+(()=>{const btn=document.getElementById('newsMenuBtn');const side=document.getElementById('sidebar');if(!btn||!side)return;const close=()=>side.classList.remove('open');btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();side.classList.toggle('open');btn.setAttribute('aria-expanded',side.classList.contains('open')?'true':'false');});side.querySelectorAll('.side-nav a').forEach(a=>a.addEventListener('click',close));document.addEventListener('click',e=>{if(side.classList.contains('open')&&!side.contains(e.target)&&!btn.contains(e.target))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});})();
+</script>\n</body></html>

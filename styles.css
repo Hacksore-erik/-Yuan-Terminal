@@ -736,3 +736,85 @@ button,input,select,textarea{max-width:100%}
 .journal-filters input,.journal-filters select{width:100%;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--card,#fff);color:var(--ink);font:inherit;font-size:12px}
 .journal-export{white-space:nowrap;min-height:38px;padding:8px 12px}
 @media(max-width:760px){.journal-filters{grid-template-columns:1fr 1fr}.journal-filters input{grid-column:1/-1}.journal-toolbar{align-items:flex-start}.journal-export{font-size:11px}}
+
+/* v72 · Market overview visual refresh */
+.overview-dashboard{position:relative;margin:0 0 26px;padding:22px;border:1px solid #edf0f5;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#fbfaff 55%,#fff8fb 100%);box-shadow:0 12px 34px rgba(34,47,70,.055);overflow:hidden}
+.overview-dashboard:before{content:"";position:absolute;right:-110px;top:-150px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(224,112,164,.10),rgba(224,112,164,0) 70%);pointer-events:none}
+.overview-head{position:relative;z-index:1;align-items:center;margin:0 0 20px;gap:14px}
+.overview-kicker{display:inline-flex;align-items:center;gap:7px;color:#bd5b8d;font-size:9px;letter-spacing:1.35px;font-weight:800}
+.overview-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#d86b9e;box-shadow:0 0 0 4px rgba(216,107,158,.12)}
+.overview-head h2{font-size:clamp(21px,2.2vw,27px);line-height:1.15;letter-spacing:-.8px;color:#26364b;margin:9px 0 6px}
+.overview-head p{font-size:12px;line-height:1.55;color:#8792a2;max-width:560px}
+.overview-updated{padding:8px 11px;border:1px solid #f0e5ec;border-radius:999px;background:rgba(255,255,255,.82);font:10px 'DM Mono',monospace;color:#8b7281;white-space:nowrap}
+.overview-grid{position:relative;z-index:1;grid-template-columns:minmax(0,1.35fr) minmax(0,.95fr) minmax(0,.95fr);gap:14px}
+.overview-card{position:relative;border:1px solid #edf0f5;border-radius:16px;padding:18px;background:rgba(255,255,255,.94);box-shadow:0 5px 18px rgba(30,45,68,.035);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.overview-card:hover{transform:translateY(-2px);border-color:#eadce5;box-shadow:0 10px 24px rgba(30,45,68,.07)}
+.overview-card-top{font-size:9px;letter-spacing:.9px;color:#8793a3}
+.overview-live{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;background:#eff8f4;color:#168362;font:9px 'DM Mono',monospace}
+.overview-live:before{content:"";width:6px;height:6px;border-radius:50%;background:#1b9a70;box-shadow:0 0 0 3px #1b9a701a}
+.index-card{background:linear-gradient(135deg,#fff 0%,#fffafd 100%);border-color:#f0e5ec}
+.index-main{margin-top:17px}
+.index-main b{font-size:clamp(29px,3vw,37px);letter-spacing:-1.6px;color:#25354a}
+.index-main span{font-size:11px;font-weight:700}
+.index-chip{padding:6px 10px;border-radius:8px;background:#faedf3;color:#b34e80;font-size:10px;font-weight:800}
+.index-chart{height:92px;margin:12px 0 8px}
+.index-foot{font-size:9px;color:#a0a9b5}
+.breadth-wrap{gap:20px;margin:18px 0 14px}
+.breadth-donut{width:104px;height:104px}
+.breadth-donut:before{inset:11px;background:#fff}
+.breadth-donut b{font-size:20px;color:#2b3b50}
+.breadth-donut small{font-size:9px}
+.breadth-legend{gap:10px}
+.breadth-legend>div{font-size:10px}
+.breadth-legend b{font-size:11px}
+.overview-insight{font-size:10px;padding-top:11px;color:#7f8b9b}
+.turnover-value{font-size:clamp(23px,2.2vw,30px);margin:19px 0 20px;letter-spacing:-1.1px}
+.turnover-meta{font-size:10px;padding:10px 0}
+.turnover-meta b{font-size:11px}
+.turnover-note{font-size:9px;color:#98a3b1}
+.overview-lower{position:relative;z-index:1;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.overview-lower .overview-card{padding:18px}
+.overview-card-top h3{font-size:15px;letter-spacing:-.35px;color:#2e3e53;margin-top:6px}
+.overview-muted{font-size:9px;color:#9aa4b1}
+.leader-columns{gap:22px;margin-top:18px}
+.leader-label{font-size:9px;letter-spacing:.8px;font-weight:800}
+.leader-row{padding:10px 2px;border-bottom-color:#f0f2f6}
+.leader-row b,.sector-row b{font-size:11px}
+.leader-row small,.sector-row small{font-size:9px;color:#929eac}
+.leader-row strong,.sector-row strong{font-size:11px}
+.sector-grid{margin-top:14px}
+.sector-row{padding:11px 2px;border-bottom-color:#f0f2f6}
+.sector-disclaimer{font-size:9px;color:#9aa4b1;margin-top:10px}
+.overview-actions{position:relative;z-index:1;gap:9px;margin-top:15px}
+.overview-action{min-height:39px;padding:10px 14px;border:1px solid #e9eaf0;border-radius:10px;background:#fff;color:#657287;font-size:10px;transition:all .16s ease}
+.overview-action:hover{transform:translateY(-1px);border-color:#e4b7ce;background:#fff9fc;color:#b44f80}
+.overview-action.primary{margin-left:auto;background:#c85e91;border-color:#c85e91;box-shadow:0 5px 12px rgba(200,94,145,.16)}
+.overview-action.primary:hover{background:#b94f82;border-color:#b94f82;color:#fff}
+@media(max-width:900px){.overview-dashboard{padding:17px}.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.index-card{grid-column:1/-1}.overview-lower{grid-template-columns:1fr}}
+@media(max-width:620px){
+ .overview-dashboard{padding:13px 11px;border-radius:15px;margin-bottom:16px}
+ .overview-head{align-items:flex-start;flex-direction:column;margin-bottom:13px;gap:7px}
+ .overview-head h2{font-size:21px;margin-top:7px}
+ .overview-head p{font-size:10px}
+ .overview-updated{align-self:flex-start;padding:6px 9px;font-size:9px}
+ .overview-grid{grid-template-columns:1fr;gap:9px}
+ .index-card{grid-column:auto}
+ .overview-card{padding:14px;border-radius:13px}
+ .index-main{margin-top:13px}
+ .index-main b{font-size:30px}
+ .index-chart{height:65px;margin:7px 0}
+ .breadth-wrap{margin:12px 0 10px;gap:17px}
+ .breadth-donut{width:88px;height:88px}
+ .turnover-value{font-size:25px;margin:13px 0}
+ .overview-lower{gap:9px;margin-top:9px}
+ .overview-lower .overview-card{padding:14px}
+ .overview-card-top h3{font-size:13px}
+ .leader-columns{gap:12px;margin-top:13px}
+ .leader-row{padding:8px 0}
+ .leader-row b,.sector-row b{font-size:10px}
+ .leader-row small,.sector-row small{font-size:8px}
+ .leader-row strong,.sector-row strong{font-size:10px}
+ .overview-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+ .overview-action{min-height:39px;padding:9px 5px;font-size:9px}
+ .overview-action.primary{margin-left:0;grid-column:1/-1}
+}

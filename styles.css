@@ -864,3 +864,13 @@ button,input,select,textarea{max-width:100%}
 .sector-row b{font-size:10px;color:#34465e}
 .sector-row small{font-size:8px;color:#96a2b1;margin-top:3px}
 .sector-row strong{font:700 11px 'DM Mono',monospace;white-space:nowrap}
+
+/* v78 · Compact sector overview */
+.overview-lower .overview-card:has(#sectorGrid){padding:14px 16px}
+#sectorGrid.sector-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:0;margin-top:8px}
+#sectorGrid .sector-row{min-height:36px;padding:7px 0;gap:8px}
+#sectorGrid .sector-row b{font-size:10px;line-height:1.2}
+#sectorGrid .sector-row small{font-size:8px;line-height:1.2;margin-top:2px}
+#sectorGrid .sector-row strong{font-size:10px}
+.sector-disclaimer{display:none!important}
+@media(max-width:620px){#sectorGrid.sector-grid{grid-template-columns:1fr;column-gap:0}#sectorGrid .sector-row{min-height:33px;padding:6px 0}}

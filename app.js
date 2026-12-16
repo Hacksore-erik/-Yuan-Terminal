@@ -68,9 +68,58 @@ async function loadMarket(market,reset=true){
   }
  }finally{state.loadingMarkets[market]=false}
 }
-async function loadIndex(){try{const j=await getJSON(API+'/engines/stock/markets/index/securities/IMOEX.json?iss.meta=off&iss.only=marketdata&marketdata.columns=SECID,LAST,LASTCHANGEPRCNT,VALUE');const x=tableRows(j.marketdata)[0];if(x){$('imoexValue').textContent=fmt(x.LAST,1);$('imoexChange').textContent=pct(x.LASTCHANGEPRCNT);$('imoexChange').className=Number(x.LASTCHANGEPRCNT)>=0?'positive':'negative';if($('overviewIndexValue')){$('overviewIndexValue').textContent=fmt(x.LAST,1);$('overviewIndexChange').textContent=pct(x.LASTCHANGEPRCNT);$('overviewIndexChange').className=Number(x.LASTCHANGEPRCNT)>=0?'positive':'negative'}}}catch(e){$('imoexValue').textContent='—';$('imoexChange').textContent='Индекс недоступен';if($('overviewIndexValue'))$('overviewIndexValue').textContent='—'}loadIndexHistory()}
-async function loadIndexHistory(){try{const j=await getJSON(API+'/engines/stock/markets/index/securities/IMOEX/candles.json?interval=24&iss.meta=off&limit=45');const rows=tableRows(j.candles);state.indexCandles=rows;renderIndexHistory()}catch(e){const el=$('indexMiniChart');if(el)el.innerHTML='<span>История индекса временно недоступна.</span>'}}
-function renderIndexHistory(){const el=$('indexMiniChart');if(!el)return;const rows=state.indexCandles.filter(x=>Number.isFinite(Number(x.close)));if(rows.length<2){el.innerHTML='<span>Недостаточно исторических данных для графика.</span>';return}const vals=rows.map(x=>Number(x.close)),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1,pts=vals.map((v,i)=>(i/(vals.length-1)*100).toFixed(2)+','+(94-(v-min)/span*84).toFixed(2)).join(' '),up=vals.at(-1)>=vals[0],color=up?'#15956e':'#d05b62';el.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="График индекса МосБиржи"><defs><linearGradient id="imoexFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".2"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.8" vector-effect="non-scaling-stroke"/><polygon points="0,100 '+pts+' 100,100" fill="url(#imoexFill)"/></svg>';$('indexHistoryRange').textContent=rows[0].begin+' — '+rows.at(-1).begin}
+function setIndexQuote(value,change){
+ const v=Number(value),c=Number(change),valueEl=$('imoexValue'),changeEl=$('imoexChange'),overviewValue=$('overviewIndexValue'),overviewChange=$('overviewIndexChange');
+ const display=Number.isFinite(v)&&v>0?fmt(v,1):'—',changeText=Number.isFinite(c)?pct(c):'Изменение н/д';
+ if(valueEl)valueEl.textContent=display;
+ if(overviewValue)overviewValue.textContent=display;
+ if(changeEl){changeEl.textContent=changeText;changeEl.className=Number.isFinite(c)?(c>=0?'positive':'negative'):'muted'}
+ if(overviewChange){overviewChange.textContent=changeText;overviewChange.className=Number.isFinite(c)?(c>=0?'positive':'negative'):'muted'}
+}
+async function loadIndex(){
+ let quote=null;
+ try{
+  const j=await getJSON(API+'/engines/stock/markets/index/securities/IMOEX.json?iss.meta=off&iss.only=marketdata,securities&marketdata.columns=SECID,LAST,LASTVALUE,LASTCHANGEPRCNT,VALUE,CURRENTVALUE&securities.columns=SECID,SHORTNAME');
+  const rows=tableRows(j.marketdata),row=rows.find(x=>x.SECID==='IMOEX')||rows[0]||{};
+  const value=[row.LAST,row.LASTVALUE,row.CURRENTVALUE,row.VALUE].map(Number).find(n=>Number.isFinite(n)&&n>0);
+  const change=Number(row.LASTCHANGEPRCNT);
+  if(value)quote={value,change:Number.isFinite(change)?change:null};
+  if(quote)setIndexQuote(quote.value,quote.change);
+ }catch(e){console.warn('IMOEX quote request failed',e)}
+ await loadIndexHistory();
+ if(!quote){
+  const last=state.indexCandles.at(-1),prev=state.indexCandles.at(-2);
+  const close=Number(last?.close),previous=Number(prev?.close);
+  if(Number.isFinite(close)&&close>0){
+   const change=Number.isFinite(previous)&&previous>0?(close/previous-1)*100:null;
+   setIndexQuote(close,change);
+  }else{
+   setIndexQuote(null,null);
+   if($('imoexChange'))$('imoexChange').textContent='Индекс временно недоступен';
+  }
+ }
+}
+async function loadIndexHistory(){
+ try{
+  const j=await getJSON(API+'/engines/stock/markets/index/securities/IMOEX/candles.json?interval=24&iss.meta=off&limit=45');
+  const rows=tableRows(j.candles).filter(x=>Number.isFinite(Number(x.close))&&Number(x.close)>0);
+  state.indexCandles=rows;
+  renderIndexHistory();
+ }catch(e){
+  console.warn('IMOEX history request failed',e);
+  const el=$('indexMiniChart');if(el)el.innerHTML='<span>История индекса временно недоступна.</span>';
+ }
+}
+function renderIndexHistory(){
+ const el=$('indexMiniChart');if(!el)return;
+ const rows=state.indexCandles;
+ if(rows.length<2){el.innerHTML='<span>Недостаточно исторических данных для графика.</span>';return}
+ const vals=rows.map(x=>Number(x.close)),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
+ const pts=vals.map((v,i)=>(i/(vals.length-1)*100).toFixed(2)+','+(94-(v-min)/span*84).toFixed(2)).join(' ');
+ const up=vals.at(-1)>=vals[0],color=up?'#15956e':'#d05b62';
+ el.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="График индекса МосБиржи"><defs><linearGradient id="imoexFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".2"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.8" vector-effect="non-scaling-stroke"/><polygon points="0,100 '+pts+' 100,100" fill="url(#imoexFill)"/></svg>';
+ const range=$('indexHistoryRange');if(range)range.textContent=(rows[0].begin||'')+' — '+(rows.at(-1).begin||'');
+}
 function renderMarketOverview(){const rows=state.all.shares||[];if(!rows.length)return;const valid=rows.filter(x=>x.change!==null&&Number.isFinite(x.change)),up=valid.filter(x=>x.change>0),down=valid.filter(x=>x.change<0),flat=valid.filter(x=>x.change===0),turn=rows.reduce((s,x)=>s+(Number(x.turnover)||0),0),avg=valid.length?valid.reduce((s,x)=>s+x.change,0)/valid.length:0,ratio=valid.length?Math.round(up.length/valid.length*100):0;const set=(id,v)=>{const el=$(id);if(el)el.textContent=v},setHTML=(id,v)=>{const el=$(id);if(el)el.innerHTML=v};set('breadthValue',ratio+'%');set('advancersCount',up.length.toLocaleString('ru-RU'));set('declinersCount',down.length.toLocaleString('ru-RU'));set('unchangedCount',flat.length.toLocaleString('ru-RU'));set('marketTurnover',money(turn));set('marketAvgChange',pct(avg));set('marketCoverage',valid.length.toLocaleString('ru-RU')+' / '+rows.length.toLocaleString('ru-RU'));set('overviewStamp',state.lastUpdate?'Обновлено '+state.lastUpdate.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Ожидание данных');const donut=$('breadthDonut');if(donut)donut.style.background='conic-gradient(#15956e 0 '+(valid.length?up.length/valid.length*360:0)+'deg,#d05b62 '+(valid.length?up.length/valid.length*360:0)+'deg '+(valid.length?(up.length+down.length)/valid.length*360:0)+'deg,#dfe5ec 0 360deg)';set('breadthInsight',!valid.length?'Нет достаточного числа бумаг с изменением цены.':up.length>down.length?'Преобладают растущие бумаги: ширина рынка положительная.':down.length>up.length?'Снижение охватывает больше бумаг, чем рост.':'Рынок разделился почти поровну.');const top=[...valid].sort((a,b)=>b.change-a.change).slice(0,5),bottom=[...valid].sort((a,b)=>a.change-b.change).slice(0,5);const item=x=>'<div class="leader-row"><span><b>'+clean(x.SECID)+'</b><small>'+clean(issuerName(x))+'</small></span><strong class="'+(x.change>=0?'positive':'negative')+'">'+pct(x.change)+'</strong></div>';setHTML('overviewLeaders',top.map(item).join('')||'<div class="overview-empty">Нет данных.</div>');setHTML('overviewLosers',bottom.map(item).join('')||'<div class="overview-empty">Нет данных.</div>');const groups=[['Нефть и газ',['GAZP','LKOH','ROSN','NVTK','TATN','SNGS']],['Финансы',['SBER','SBERP','VTBR','T','TCSG','MOEX','BSPB','SVCB']],['Металлы и добыча',['GMKN','NLMK','CHMF','MAGN','ALRS','PLZL','PHOR','RUAL']],['Потребительский сектор',['MGNT','FIVE','X5','OZON','BELU','MVID']],['Технологии и связь',['YDEX','YNDX','VKCO','MTSS','POSI','ASTR']]];const sectors=groups.map(([name,tickers])=>{const a=rows.filter(x=>tickers.includes(x.SECID)&&x.change!==null);return{name,a,avg:a.length?a.reduce((s,x)=>s+x.change,0)/a.length:null}}).filter(x=>x.a.length);setHTML('sectorGrid',sectors.length?sectors.map(x=>'<div class="sector-row"><span><b>'+x.name+'</b><small>'+x.a.length+' эмит.</small></span><strong class="'+(x.avg>=0?'positive':'negative')+'">'+pct(x.avg)+'</strong></div>').join(''):'<div class="overview-empty">Нет данных по группам.</div>');}
 function filtered(){let q=$('searchInput').value.trim().toLowerCase(),f=$('changeFilter').value,sort=$('sortSelect').value;let a=[...state.all[state.market]];if(state.view==='watchlist')a=a.filter(x=>state.favorites.includes(x.SECID));if(q)a=a.filter(x=>(x.SECID+' '+(x.SHORTNAME||'')+' '+(x.SECNAME||'')).toLowerCase().includes(q));if(f==='up')a=a.filter(x=>x.change>0);if(f==='down')a=a.filter(x=>x.change<0);if(f==='volatile')a=a.filter(x=>Math.abs(x.change||0)>=2);a.sort((x,y)=>sort==='change'?(y.change||0)-(x.change||0):sort==='name'?String(x.SHORTNAME).localeCompare(String(y.SHORTNAME),'ru'):sort==='price'?(y.price||0)-(x.price||0):(y.turnover||0)-(x.turnover||0));return a}
 function spark(){return '<span class="spark-na" title="Откройте карточку инструмента для реальной истории свечей">—</span>'}
@@ -187,7 +236,7 @@ function drawChart(a){
  const grid=Array.from({length:5},(_,i)=>{const y=T+i*PH/4,val=max-i*(max-min)/4;return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" class="chart-gridline"/><text x="'+(L-12)+'" y="'+(y+5)+'" text-anchor="end" class="chart-axis-label">'+fmtAxis(val)+'</text>'}).join('');
  const ticks=Array.from({length:Math.min(5,d.length)},(_,i)=>{const ix=Math.round(i*(d.length-1)/(Math.min(5,d.length)-1)),x=xAt(ix),raw=d[ix].t,label=raw.length>=10?raw.slice(0,10):raw;return '<line x1="'+x+'" y1="'+(T+PH)+'" x2="'+x+'" y2="'+(T+PH+5)+'" class="chart-tick"/><text x="'+x+'" y="'+(H-13)+'" text-anchor="'+(i===0?'start':i===Math.min(5,d.length)-1?'end':'middle')+'" class="chart-axis-label">'+clean(label)+'</text>'}).join('');
  const last=pts.at(-1);
- $('detailChart').innerHTML='<svg class="price-chart-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="График цены за выбранный период"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".2"/><stop offset="1" stop-color="'+color+'" stop-opacity=".015"/></linearGradient></defs>'+grid+'<line x1="'+L+'" y1="'+(T+PH)+'" x2="'+(W-R)+'" y2="'+(T+PH)+'" class="chart-axis-line"/>'+ticks+'<path d="'+area+'" fill="url(#chartFill)"/><path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><line x1="'+L+'" y1="'+last[1]+'" x2="'+(W-R)+'" y2="'+last[1]+'" stroke="'+color+'" stroke-opacity=".42" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="5" fill="'+color+'" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="chart-legend"><span><i style="background:'+color+'"></i> Цена закрытия</span><b>'+fmtAxis(d.at(-1).v)+' ₽</b></div>';
+ $('detailChart').innerHTML='<svg class="price-chart-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="График цены за выбранный период"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".2"/><stop offset="1" stop-color="'+color+'" stop-opacity=".015"/></linearGradient></defs>'+grid+'<line x1="'+L+'" y1="'+(T+PH)+'" x2="'+(W-R)+'" y2="'+(T+PH)+'" class="chart-axis-line"/>'+ticks+'<path d="'+area+'" fill="url(#chartFill)"/><path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><line x1="'+L+'" y1="'+last[1]+'" x2="'+(W-R)+'" y2="'+last[1]+'" stroke="'+color+'" stroke-opacity=".42" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="5" fill="'+color+'" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="chart-legend"><span><i style="background:'+color+'"></i> Цена закрытия</span><b>'+fmtAxis(d.at(-1).v)+' ₽</b></div>';
 }
 $('showAdvancers').onclick=()=>{setView('shares');$('changeFilter').value='up';render()};$('showDecliners').onclick=()=>{setView('shares');$('changeFilter').value='down';render()};$('showTurnover').onclick=()=>{setView('shares');$('changeFilter').value='all';$('sortSelect').value='turnover';render()};$('overviewScanner').onclick=()=>setView('scanner');
 $('detailFav').onclick=()=>{if(state.selected)toggleFav(state.selected.SECID);$('detailFav').textContent=state.favorites.includes(state.selected.SECID)?'★ В избранном':'☆ В избранное'};$('backBtn').onclick=()=>{$('detailSection').classList.add('hidden');if(state.view==='scanner'){$('marketLayout').classList.add('hidden');$('scannerSection').classList.remove('hidden')}else{$('marketLayout').classList.remove('hidden');$('overviewDashboard').classList.toggle('hidden',state.view!=='overview')}};$('candlePeriod').onchange=()=>state.selected&&loadCandles(state.selected.SECID);

@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-16T17:38:29.628392+00:00",
+  "updatedAt": "2026-12-16T17:46:39.595380+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "ФАС России предупредила, что текущие цены на куриные яйца могут стать основанием для проверок",
+          "description": "При формировании отпускных цен нужно учитывать снижение стоимости зерна...<a href=\"https://www.finam.ru/publications/item/fas-rossii-predupredila-chto-tekushchie-tseny-na-kurinye-yaytsa-mogut-stat-osnovaniem-dlya-proverok-20261216-2043/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/fas-rossii-predupredila-chto-tekushchie-tseny-na-kurinye-yaytsa-mogut-stat-osnovaniem-dlya-proverok-20261216-2043/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T17:43:47+00:00"
+        },
         {
           "title": "Минэнерго России прорабатывает меры поддержки строительства новых ГЭС и ГАЭС",
           "description": "Разработан проект о применении механизма договоров о предоставлении мощности для строительства ГЭС и ГАЭС...<a href=\"https://www.finam.ru/publications/item/minenergo-rossii-prorabatyvaet-mery-podderzhki-stroitelstva-novykh-ges-i-gaes-20261216-2000/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -597,22 +603,20 @@
           "description": "Сделка позволит значительно укрепить позиции «Черкизово» на рынке...<a href=\"https://www.finam.ru/publications/item/gruppa-cherkizovo-zavershila-sdelku-po-priobreteniyu-ostankino-20261211-1708/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/gruppa-cherkizovo-zavershila-sdelku-po-priobreteniyu-ostankino-20261211-1708/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-11T14:08:34+00:00"
-        },
-        {
-          "title": "Профицит внешней торговли России товарами снизился в октябре на 7%",
-          "description": "Показатель составил $10,396 млрд...<a href=\"https://www.finam.ru/publications/item/profitsit-vneshney-torgovli-rossii-tovarami-snizilsya-v-oktyabre-na-7-20261211-1703/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/profitsit-vneshney-torgovli-rossii-tovarami-snizilsya-v-oktyabre-na-7-20261211-1703/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-11T14:03:47+00:00"
         }
       ],
-      "count": 100
+      "count": 100,
+      "endpoint": "https://www.finam.ru/analysis/conews/rsspoint/",
+      "stale": false,
+      "error": ""
     },
     "smartlab": {
       "ok": false,
       "items": [],
       "count": 0,
-      "error": "HTTP Error 404: Not Found",
-      "stale": false
+      "stale": false,
+      "error": "https://smart-lab.ru/allnews/rss/ → HTTP Error 404: Not Found | https://smart-lab.ru/allnews/ → HTTP Error 404: Not Found",
+      "endpoint": ""
     }
   }
 }

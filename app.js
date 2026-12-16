@@ -17,12 +17,57 @@ const clean=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2500)}
 async function getJSON(url,timeout=15000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{const r=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}catch(e){if(e.name==='AbortError')throw Error('Превышено время ожидания ответа MOEX ('+Math.round(timeout/1000)+' сек.)');throw e}finally{clearTimeout(timer)}}
 function tableRows(block){const cols=block?.columns||[],rows=block?.data||[];return rows.map(row=>Object.fromEntries(cols.map((c,i)=>[c,row[i]])))}
-async function loadMarket(market,reset=true){if(state.loadingMarkets[market])return;state.loadingMarkets[market]=true;const c=config[market];if(state.market===market)$('marketBody').innerHTML='<tr><td colspan="6"><div class="loading"><span class="spinner"></span> Получаем данные Московской биржи…</div></td></tr>';
-try{let url=API+c.path+'?iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE&marketdata.columns=SECID,LAST,OPEN,LOW,HIGH,VALTODAY,LASTCHANGEPRCNT,UPDATETIME,MARKETPRICE&limit=1000&start=0';
-const j=await getJSON(url);let sec=tableRows(j.securities),md=tableRows(j.marketdata),map=new Map(md.map(x=>[x.SECID,x]));if(!sec.length)throw Error('MOEX вернула пустой список инструментов');let rows=sec.map(s=>{let m=map.get(s.SECID)||{};let raw=m.LAST??m.MARKETPRICE??s.PREVPRICE;let last=raw===null||raw===undefined||raw===''?null:Number(raw);let change=m.LASTCHANGEPRCNT===null||m.LASTCHANGEPRCNT===undefined?null:Number(m.LASTCHANGEPRCNT);if(change===null&&last!==null&&Number(s.PREVPRICE))change=(last/Number(s.PREVPRICE)-1)*100;return{...s,...m,price:last,change:Number.isFinite(change)?change:null,turnover:Number(m.VALTODAY)||0}}).filter(x=>x.SECID);
-if(market==='shares')rows=rows.filter(x=>x.SECID&&!/^(RUS|IMOEX)/.test(x.SECID));
-state.all[market]=rows;resolveNames(rows);state.lastUpdate=new Date();if(market==='shares')renderMarketOverview();if(state.market===market){$('connectionDot').classList.add('ok');$('connectionText').textContent='MOEX ISS подключён';$('marketStatus').textContent='Данные получены';$('updatedAt').textContent='Обновлено '+state.lastUpdate.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('universeCount').textContent=rows.length.toLocaleString('ru-RU');render()}$('sharesCount').textContent=state.all.shares.length||'—';if(market==='shares')loadIndex();
-}catch(e){console.error(e);if(state.market===market){$('connectionDot').classList.remove('ok');$('connectionText').textContent='Ошибка загрузки MOEX';$('marketStatus').textContent='Нет данных';$('marketBody').innerHTML='<tr><td colspan="6"><div class="empty-state">Не удалось загрузить список бумаг или котировки MOEX ISS.<br><br><small>'+clean(e.message||'Ошибка запроса')+'</small><br><br><button class="primary-btn" id="retryBtn">Повторить запрос</button><p style="font-size:9px">Если ошибка CORS — браузер блокирует прямое подключение. Нужен серверный прокси.</p></div></td></tr>';const b=$('retryBtn');if(b)b.onclick=()=>loadMarket(market)}}finally{state.loadingMarkets[market]=false}}
+async function loadMarket(market,reset=true){
+ if(state.loadingMarkets[market])return;
+ state.loadingMarkets[market]=true;
+ const c=config[market],hadData=state.all[market].length>0;
+ if(state.market===market&&!hadData)$('marketBody').innerHTML='<tr><td colspan="6"><div class="loading"><span class="spinner"></span> Получаем данные Московской биржи…</div></td></tr>';
+ try{
+  let sec=[],md=[],offset=0,pageSize=1000;
+  while(offset<5000){
+   const url=API+c.path+'?iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE&marketdata.columns=SECID,LAST,OPEN,LOW,HIGH,VALTODAY,LASTCHANGEPRCNT,UPDATETIME,MARKETPRICE&limit='+pageSize+'&start='+offset;
+   const j=await getJSON(url,18000);
+   const pageSec=tableRows(j.securities),pageMd=tableRows(j.marketdata);
+   if(!pageSec.length)break;
+   sec.push(...pageSec);md.push(...pageMd);offset+=pageSec.length;
+   if(pageSec.length<pageSize)break;
+  }
+  if(!sec.length)throw Error('MOEX вернула пустой список инструментов');
+  const map=new Map(md.map(x=>[x.SECID,x]));
+  let rows=sec.map(s=>{
+   const m=map.get(s.SECID)||{},raw=m.LAST??m.MARKETPRICE??s.PREVPRICE;
+   const last=raw===null||raw===undefined||raw===''?null:Number(raw);
+   let change=m.LASTCHANGEPRCNT===null||m.LASTCHANGEPRCNT===undefined?null:Number(m.LASTCHANGEPRCNT);
+   if(change===null&&last!==null&&Number(s.PREVPRICE))change=(last/Number(s.PREVPRICE)-1)*100;
+   return{...s,...m,price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,turnover:Number(m.VALTODAY)||0};
+  }).filter(x=>x.SECID);
+  if(market==='shares')rows=rows.filter(x=>x.SECID&&!/^(RUS|IMOEX)/.test(x.SECID));
+  state.all[market]=rows;
+  state.lastUpdate=new Date();
+  await resolveNames(rows);
+  if(market==='shares'){renderMarketOverview();loadIndex()}
+  if(state.market===market){
+   $('connectionDot').classList.add('ok');$('connectionText').textContent='MOEX ISS подключён';
+   $('marketStatus').textContent='Данные получены';
+   $('updatedAt').textContent='Обновлено '+state.lastUpdate.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+   $('universeCount').textContent=rows.length.toLocaleString('ru-RU');render();
+  }
+  $('sharesCount').textContent=state.all.shares.length||'—';
+ }catch(e){
+  console.error(e);
+  if(state.market===market){
+   $('connectionDot').classList.remove('ok');
+   if(hadData){
+    $('connectionText').textContent='Показаны последние данные';$('marketStatus').textContent='Обновление не удалось';
+    toast('Не удалось обновить MOEX. Оставили последние загруженные котировки.');
+   }else{
+    $('connectionText').textContent='Ошибка загрузки MOEX';$('marketStatus').textContent='Нет данных';
+    $('marketBody').innerHTML='<tr><td colspan="6"><div class="empty-state">Не удалось загрузить список бумаг или котировки MOEX ISS.<br><br><small>'+clean(e.message||'Ошибка запроса')+'</small><br><br><button class="primary-btn" id="retryBtn">Повторить запрос</button><p style="font-size:9px">Если браузер блокирует прямой запрос (CORS), потребуется серверный шлюз для MOEX ISS.</p></div></td></tr>';
+    const b=$('retryBtn');if(b)b.onclick=()=>loadMarket(market);
+   }
+  }
+ }finally{state.loadingMarkets[market]=false}
+}
 async function loadIndex(){try{const j=await getJSON(API+'/engines/stock/markets/index/securities/IMOEX.json?iss.meta=off&iss.only=marketdata&marketdata.columns=SECID,LAST,LASTCHANGEPRCNT,VALUE');const x=tableRows(j.marketdata)[0];if(x){$('imoexValue').textContent=fmt(x.LAST,1);$('imoexChange').textContent=pct(x.LASTCHANGEPRCNT);$('imoexChange').className=Number(x.LASTCHANGEPRCNT)>=0?'positive':'negative';if($('overviewIndexValue')){$('overviewIndexValue').textContent=fmt(x.LAST,1);$('overviewIndexChange').textContent=pct(x.LASTCHANGEPRCNT);$('overviewIndexChange').className=Number(x.LASTCHANGEPRCNT)>=0?'positive':'negative'}}}catch(e){$('imoexValue').textContent='—';$('imoexChange').textContent='Индекс недоступен';if($('overviewIndexValue'))$('overviewIndexValue').textContent='—'}loadIndexHistory()}
 async function loadIndexHistory(){try{const j=await getJSON(API+'/engines/stock/markets/index/securities/IMOEX/candles.json?interval=24&iss.meta=off&limit=45');const rows=tableRows(j.candles);state.indexCandles=rows;renderIndexHistory()}catch(e){const el=$('indexMiniChart');if(el)el.innerHTML='<span>История индекса временно недоступна.</span>'}}
 function renderIndexHistory(){const el=$('indexMiniChart');if(!el)return;const rows=state.indexCandles.filter(x=>Number.isFinite(Number(x.close)));if(rows.length<2){el.innerHTML='<span>Недостаточно исторических данных для графика.</span>';return}const vals=rows.map(x=>Number(x.close)),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1,pts=vals.map((v,i)=>(i/(vals.length-1)*100).toFixed(2)+','+(94-(v-min)/span*84).toFixed(2)).join(' '),up=vals.at(-1)>=vals[0],color=up?'#15956e':'#d05b62';el.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="График индекса МосБиржи"><defs><linearGradient id="imoexFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".2"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.8" vector-effect="non-scaling-stroke"/><polygon points="0,100 '+pts+' 100,100" fill="url(#imoexFill)"/></svg>';$('indexHistoryRange').textContent=rows[0].begin+' — '+rows.at(-1).begin}
@@ -34,9 +79,9 @@ $('rowsInfo').textContent='Показано '+shown.length+' из '+all.length+'
 document.querySelectorAll('tr[data-sec]').forEach(tr=>tr.addEventListener('click',e=>{if(e.target.closest('[data-fav]'))return;openDetail(tr.dataset.sec)}));document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(b.dataset.fav)});
 renderMovers();if(state.market==='shares')renderMarketOverview()}
 function renderMovers(){let a=[...state.all[state.market]].filter(x=>x.change!==null);let up=[...a].sort((x,y)=>y.change-x.change).slice(0,3),down=[...a].sort((x,y)=>x.change-y.change).slice(0,3),both=[...up,...down];$('moversList').innerHTML=both.length?both.map(x=>'<div class="mover"><div><b>'+clean(x.SECID)+'</b><small>'+clean(issuerName(x))+'</small></div><strong class="'+(x.change>=0?'positive':'negative')+'">'+pct(x.change)+'</strong></div>').join(''):'<div class="empty-state">Данные появятся после загрузки рынка.</div>'}
-function toggleFav(id){state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];localStorage.setItem('idea-scanner-favs',JSON.stringify(state.favorites));render();toast(state.favorites.includes(id)?id+' добавлен в избранное':id+' удалён из избранного')}
+function toggleFav(id){state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];try{localStorage.setItem('idea-scanner-favs',JSON.stringify(state.favorites))}catch(e){}render();toast(state.favorites.includes(id)?id+' добавлен в избранное':id+' удалён из избранного')}
 function setMarket(m){state.market=m;state.visible=25;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.market===m));$('tableTitle').textContent=m==='shares'?'Лидеры рынка':m==='bonds'?'Облигации в торгах':'Фьючерсы';$('tableSubtitle').textContent=config[m].subtitle;if(!state.all[m].length)loadMarket(m);else render()}
-function setView(v){state.view=v;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('pageName').textContent=({overview:'Обзор рынка',shares:'Акции',bonds:'Облигации',futures:'Фьючерсы',scanner:'Сканер сигналов',watchlist:'Избранное'})[v]||'Обзор рынка';$('scannerSection').classList.toggle('hidden',v!=='scanner');$('detailSection').classList.add('hidden');$('marketTabs').closest('.toolbar').classList.toggle('hidden',v==='scanner');$('filterPanel').classList.add('hidden');$('marketBody').closest('.market-panel').classList.toggle('hidden',v==='scanner');$('statsGrid').classList.toggle('hidden',v==='scanner');$('overviewDashboard').classList.toggle('hidden',v!=='overview');if(v==='overview')setMarket('shares');if(v==='shares')setMarket('shares');if(v==='bonds')setMarket('bonds');if(v==='futures')setMarket('futures');if(v==='watchlist'){state.market='shares';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.market==='shares'));$('tableTitle').textContent='Избранные инструменты';$('tableSubtitle').textContent='Ваш список наблюдения · MOEX';render();$('marketBody').closest('.market-panel').classList.remove('hidden')}if(v==='scanner')$('scannerSection').scrollIntoView({behavior:'smooth',block:'start'});$('sidebar').classList.remove('open')}
+function setView(v){state.view=v;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('pageName').textContent=({overview:'Обзор рынка',shares:'Акции',bonds:'Облигации',futures:'Фьючерсы',scanner:'Сканер сигналов',watchlist:'Избранное'})[v]||'Обзор рынка';$('scannerSection').classList.toggle('hidden',v!=='scanner');$('detailSection').classList.add('hidden');$('marketTabs').closest('.toolbar').classList.toggle('hidden',v==='scanner');$('filterPanel').classList.add('hidden');$('marketLayout').classList.toggle('hidden',v==='scanner');$('statsGrid').classList.toggle('hidden',v==='scanner');$('overviewDashboard').classList.toggle('hidden',v!=='overview');if(v==='overview')setMarket('shares');if(v==='shares')setMarket('shares');if(v==='bonds')setMarket('bonds');if(v==='futures')setMarket('futures');if(v==='watchlist'){state.market='shares';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.market==='shares'));$('tableTitle').textContent='Избранные инструменты';$('tableSubtitle').textContent='Ваш список наблюдения · MOEX';render();$('marketBody').closest('.market-panel').classList.remove('hidden')}if(v==='scanner')$('scannerSection').scrollIntoView({behavior:'smooth',block:'start'});$('sidebar').classList.remove('open')}
 function sma(a,n){return a.length>=n?a.slice(-n).reduce((s,x)=>s+x,0)/n:null}
 function ema(a,n){if(a.length<n)return null;let k=2/(n+1),v=a.slice(0,n).reduce((s,x)=>s+x,0)/n;for(let i=n;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
 function rsi(a,n=14){if(a.length<n+1)return null;let gains=0,loss=0;for(let i=a.length-n;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)gains+=d;else loss-=d}if(!loss)return 100;let rs=(gains/n)/(loss/n);return 100-100/(1+rs)}
@@ -62,12 +107,83 @@ async function scan(){
   toast('Анализ завершён: '+out.length+' бумаг · '+elapsed());
  }finally{clearInterval(ticker)}
 }
-function renderFundamental(x){const key='idea-fund-'+x.SECID;let v={};try{v=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}const sfera='https://sfera.report/ru/issuer/'+encodeURIComponent(x.SECID),moex='https://www.moex.com/ru/issue.aspx?board=TQBR&code='+encodeURIComponent(x.SECID);const fields=[['pe','P/E','раз'],['roe','ROE','%'],['debt','Чистый долг / EBITDA','x'],['growth','Рост выручки г/г','%'],['margin','Рентабельность по чистой прибыли','%'],['dividend','Дивидендная доходность','%']];$('fundamentalForm').innerHTML='<div class="fund-source-hub"><div><b>Источники финансовой отчётности</b><small>Проверяйте период, стандарт и валюту перед переносом значений.</small></div><div class="fund-source-links"><a href="'+sfera+'" target="_blank" rel="noopener">Отчётность и показатели · СФЕРА ↗</a><a href="'+moex+'" target="_blank" rel="noopener">Карточка эмитента MOEX ↗</a></div></div><div class="fund-meta"><label>Стандарт отчётности<select id="fundStandard"><option value="IFRS">МСФО</option><option value="RSBU">РСБУ</option></select></label><label>Период отчётности<input id="fundPeriod" value="'+clean(v.period||'')+'" placeholder="Например, 9М 2026"></label><label>Дата публикации<input id="fundDate" type="date" value="'+clean(v.reportDate||'')+'"></label></div>'+fields.map(([id,label,unit])=>'<label class="fund-field"><span>'+label+' <small>'+unit+'</small></span><input type="number" step="any" data-fund="'+id+'" value="'+(v[id]??'')+'" placeholder="Нет подтверждённых данных"></label>').join('')+'<div class="fund-actions"><button class="primary-btn" id="saveFund">Сохранить показатели и источник</button><span id="fundScore" class="fund-score"></span></div><p class="fund-source">Значения не загружаются из MOEX ISS: биржевой ISS содержит рыночные данные, а не полный комплект МСФО/РСБУ. Вносите только цифры из отчёта, открытого по ссылкам выше. Источник и период сохраняются вместе с показателями.</p>';$('fundStandard').value=v.standard||'IFRS';const score=()=>{let n=0,total=0;const checks=[['pe',z=>z>0&&z<10],['roe',z=>z>=15],['debt',z=>z>=0&&z<2],['growth',z=>z>0],['margin',z=>z>10],['dividend',z=>z>5]];checks.forEach(([k,fn])=>{if(v[k]!==''&&v[k]!==undefined&&Number.isFinite(Number(v[k]))){total++;if(fn(Number(v[k])) )n++}});$('fundScore').textContent=total?(n+'/'+total+' позитивных критериев · '+(n/total>=.67?'Профиль сильнее среднего':n/total>=.34?'Смешанный профиль':'Есть риски')):'Недостаточно данных для оценки'};score();$('saveFund').onclick=()=>{document.querySelectorAll('[data-fund]').forEach(i=>v[i.dataset.fund]=i.value);v.standard=$('fundStandard').value;v.period=$('fundPeriod').value;v.reportDate=$('fundDate').value;v.source=sfera;localStorage.setItem(key,JSON.stringify(v));toast('Показатели и период отчётности сохранены');score()}}
+let fundamentalRequestId=0;
+function normalizeFundRows(payload){
+ const found=[],seen=new Set();
+ const walk=node=>{
+  if(!node||typeof node!=='object')return;
+  if(Array.isArray(node)){
+   if(node.length&&node.every(v=>v&&typeof v==='object'&&!Array.isArray(v))){
+    node.forEach(v=>{if(!seen.has(v)){seen.add(v);found.push(v)}});
+   }
+   node.forEach(walk);return;
+  }
+  Object.values(node).forEach(walk);
+ };
+ walk(payload);
+ const norm=s=>String(s||'').toLowerCase().replace(/[^a-zа-яё0-9]/gi,'');
+ const aliases={
+  year:['year','periodyear','reportyear','год','периодгод'],
+  period:['period','reportperiod','date','periodname','период','отчетныйпериод'],
+  revenue:['revenue','totalrevenue','sales','выручка','netinterestincome','netinterestincome'],
+  profit:['netincome','netprofit','profitforperiod','profitloss','чистаяприбыль','прибыльубыток','netprofitloss'],
+  assets:['totalassets','assets','активы','итогоактивов'],
+  equity:['equity','totalequity','shareholdersequity','capital','капитал','собственныйкапитал'],
+  debt:['totaldebt','debt','borrowings','loansandborrowings','заемныесредства','долг'],
+  cash:['cash','cashandcashequivalents','cashandcashequivalent','денежныесредства'],
+  ebitda:['ebitda','adjustedebitda']
+ };
+ const get=(o,names)=>{for(const k of Object.keys(o)){if(names.includes(norm(k))){const v=o[k];if(v!==null&&v!==''&&Number.isFinite(Number(v)))return Number(v)}}return null};
+ const rows=found.map(o=>{
+  const r={raw:o};Object.keys(aliases).forEach(k=>r[k]=get(o,aliases[k]));
+  if(r.year===null){const p=Object.values(o).find(v=>typeof v==='string'&&/(19|20)\d{2}/.test(v));if(p)r.year=Number(String(p).match(/(19|20)\d{2}/)?.[0])}
+  return r;
+ }).filter(r=>Object.keys(aliases).some(k=>r[k]!==null));
+ const unique=new Map();
+ rows.forEach(r=>{const key=String(r.year??r.period??JSON.stringify(r.raw));if(!unique.has(key))unique.set(key,r)});
+ return [...unique.values()].sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0));
+}
+function fundNumber(v){if(v===null||v===undefined)return'—';return Number(v).toLocaleString('ru-RU',{maximumFractionDigits:1})}
+async function renderFundamental(x){
+ const request=++fundamentalRequestId,key='idea-fund-'+x.SECID;
+ const sfera='https://sfera.report/issuer/'+encodeURIComponent(x.SECID);
+ const moex='https://www.moex.com/ru/issue.aspx?board=TQBR&code='+encodeURIComponent(x.SECID);
+ $('fundamentalForm').innerHTML='<div class="fundamental-toolbar"><div><b>Финансовая отчётность эмитента</b><small>Показатели из раскрытой отчётности · СФЕРА</small></div><div class="fundamental-controls"><select id="fundStandard" aria-label="Стандарт отчётности"><option value="IFRS">МСФО</option><option value="RSBU">РСБУ</option></select><button class="primary-btn" id="reloadFund">Обновить</button></div></div><div class="fundamental-status" id="fundStatus"><span class="spinner"></span> Загружаем финансовые показатели…</div><div class="fundamental-results" id="fundResults"></div><div class="fundamental-footer"><a href="'+sfera+'" target="_blank" rel="noopener">Открыть отчётность и первоисточники в СФЕРЕ ↗</a><a href="'+moex+'" target="_blank" rel="noopener">Карточка эмитента MOEX ↗</a></div>';
+ const cached=(()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(e){return{}}})();
+ $('fundStandard').value=cached.standard||'IFRS';
+ const load=async()=>{
+  const standard=$('fundStandard').value;
+  $('fundStatus').innerHTML='<span class="spinner"></span> Загружаем '+(standard==='IFRS'?'МСФО':'РСБУ')+' из СФЕРЫ…';
+  $('fundResults').innerHTML='';
+  try{
+   const data=await getJSON('https://sfera.report/api/fundamentals/'+encodeURIComponent(x.SECID)+'?type='+standard,18000);
+   if(request!==fundamentalRequestId||state.selected?.SECID!==x.SECID)return;
+   const rows=normalizeFundRows(data);
+   if(!rows.length){
+    $('fundStatus').textContent='Источник ответил, но в ответе нет распознанных финансовых строк. Откройте отчётность эмитента по ссылке ниже.';
+    $('fundResults').innerHTML='<div class="fundamental-empty">Нет подтверждённых значений для автоматического отображения.</div>';
+    return;
+   }
+   const latest=rows[0],prev=rows[1];
+   const growth=latest.revenue!==null&&prev?.revenue!==null&&prev.revenue!==0?(latest.revenue/prev.revenue-1)*100:null;
+   const roe=latest.profit!==null&&latest.equity!==null&&latest.equity!==0?latest.profit/latest.equity*100:null;
+   const cards=[['Выручка',latest.revenue,'млн ₽'],['Чистая прибыль',latest.profit,'млн ₽'],['Активы',latest.assets,'млн ₽'],['Собственный капитал',latest.equity,'млн ₽'],['Долг',latest.debt,'млн ₽'],['Операционная EBITDA',latest.ebitda,'млн ₽'],['Рост выручки г/г',growth,'%'],['ROE · расчётный',roe,'%']];
+   $('fundResults').innerHTML='<div class="fund-period-line"><b>Последний доступный период: '+clean(String(latest.year??latest.period??'не указан'))+'</b><span>'+rows.length+' период(а) в ответе</span></div><div class="fundamental-metrics">'+cards.map(([label,value,unit])=>'<div class="fund-metric"><small>'+label+'</small><b>'+(value===null?'—':fundNumber(value))+'</b><span>'+(value===null?'нет данных':unit)+'</span></div>').join('')+'</div><div class="fundamental-table-wrap"><table class="fundamental-table"><thead><tr><th>Период</th><th>Выручка</th><th>Чистая прибыль</th><th>Активы</th><th>Капитал</th></tr></thead><tbody>'+rows.slice(0,6).map(r=>'<tr><td>'+clean(String(r.year??r.period??'—'))+'</td><td>'+fundNumber(r.revenue)+'</td><td>'+fundNumber(r.profit)+'</td><td>'+fundNumber(r.assets)+'</td><td>'+fundNumber(r.equity)+'</td></tr>').join('')+'</tbody></table></div><p class="fundamental-note">Финансовые суммы — в млн ₽, если так указано в источнике. ROE рассчитан как чистая прибыль / капитал за период; это упрощённая оценка. P/E и Net Debt/EBITDA не подставляются без подтверждённых данных о капитализации и долге.</p>';
+   $('fundStatus').textContent='Данные получены из СФЕРЫ · '+standard+' · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+   localStorage.setItem(key,JSON.stringify({standard,loadedAt:Date.now()}));
+  }catch(e){
+   if(request!==fundamentalRequestId)return;
+   $('fundStatus').textContent='Не удалось загрузить данные СФЕРЫ: '+(e.message||'ошибка соединения');
+   $('fundResults').innerHTML='<div class="fundamental-empty">Проверьте соединение. Если браузер блокирует запрос к API (CORS), откройте отчётность эмитента напрямую в СФЕРЕ. Значения не заменяются приблизительными цифрами.</div>';
+  }
+ };
+ $('fundStandard').onchange=load;$('reloadFund').onclick=load;load();
+}
 function atr(c,n=14){if(c.length<n+1)return null;let tr=[];for(let i=c.length-n;i<c.length;i++){let h=Number(c[i].high),l=Number(c[i].low),pc=Number(c[i-1].close);tr.push(Math.max(h-l,Math.abs(h-pc),Math.abs(l-pc)))}return tr.reduce((a,b)=>a+b,0)/tr.length}
 function renderTradePlan(c){const closes=c.map(z=>Number(z.close)).filter(Number.isFinite),last=Number(state.selected?.price)||closes.at(-1),s20=sma(closes,20),s50=sma(closes,50),rv=rsi(closes),vol=atr(c);const bullish=closes.length>=50&&last>s20&&s20>s50&&rv!==null&&rv>=45&&rv<=68;const box=$('tradePlan');if(!box)return;if(!bullish||!vol||!last){box.innerHTML='<div class="plan-empty"><b>Пока нет подтверждённого сценария на покупку</b><span>Для входа ждём согласования тренда, SMA20/SMA50 и RSI. Не открывайте сделку только по одному индикатору.</span></div>';return}const risk=Math.max(vol*1.5,last*.025),entry=last,stop=entry-risk,target=entry+risk*2,ret=(target/entry-1)*100,stopPct=(stop/entry-1)*100,days=Math.max(5,Math.min(20,Math.round((entry/vol)*.35)));box.innerHTML='<div class="plan-grid"><div><small>ВОЗМОЖНЫЙ ВХОД</small><b>'+fmt(entry,2)+' ₽</b></div><div><small>ЦЕЛЬ ВЫХОДА</small><b class="positive">'+fmt(target,2)+' ₽</b></div><div><small>ЗАЩИТНЫЙ СТОП</small><b class="negative">'+fmt(stop,2)+' ₽</b></div><div><small>ГОРИЗОНТ</small><b>'+days+'–'+(days+5)+' сессий</b></div><div><small>ПОТЕНЦИАЛ ДО ЦЕЛИ</small><b class="positive">+'+fmt(ret,2)+'%</b></div><div><small>РИСК ДО СТОПА</small><b class="negative">'+fmt(stopPct,2)+'%</b></div></div><div class="position-calc"><b>Калькулятор позиции</b><div class="position-inputs"><label>Капитал, ₽<input id="positionCapital" type="number" min="0" value="100000"></label><label>Риск на сделку, %<input id="positionRisk" type="number" min=".1" max="5" step=".1" value="1"></label></div><div id="positionResult" class="position-result"></div></div><p class="plan-foot">Расчётный сценарий по дневным свечам: ATR(14), SMA20/50 и RSI(14). Вход — ориентир по последней цене, цель — 2R. Комиссии, гэпы и проскальзывание не учтены. Это не прогноз и не гарантия доходности.</p>';const calc=()=>{const capital=Math.max(0,Number($('positionCapital').value)||0),riskPct=Math.max(.1,Math.min(5,Number($('positionRisk').value)||1)),riskCash=capital*riskPct/100,qty=Math.min(Math.floor(capital/entry),Math.floor(riskCash/(entry-stop))),cost=qty*entry;$('positionResult').innerHTML='Количество: <b>'+qty.toLocaleString('ru-RU')+' шт.</b> · Объём позиции: <b>'+fmt(cost,0)+' ₽</b> · Риск до стопа: <b>'+fmt(qty*(entry-stop),0)+' ₽</b>'};$('positionCapital').oninput=calc;$('positionRisk').oninput=calc;calc()}
 
 function renderTechnicalStats(c){const closes=c.map(x=>Number(x.close)).filter(Number.isFinite),s20=sma(closes,20),s50=sma(closes,50),r=rsi(closes),m=ema(closes,12)-ema(closes,26),vol=atr(c),recent=c.slice(-20),support=Math.min(...recent.map(x=>Number(x.low)).filter(Number.isFinite)),resistance=Math.max(...recent.map(x=>Number(x.high)).filter(Number.isFinite)),last=closes.at(-1);const rows=[['SMA 20',s20===null?'—':fmt(s20,2)+' ₽'],['SMA 50',s50===null?'—':fmt(s50,2)+' ₽'],['RSI (14)',r===null?'—':fmt(r,1)+(r>=70?' · перекупленность':r<=30?' · перепроданность':'')],['MACD',Number.isFinite(m)?fmt(m,3):'—'],['ATR (14)',vol===null?'—':fmt(vol,2)+' ₽'],['Поддержка · 20 сессий',Number.isFinite(support)?fmt(support,2)+' ₽':'—'],['Сопротивление · 20 сессий',Number.isFinite(resistance)?fmt(resistance,2)+' ₽':'—'],['Цена к SMA20',s20&&last?pct((last/s20-1)*100):'—']];$('technicalStats').innerHTML=rows.map(([k,v])=>'<div class="tech-stat"><small>'+k+'</small><b>'+v+'</b></div>').join('')}
-function openDetail(id){let x=Object.values(state.all).flat().find(z=>z.SECID===id);if(!x)return;state.selected=x;$('marketBody').closest('.market-panel').classList.add('hidden');$('scannerSection').classList.add('hidden');$('detailSection').classList.remove('hidden');$('detailTitle').textContent=x.SECID+' · '+issuerName(x);$('detailSubtitle').textContent=config[state.market].subtitle;$('detailFav').textContent=state.favorites.includes(id)?'★ В избранном':'☆ В избранное';$('detailStats').innerHTML=[['Последняя цена',fmt(x.price,2)],['Изменение',pct(x.change)],['Оборот',money(x.turnover)],['Диапазон дня',fmt(x.LOW,2)+' — '+fmt(x.HIGH,2)]].map(z=>'<div class="detail-stat"><small>'+z[0]+'</small><b>'+z[1]+'</b></div>').join('');renderFundamental(x);loadCandles(id)}
+function openDetail(id){let x=Object.values(state.all).flat().find(z=>z.SECID===id);if(!x)return;state.selected=x;$('marketLayout').classList.add('hidden');$('overviewDashboard').classList.add('hidden');$('scannerSection').classList.add('hidden');$('detailSection').classList.remove('hidden');$('detailTitle').textContent=x.SECID+' · '+issuerName(x);$('detailSubtitle').textContent=config[state.market].subtitle;$('detailFav').textContent=state.favorites.includes(id)?'★ В избранном':'☆ В избранное';$('detailStats').innerHTML=[['Последняя цена',fmt(x.price,2)],['Изменение',pct(x.change)],['Оборот',money(x.turnover)],['Диапазон дня',fmt(x.LOW,2)+' — '+fmt(x.HIGH,2)]].map(z=>'<div class="detail-stat"><small>'+z[0]+'</small><b>'+z[1]+'</b></div>').join('');renderFundamental(x);loadCandles(id)}
 async function loadCandles(id){
  const request=++state.candleRequestId,started=Date.now();let elapsedTimer;
  const statusHTML='<div class="chart-loading"><div class="chart-loading-top"><span class="spinner"></span><b id="candleStatus">Подключаемся к MOEX ISS…</b><strong id="candleElapsed">0:00</strong></div><div class="progress-track"><span></span></div><small>Обычно загрузка занимает 2–10 секунд. Не закрывайте карточку инструмента.</small></div>';
@@ -88,8 +204,8 @@ async function loadCandles(id){
 }
 function drawChart(a){renderTradePlan(a);renderTechnicalStats(a);let d=a.map(x=>({v:+x.close,t:x.begin})).filter(x=>Number.isFinite(x.v));if(d.length<2){$('detailChart').innerHTML='<div class="empty-state">Нет данных для графика.</div>';return}let min=Math.min(...d.map(x=>x.v)),max=Math.max(...d.map(x=>x.v)),pad=(max-min)*.12||1;min-=pad;max+=pad;let pts=d.map((x,i)=>[i/(d.length-1)*100,(1-(x.v-min)/(max-min))*90+5]);let path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' '),up=d.at(-1).v>=d[0].v,color=up?'#15956e':'#cf5a61';$('detailChart').innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".18"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><path d="'+path+' L100 100 L0 100 Z" fill="url(#chartFill)"/><path d="'+path+'" fill="none" stroke="'+color+'" stroke-width=".8" vector-effect="non-scaling-stroke"/></svg>'}
 $('showAdvancers').onclick=()=>{setView('shares');$('changeFilter').value='up';render()};$('showDecliners').onclick=()=>{setView('shares');$('changeFilter').value='down';render()};$('showTurnover').onclick=()=>{setView('shares');$('changeFilter').value='all';$('sortSelect').value='turnover';render()};$('overviewScanner').onclick=()=>setView('scanner');
-$('detailFav').onclick=()=>{if(state.selected)toggleFav(state.selected.SECID);$('detailFav').textContent=state.favorites.includes(state.selected.SECID)?'★ В избранном':'☆ В избранное'};$('backBtn').onclick=()=>{$('detailSection').classList.add('hidden');$('marketBody').closest('.market-panel').classList.remove('hidden')};$('candlePeriod').onchange=()=>state.selected&&loadCandles(state.selected.SECID);
-$('marketTabs').onclick=e=>{let b=e.target.closest('[data-market]');if(b)setMarket(b.dataset.market)};$('searchInput').oninput=render;$('filterBtn').onclick=()=>$('filterPanel').classList.toggle('hidden');['changeFilter','sortSelect','limitSelect'].forEach(id=>$(id).onchange=()=>{state.visible=+$('limitSelect').value;render()});$('clearFilters').onclick=()=>{$('changeFilter').value='all';$('sortSelect').value='turnover';$('searchInput').value='';render()};$('loadMore').onclick=()=>{state.visible+=25;render()};$('refreshBtn').onclick=()=>loadMarket(state.market);$('runScanner').onclick=scan;$('goScanner').onclick=()=>setView('scanner');document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+$('detailFav').onclick=()=>{if(state.selected)toggleFav(state.selected.SECID);$('detailFav').textContent=state.favorites.includes(state.selected.SECID)?'★ В избранном':'☆ В избранное'};$('backBtn').onclick=()=>{$('detailSection').classList.add('hidden');$('marketLayout').classList.remove('hidden');$('overviewDashboard').classList.toggle('hidden',state.view!=='overview')};$('candlePeriod').onchange=()=>state.selected&&loadCandles(state.selected.SECID);
+$('marketTabs').onclick=e=>{let b=e.target.closest('[data-market]');if(b)setMarket(b.dataset.market)};$('searchInput').oninput=render;$('filterBtn').onclick=()=>$('filterPanel').classList.toggle('hidden');['changeFilter','sortSelect','limitSelect'].forEach(id=>$(id).onchange=()=>{state.visible=+$('limitSelect').value;render()});$('clearFilters').onclick=()=>{$('changeFilter').value='all';$('sortSelect').value='turnover';$('searchInput').value='';render()};$('loadMore').onclick=()=>{state.visible+=25;render()};$('refreshBtn').onclick=()=>{loadMarket(state.market);if(state.market==='shares')loadIndex()};$('runScanner').onclick=scan;$('goScanner').onclick=()=>setView('scanner');document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
 setInterval(()=>{if(!document.hidden)loadMarket(state.market)},180000);
 loadMarket('shares');setView('overview');window.__ideaScannerReady=true;if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();

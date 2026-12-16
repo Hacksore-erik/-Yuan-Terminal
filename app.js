@@ -174,27 +174,23 @@ async function loadLeaderUniverse(){
  let securities=[],marketdata=[],offset=0,limit=1000;
  try{
   while(offset<5000){
-   const url=API+'/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,BOARDID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE,SECTYPE,STATUS&marketdata.columns=SECID,BOARDID,LAST,LASTCHANGEPRCNT,VALTODAY,VOLTODAY,UPDATETIME,TRADINGSTATUS&limit='+limit+'&start='+offset;
+   const url=API+'/engines/stock/markets/shares/securities.json?iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,BOARDID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE,SECTYPE,STATUS&marketdata.columns=SECID,BOARDID,LAST,OPEN,LOW,HIGH,VALTODAY,VOLTODAY,LASTCHANGEPRCNT,UPDATETIME,TIME,TRADEDATE,SYSTIME,MARKETPRICE&limit='+limit+'&start='+offset;
    const j=await getJSON(url,18000),sec=tableRows(j.securities),md=tableRows(j.marketdata);
    if(!sec.length)break;
    securities.push(...sec);marketdata.push(...md);offset+=sec.length;
    if(sec.length<limit)break;
   }
-  const mdMap=new Map(marketdata.filter(x=>String(x.BOARDID||'').toUpperCase()==='TQBR').map(x=>[String(x.SECID),x]));
-  const seen=new Set();
-  state.leaderRows=securities.filter(sec=>{
-   const type=String(sec.SECTYPE||'').trim(),board=String(sec.BOARDID||'').toUpperCase(),status=String(sec.STATUS||'').toUpperCase();
-   if(!sec.SECID||board!=='TQBR'||!['1','2'].includes(type)||status!=='A'||seen.has(String(sec.SECID)))return false;
-   seen.add(String(sec.SECID));return true;
-  }).map(sec=>{
-   const md=mdMap.get(String(sec.SECID));
-   const last=md?.LAST===null||md?.LAST===undefined||md?.LAST===''?null:Number(md.LAST);
-   const change=md?.LASTCHANGEPRCNT===null||md?.LASTCHANGEPRCNT===undefined||md?.LASTCHANGEPRCNT===''?null:Number(md.LASTCHANGEPRCNT);
-   return{...sec,...(md||{}),BOARDID:'TQBR',SECTYPE:sec.SECTYPE,STATUS:sec.STATUS,price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,turnover:Number(md?.VALTODAY)||0,volumeToday:Number(md?.VOLTODAY)||0};
-  }).filter(x=>x.change!==null&&Number.isFinite(x.change)&&x.price!==null&&x.price>0&&String(x.TRADINGSTATUS||'T')!=='N');
+  const eligible=securities.filter(sec=>sec.SECID&&['1','2'].includes(String(sec.SECTYPE||'').trim())&&String(sec.STATUS||'A')==='A');
+  const mdMap=new Map(marketdata.map(x=>[String(x.SECID)+'|'+String(x.BOARDID||''),x]));
+  state.leaderRows=eligible.map(sec=>{
+   const md=mdMap.get(String(sec.SECID)+'|'+String(sec.BOARDID||''))||{},raw=md.LAST??md.MARKETPRICE??sec.PREVPRICE,last=raw===null||raw===undefined||raw===''?null:Number(raw);
+   let change=md.LASTCHANGEPRCNT===null||md.LASTCHANGEPRCNT===undefined?null:Number(md.LASTCHANGEPRCNT);
+   if(change===null&&last!==null&&Number(sec.PREVPRICE))change=(last/Number(sec.PREVPRICE)-1)*100;
+   return{...sec,...md,SECTYPE:sec.SECTYPE,STATUS:sec.STATUS,BOARDID:sec.BOARDID,price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,turnover:Number(md.VALTODAY)||0,volumeToday:Number(md.VOLTODAY)||0};
+  }).filter(x=>x.change!==null&&Number.isFinite(x.change));
   resolveNames(state.leaderRows);
   return state.leaderRows.length;
- }catch(e){console.error('MOEX TQBR leaders universe:',e);state.leaderRows=[];return 0}
+ }catch(e){console.error('MOEX leaders universe:',e);state.leaderRows=[];return 0}
 }
 function renderMarketOverview(){const rows=state.all.shares||[];if(!rows.length)return;const valid=rows.filter(x=>x.change!==null&&Number.isFinite(x.change)),up=valid.filter(x=>x.change>0),down=valid.filter(x=>x.change<0),flat=valid.filter(x=>x.change===0),turn=rows.reduce((s,x)=>s+(Number(x.turnover)||0),0),avg=valid.length?valid.reduce((s,x)=>s+x.change,0)/valid.length:0,ratio=valid.length?Math.round(up.length/valid.length*100):0;const set=(id,v)=>{const el=$(id);if(el)el.textContent=v},setHTML=(id,v)=>{const el=$(id);if(el)el.innerHTML=v};set('breadthValue',ratio+'%');set('advancersCount',up.length.toLocaleString('ru-RU'));set('declinersCount',down.length.toLocaleString('ru-RU'));set('unchangedCount',flat.length.toLocaleString('ru-RU'));set('marketTurnover',money(turn));set('marketAvgChange',pct(avg));set('marketCoverage',valid.length.toLocaleString('ru-RU')+' / '+rows.length.toLocaleString('ru-RU'));set('overviewStamp',state.lastUpdate?'Обновлено '+state.lastUpdate.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Ожидание данных');const donut=$('breadthDonut');if(donut)donut.style.background='conic-gradient(#15956e 0 '+(valid.length?up.length/valid.length*360:0)+'deg,#d05b62 '+(valid.length?up.length/valid.length*360:0)+'deg '+(valid.length?(up.length+down.length)/valid.length*360:0)+'deg,#dfe5ec 0 360deg)';set('breadthInsight',!valid.length?'Нет достаточного числа бумаг с изменением цены.':up.length>down.length?'Преобладают растущие бумаги: ширина рынка положительная.':down.length>up.length?'Снижение охватывает больше бумаг, чем рост.':'Рынок разделился почти поровну.');const equities=state.leaderRows||[],top=[...equities].sort((a,b)=>b.change-a.change).slice(0,5),bottom=[...equities].sort((a,b)=>a.change-b.change).slice(0,5);const item=x=>'<div class="leader-row"><span class="leader-instrument">'+issuerLogo(x,true)+'<span><b>'+clean(x.SECID)+'</b><small>'+clean(issuerName(x))+'</small></span></span><strong class="'+(x.change>=0?'positive':'negative')+'">'+pct(x.change)+'</strong></div>';setHTML('overviewLeaders',top.map(item).join('')||'<div class="overview-empty">Нет данных.</div>');setHTML('overviewLosers',bottom.map(item).join('')||'<div class="overview-empty">Нет данных.</div>');const groups=[['Нефть и газ',['GAZP','LKOH','ROSN','NVTK','TATN','SNGS']],['Финансы',['SBER','SBERP','VTBR','T','TCSG','MOEX','BSPB','SVCB']],['Металлы и добыча',['GMKN','NLMK','CHMF','MAGN','ALRS','PLZL','PHOR','RUAL']],['Потребительский сектор',['MGNT','FIVE','X5','OZON','BELU','MVID']],['Технологии и связь',['YDEX','YNDX','VKCO','MTSS','POSI','ASTR']]];const sectors=groups.map(([name,tickers])=>{const a=rows.filter(x=>tickers.includes(x.SECID)&&x.change!==null);return{name,a,avg:a.length?a.reduce((s,x)=>s+x.change,0)/a.length:null}}).filter(x=>x.a.length);setHTML('sectorGrid',sectors.length?sectors.map(x=>'<div class="sector-row"><span><b>'+x.name+'</b><small>'+x.a.length+' эмит.</small></span><strong class="'+(x.avg>=0?'positive':'negative')+'">'+pct(x.avg)+'</strong></div>').join(''):'<div class="overview-empty">Нет данных по группам.</div>');}
 function filtered(){let q=$('searchInput').value.trim().toLowerCase(),f=$('changeFilter').value,sort=$('sortSelect').value;let a=[...state.all[state.market]];if(state.view==='watchlist')a=a.filter(x=>state.favorites.includes(x.SECID));if(q)a=a.filter(x=>(x.SECID+' '+(x.SHORTNAME||'')+' '+(x.SECNAME||'')).toLowerCase().includes(q));if(f==='up')a=a.filter(x=>x.change>0);if(f==='down')a=a.filter(x=>x.change<0);if(f==='volatile')a=a.filter(x=>Math.abs(x.change||0)>=2);a.sort((x,y)=>sort==='change'?(y.change||0)-(x.change||0):sort==='name'?String(x.SHORTNAME).localeCompare(String(y.SHORTNAME),'ru'):sort==='price'?(y.price||0)-(x.price||0):(y.turnover||0)-(x.turnover||0));return a}

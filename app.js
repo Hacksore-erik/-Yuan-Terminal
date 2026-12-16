@@ -194,7 +194,7 @@ function quoteFreshness(x,calendar){
  const ageSessions=tradingSessionAgeDays(tradeDate,today,calendar);
  if(ageSessions===null)return{stale:true,age:null,time,reason:'Не удалось определить возраст торговой даты'};
  const mins=Number(parts.hour)*60+Number(parts.minute),weekday=new Date(today+'T12:00:00+03:00').getDay();
- const sessionActive=weekday>=1&&weekday<=5&&mins>=600&&mins<=1430;
+ const workday=calendar?.has(today)?calendar.get(today):(weekday>=1&&weekday<=5),sessionActive=workday&&mins>=600&&mins<=1430;
  if(sessionActive){
   if(tradeDate!==today)return{stale:true,age:null,time,reason:'В активную сессию нет сделки за текущую дату'};
   if(!m)return{stale:true,age:null,time,reason:'MOEX не передала время последней сделки'};
@@ -207,7 +207,7 @@ function quoteFreshness(x,calendar){
  return{stale:false,age:null,time,reason:null,sessionActive:false};
 }
 async function loadScannerQuote(base){
- const url=API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(base.SECID)+'.json?iss.meta=off&iss.only=marketdata&marketdata.columns=SECID,LAST,MARKETPRICE,LASTCHANGEPRCNT,UPDATETIME,TIME,TRADEDATE,VALTODAY,VOLTODAY';
+ const url=API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(base.SECID)+'.json?iss.meta=off&iss.only=marketdata&marketdata.columns=SECID,LAST,MARKETPRICE,OPEN,HIGH,LOW,LASTCHANGEPRCNT,UPDATETIME,TIME,TRADEDATE,VALTODAY,VOLTODAY';
  const j=await getJSON(url,12000),rows=tableRows(j.marketdata),row=rows.find(v=>v.SECID===base.SECID);
  if(!row)throw Error('Нет индивидуальной котировки '+base.SECID);
  const raw=row.LAST??row.MARKETPRICE,price=raw===null||raw===undefined||raw===''?NaN:Number(raw);
@@ -240,18 +240,23 @@ function tradingSessionAgeDays(dateString,todayString,calendar){
 function withLiveQuote(candles,quote,calendar){
  const rows=candles.map(x=>({...x,open:Number(x.open),high:Number(x.high),low:Number(x.low),close:Number(x.close),volume:Number(x.volume)||0}));
  const today=moscowDate(),last=rows.at(-1),price=Number(quote.price),quoteDate=String(last?.begin||'').slice(0,10),tradeDate=String(quote.TRADEDATE||'').slice(0,10);
- if(!last||!Number.isFinite(price)||price<=0)return null;
- const sessionAge=tradingSessionAgeDays(quoteDate,today,calendar);
- if(sessionAge===null||sessionAge>7)return null;
- // Never manufacture a current-day candle from a quote belonging to an earlier trading date.
- if(tradeDate!==today)return rows;
- if(quoteDate===today){
-  last.close=price;last.high=Math.max(last.high,price);last.low=Math.min(last.low,price);
-  if(Number(quote.volumeToday)>0)last.volume=Number(quote.volumeToday);
- }else{
-  rows.push({open:last.close,high:Math.max(last.close,price),low:Math.min(last.close,price),close:price,volume:Number(quote.volumeToday)||0,begin:today+' 00:00:00'});
+ if(!last||!Number.isFinite(price)||price<=0||!/^\d{4}-\d{2}-\d{2}$/.test(tradeDate))return null;
+ const age=tradingSessionAgeDays(tradeDate,today,calendar);
+ if(age===null||age>1)return null;
+ const open=Number(quote.OPEN),high=Number(quote.HIGH),low=Number(quote.LOW),volume=Number(quote.volumeToday)||0;
+ if(tradeDate===quoteDate){
+  last.close=price;
+  last.high=Number.isFinite(high)&&high>0?Math.max(last.high,high,price):Math.max(last.high,price);
+  last.low=Number.isFinite(low)&&low>0?Math.min(last.low,low,price):Math.min(last.low,price);
+  if(Number.isFinite(open)&&open>0)last.open=open;
+  if(volume>0)last.volume=volume;
+  return rows;
  }
- return rows;
+ if(tradeDate===today&&tradeDate>quoteDate&&Number.isFinite(open)&&open>0){
+  rows.push({open,high:Number.isFinite(high)&&high>0?Math.max(high,price,open):Math.max(open,price),low:Number.isFinite(low)&&low>0?Math.min(low,price,open):Math.min(open,price),close:price,volume,begin:tradeDate+' 00:00:00'});
+  return rows;
+ }
+ return null;
 }
 function calcSignal(candles){
  const rows=(candles||[]).map(x=>({open:Number(x.open),high:Number(x.high),low:Number(x.low),close:Number(x.close),volume:Number(x.volume)||0,begin:String(x.begin||'')})).filter(x=>[x.open,x.high,x.low,x.close].every(Number.isFinite)&&x.close>0).sort((a,b)=>a.begin.localeCompare(b.begin));
@@ -348,15 +353,16 @@ async function scan(){
     if(c.status!=='fulfilled'){failed++;return null}
     const quote=q.value,freshness=quoteFreshness(quote,calendar);
     if(freshness.stale){staleQuotes++;return null}
+    freshQuotes++;
     const candles=tableRows(c.value.candles).filter(x=>[x.open,x.high,x.low,x.close].every(v=>Number.isFinite(Number(v))&&Number(v)>0)).sort((a,b)=>String(a.begin||'').localeCompare(String(b.begin||'')));
     if(candles.length<Math.max(50,scannerSettings.minCandles)){failed++;return null}
     const candleDate=String(candles.at(-1)?.begin||'').slice(0,10),age=tradingSessionAgeDays(candleDate,moscowDate(),calendar);
     if(age===null||age>scannerSettings.maxHistoryAge){staleHistory++;return null}
-    let analysis;try{analysis=calcSignal(candles)}catch(e){failed++;return null}
+    const liveCandles=withLiveQuote(candles,quote,calendar);if(!liveCandles){staleHistory++;return null}
+    let analysis;try{analysis=calcSignal(liveCandles)}catch(e){failed++;return null}
     analysis.last=quote.price;analysis.entry=quote.price;
     if(analysis.status!=='neutral'&&analysis.atr){analysis.stop=analysis.status==='long'?quote.price-analysis.atr*1.5:quote.price+analysis.atr*1.5;analysis.target=analysis.status==='long'?quote.price+analysis.atr*3:quote.price-analysis.atr*3}
     else{analysis.stop=null;analysis.target=null}
-    freshQuotes++;
     return{...quote,...analysis,quoteTime:freshness.time,quoteAge:freshness.age,quoteStale:false,quoteReason:null,quoteConfirmed:true,candleDate};
    }));
    processed=Math.min(i+batch.length,pool.length);
@@ -380,6 +386,10 @@ async function scan(){
   document.querySelectorAll('[data-signal-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-signal-filter]').forEach(z=>z.classList.toggle('active',z===b));document.querySelectorAll('[data-signal]').forEach(z=>z.classList.toggle('filtered-out',b.dataset.signalFilter!=='all'&&z.dataset.direction!==b.dataset.signalFilter))});
   document.querySelectorAll('[data-copy-idea]').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=state.signals.find(z=>z.SECID===b.dataset.copyIdea);if(!x)return;const msg=[issuerName(x)+' · '+x.SECID,'Сценарий: '+(x.status==='long'?'LONG':x.status==='short'?'SHORT':'наблюдение'),'Цена: '+fmt(x.last,2)+' ₽','Котировка: '+x.quoteTime+' · '+(x.quoteAge===null?'возраст н/д':x.quoteAge+' мин назад'),'Оценка LONG: '+x.longScore+'/12 · SHORT: '+x.shortScore+'/12','RSI: '+fmt(x.rsi,1)+' · ADX: '+fmt(x.adx,1)+' · Stochastic: '+fmt(x.stoch,1),'Факторы: '+(x.reasons||[]).join('; '),'Риски: '+(x.risks||[]).join('; '),'Расчётный стоп: '+fmt(x.stop,2)+' ₽','Расчётная цель: '+fmt(x.target,2)+' ₽','Проверить ликвидность и доступность шорта; не является инвестиционной рекомендацией.'].join('\n');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(msg).then(()=>toast('Карточка '+x.SECID+' скопирована')).catch(()=>toast('Не удалось скопировать карточку'));else toast('Копирование недоступно в этом браузере')});
   toast('Проверено '+out.length+' бумаг по свежим котировкам MOEX');
+ }catch(error){
+  console.error('Scanner failed',error);state.signals=[];$('bullCount').textContent='0 / 0';
+  $('signalsBody').innerHTML='<div class="freshness-empty"><b>Не удалось завершить сканирование</b><p>'+clean(error?.message||'Ошибка получения данных MOEX')+'</p><button class="primary-btn" id="retryFreshScan">Повторить сканирование</button></div>';
+  const retry=$('retryFreshScan');if(retry)retry.onclick=scan;
  }finally{clearInterval(ticker);if(runButton){runButton.disabled=false;runButton.textContent='↻ Обновить и сканировать'}}
 }
 const researchState={loaded:false,loading:false,tab:'calendar',strength:[],news:[],events:[],peersGroup:'banks'};

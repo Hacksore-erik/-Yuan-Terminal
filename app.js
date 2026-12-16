@@ -185,12 +185,12 @@ function moscowDate(){const p=moscowParts();return p.year+'-'+p.month+'-'+p.day}
 function quoteFreshness(x){
  const price=Number(x?.price);
  if(!Number.isFinite(price)||price<=0)return{age:null,time:'н/д',stale:true,sessionActive:false,reason:'Нет корректной последней цены'};
- const parts=moscowParts(),today=moscowDate(),now=Date.now(),datePattern=/^\\d{4}-\\d{2}-\\d{2}$/;
+ const parts=moscowParts(),today=moscowDate(),now=Date.now(),datePattern=/^\d{4}-\d{2}-\d{2}$/;
  const parseStamp=value=>{
   const s=String(value??'').trim();
-  const full=s.match(/^(\\d{4}-\\d{2}-\\d{2})[ T](\\d{1,2}):(\\d{2})(?::(\\d{2}))?/);
+  const full=s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/);
   if(full)return{date:full[1],hour:Number(full[2]),minute:Number(full[3]),second:Number(full[4]||0),text:full[2].padStart(2,'0')+':'+full[3]+(full[4]?':'+full[4]:'')};
-  const clock=s.match(/^(\\d{1,2}):(\\d{2})(?::(\\d{2}))?$/);
+  const clock=s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
   return clock?{date:null,hour:Number(clock[1]),minute:Number(clock[2]),second:Number(clock[3]||0),text:clock[1].padStart(2,'0')+':'+clock[2]+(clock[3]?':'+clock[3]:'')}:null;
  };
  const tradeDate=String(x?.TRADEDATE||'').trim();

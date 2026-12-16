@@ -34,7 +34,7 @@ async function loadMarket(market,reset=true){
  try{
   let sec=[],md=[],offset=0,pageSize=1000;
   while(offset<5000){
-   const url=API+c.path+'?iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE&marketdata.columns=SECID,LAST,OPEN,LOW,HIGH,VALTODAY,VOLTODAY,LASTCHANGEPRCNT,UPDATETIME,MARKETPRICE&limit='+pageSize+'&start='+offset;
+   const url=API+c.path+'?iss.meta=off&iss.only=securities,marketdata&securities.columns=SECID,SHORTNAME,SECNAME,PREVPRICE,LOTSIZE&marketdata.columns=SECID,LAST,OPEN,LOW,HIGH,VALTODAY,VOLTODAY,LASTCHANGEPRCNT,UPDATETIME,TIME,TRADEDATE,SYSTIME,MARKETPRICE&limit='+pageSize+'&start='+offset;
    const j=await getJSON(url,18000);
    const pageSec=tableRows(j.securities),pageMd=tableRows(j.marketdata);
    if(!pageSec.length)break;
@@ -171,11 +171,27 @@ function moscowParts(){
 }
 function moscowDate(){const p=moscowParts();return p.year+'-'+p.month+'-'+p.day}
 function quoteFreshness(x){
- const raw=String(x?.UPDATETIME||''),m=raw.match(/(\\d{1,2}):(\\d{2})(?::(\\d{2}))?/);
- if(!m||!(Number(x?.price)>0))return null;
- const p=moscowParts(),now=Number(p.hour)*60+Number(p.minute),stamp=Number(m[1])*60+Number(m[2]);
- let age=now-stamp;if(age< -3)return null;age=Math.max(0,age);
- return age<=30?{age,time:m[0]}:null;
+ const timePattern=/^(\\d{1,2}):(\\d{2})(?::(\\d{2}))?$/;
+ const update=String(x?.UPDATETIME||'').match(timePattern);
+ const trade=String(x?.TIME||'').match(timePattern);
+ const sys=String(x?.SYSTIME||'').match(/^(\\d{4})-(\\d{2})-(\\d{2})[ T](\\d{2}):(\\d{2}):(\\d{2})$/);
+ const tradeDate=String(x?.TRADEDATE||'');
+ if(!update||!trade||!sys||!(Number(x?.price)>0))return null;
+ const now=Date.now(),date=sys[1]+'-'+sys[2]+'-'+sys[3];
+ const serverMinutes=Number(sys[4])*60+Number(sys[5]);
+ const updateMinutes=Number(update[1])*60+Number(update[2]);
+ let updateDate=date;
+ if(updateMinutes-serverMinutes>180){
+  const d=new Date(Date.parse(date+'T00:00:00+03:00')-86400000);
+  updateDate=d.toISOString().slice(0,10);
+ }
+ const updateStamp=Date.parse(updateDate+'T'+update[1].padStart(2,'0')+':'+update[2]+':'+(update[3]||'00')+'+03:00');
+ const actualTradeDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(tradeDate)?tradeDate:date;
+ const tradeStamp=Date.parse(actualTradeDate+'T'+trade[1].padStart(2,'0')+':'+trade[2]+':'+(trade[3]||'00')+'+03:00');
+ if(!Number.isFinite(updateStamp)||!Number.isFinite(tradeStamp))return null;
+ const updateAge=(now-updateStamp)/60000,tradeAge=(now-tradeStamp)/60000;
+ if(updateAge< -3||tradeAge< -3||updateAge>30||tradeAge>30)return null;
+ return{age:Math.max(0,updateAge,tradeAge),time:trade[0]+':'+trade[1]+(trade[3]?':'+trade[3]:'')};
 }
 function withLiveQuote(candles,quote){
  const rows=candles.map(x=>({...x,open:Number(x.open),high:Number(x.high),low:Number(x.low),close:Number(x.close),volume:Number(x.volume)||0}));
@@ -232,7 +248,10 @@ function calcSignal(candles){
 async function scan(){
  const runButton=$('runScanner');if(runButton){runButton.disabled=true;runButton.textContent='Обновляем котировки…'}
  $('signalsBody').innerHTML='<div class="scan-progress"><b>Запрашиваем свежие котировки MOEX…</b><small>Старые цены не будут использоваться в расчёте.</small></div>';
- try{await loadMarket('shares')}catch(e){}
+ try{
+  while(state.loadingMarkets.shares)await new Promise(resolve=>setTimeout(resolve,150));
+  await loadMarket('shares');
+ }catch(e){}
  const all=[...state.all.shares],fresh=all.map(x=>({x,f:quoteFreshness(x)})).filter(z=>z.f&&Number(z.x.turnover)>0);
  const pool=fresh.sort((a,b)=>(b.x.turnover||0)-(a.x.turnover||0)).slice(0,50);
  const latestStamp=pool.map(z=>z.f.time).sort().at(-1)||'—';

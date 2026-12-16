@@ -705,3 +705,6 @@ button,input,select,textarea{max-width:100%}
 /* Scanner cards stay compact; full thesis is shown in the opened instrument detail. */
 .idea-card .idea-explanation,
 .idea-card .idea-reasons{display:none!important}
+
+/* v35: compact scanner cards; thesis is shown only in instrument detail. */
+.idea-card .idea-explanation,.idea-card .idea-reasons{display:none!important}

@@ -910,6 +910,3 @@ button,input,select,textarea{max-width:100%}
 .leader-row strong{min-width:58px;text-align:right}
 @media(max-width:900px){.overview-grid{grid-template-columns:1fr 1fr}.index-card{grid-column:1/-1}.overview-lower{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.overview-grid{grid-template-columns:1fr}.index-card{grid-column:auto}.overview-lower{grid-template-columns:1fr}#sectorGrid .sector-row{min-height:42px}.sector-meter{max-width:220px}}
-
-/* v84 · truthful live-data status */
-.overview-live.stale{background:#fff6e8;color:#9a6a20}.overview-live.stale:before{background:#c58a2b;box-shadow:0 0 0 3px #c58a2b20}.overview-live.offline{background:#fff0f0;color:#bd4d55}.overview-live.offline:before{background:#bd4d55;box-shadow:0 0 0 3px #bd4d5520}

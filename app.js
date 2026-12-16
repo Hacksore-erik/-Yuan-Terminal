@@ -207,25 +207,16 @@ function renderMarketOverview(){
  const rows=state.all.shares||[];
  const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
  const setHTML=(id,v)=>{const el=$(id);if(el)el.innerHTML=v};
- const idx=state.indexQuote||{},idxChange=idx.change,idxValue=idx.value,hasChange=Number.isFinite(idxChange),up=hasChange&&idxChange>0,down=hasChange&&idxChange<0;
- set('breadthValue',hasChange?pct(idxChange):'—');
- set('advancersCount',hasChange?(up?'РОСТ':down?'СНИЖЕНИЕ':'БЕЗ ИЗМЕНЕНИЙ'):'—');
- set('declinersCount',hasChange?'IMOEX':'—');
- set('unchangedCount','');
- set('breadthInsight',hasChange?(up?'Индекс МосБиржи растёт сегодня.':down?'Индекс МосБиржи снижается сегодня.':'Индекс МосБиржи без изменений.'):'Ожидаем дневное изменение IMOEX.');
- const donut=$('breadthDonut');
- if(donut)donut.style.background=hasChange?(up?'conic-gradient(#15956e 0 360deg)':down?'conic-gradient(#d05b62 0 360deg)':'conic-gradient(#9aa7b8 0 360deg)'):'conic-gradient(#dfe5ec 0 360deg)';
- set('marketTurnover',idxValue?fmt(idxValue,1)+' п.':'—');
- set('marketAvgChange',hasChange?pct(idxChange):'—');
- set('marketCoverage',idxValue?'IMOEX':'—');
  set('overviewStamp',state.lastUpdate?'Обновлено '+state.lastUpdate.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Ожидание данных');
  const equityMovers=rows.filter(x=>String(x.INSTRID||'').toUpperCase()==='EQIN'&&!isFundInstrument(x)&&Number.isFinite(x.marketLast)&&x.marketLast>0&&Number.isFinite(x.marketChange));
- const top=[...equityMovers].sort((a,b)=>b.marketChange-a.marketChange).slice(0,5),bottom=[...equityMovers].sort((a,b)=>a.marketChange-b.marketChange).slice(0,5);
- const item=x=>'<div class="leader-row"><span class="leader-instrument">'+issuerLogo(x,true)+'<span><b>'+clean(x.SECID)+'</b><small>'+clean(issuerName(x))+'</small></span></span><strong class="'+(x.marketChange>=0?'positive':'negative')+'">'+pct(x.marketChange)+'</strong></div>';
- setHTML('overviewLeaders',top.map(item).join('')||'<div class="overview-empty">Нет данных.</div>');
- setHTML('overviewLosers',bottom.map(item).join('')||'<div class="overview-empty">Нет данных.</div>');
+ const top=[...equityMovers].sort((a,b)=>b.marketChange-a.marketChange).slice(0,5);
+ const bottom=[...equityMovers].sort((a,b)=>a.marketChange-b.marketChange).slice(0,5);
+ const item=x=>'<div class="leader-row"><span class="leader-instrument">'+issuerLogo(x,true)+'<span><b>'+clean(x.SECID)+'</b><small>'+clean(issuerName(x))+' · '+fmt(x.marketLast,2)+' ₽</small></span></span><strong class="'+(x.marketChange>=0?'positive':'negative')+'">'+pct(x.marketChange)+'</strong></div>';
+ setHTML('overviewLeaders',top.map(item).join('')||'<div class="overview-empty">Нет подтверждённых биржевых котировок для лидеров роста.</div>');
+ setHTML('overviewLosers',bottom.map(item).join('')||'<div class="overview-empty">Нет подтверждённых биржевых котировок для аутсайдеров.</div>');
  const sectorData=state.sectorConstituents;
- setHTML('sectorGrid',sectorData?sectorData.map(sec=>'<div class="sector-row"><span><b>'+clean(sec.name)+'</b><small>'+(sec.level?fmt(sec.level,1):clean(sec.index))+'</small></span><strong class="'+(sec.change===null?'muted':sec.change>=0?'positive':'negative')+'" title="'+clean(sec.error||'Дневное изменение индекса')+'">'+(sec.change===null?'—':pct(sec.change))+'</strong></div>').join(''):'<div class="overview-empty">Загрузка индексов…</div>');
+ const orderedSectors=sectorData?[...sectorData].sort((a,b)=>{if(a.change===null)return 1;if(b.change===null)return -1;return b.change-a.change}):null;
+ setHTML('sectorGrid',orderedSectors?orderedSectors.map(sec=>'<div class="sector-row"><span><b>'+clean(sec.name)+'</b><small>'+(Number.isFinite(sec.level)?fmt(sec.level,1)+' п.':clean(sec.index))+'</small></span><strong class="'+(sec.change===null?'muted':sec.change>0?'positive':sec.change<0?'negative':'muted')+'" title="'+clean(sec.error||'Дневное изменение официального отраслевого индекса MOEX')+'">'+(sec.change===null?'—':pct(sec.change))+'</strong></div>').join(''):'<div class="overview-empty">Загружаем официальные отраслевые индексы MOEX…</div>');
 }
 function filtered(){let q=$('searchInput').value.trim().toLowerCase(),f=$('changeFilter').value,sort=$('sortSelect').value;let a=[...state.all[state.market]];if(state.view==='watchlist')a=a.filter(x=>state.favorites.includes(x.SECID));if(q)a=a.filter(x=>(x.SECID+' '+(x.SHORTNAME||'')+' '+(x.SECNAME||'')).toLowerCase().includes(q));if(f==='up')a=a.filter(x=>x.change>0);if(f==='down')a=a.filter(x=>x.change<0);if(f==='volatile')a=a.filter(x=>Math.abs(x.change||0)>=2);a.sort((x,y)=>sort==='change'?(y.change||0)-(x.change||0):sort==='name'?String(x.SHORTNAME).localeCompare(String(y.SHORTNAME),'ru'):sort==='price'?(y.price||0)-(x.price||0):(y.turnover||0)-(x.turnover||0));return a}
 function spark(){return '<span class="spark-na" title="Откройте карточку инструмента для реальной истории свечей">—</span>'}

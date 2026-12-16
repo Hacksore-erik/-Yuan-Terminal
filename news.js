@@ -1,144 +1,36 @@
 'use strict';
 (()=> {
 const $=id=>document.getElementById(id);
-const feeds=[
- {id:'Финам · Новости компаний',type:'rss',urls:['https://www.finam.ru/analysis/conews/rsspoint/','https://www.finam.ru/analysis/conews/rsspoint']},
- {id:'Smart-Lab · Новости',type:'rss',urls:['https://smart-lab.ru/allnews/rss/','https://smart-lab.ru/news/rss']}
-];
-const issuers=[
- ['SBER','Сбербанк','ПАО Сбербанк'],['GAZP','Газпром','ПАО Газпром'],['LKOH','ЛУКОЙЛ','ПАО ЛУКОЙЛ'],['ROSN','Роснефть','НК Роснефть'],['NVTK','НОВАТЭК','ПАО НОВАТЭК'],['GMKN','Норникель','Норильский никель'],['YDEX','Яндекс','Яндекс'],['T','Т-Технологии','Т-Банк'],['VTBR','ВТБ','Банк ВТБ'],['ALRS','АЛРОСА','АК АЛРОСА'],['NLMK','НЛМК','Новолипецкий металлургический комбинат'],['CHMF','Северсталь','Северсталь'],['MAGN','ММК','Магнитогорский металлургический комбинат'],['MTSS','МТС','Мобильные ТелеСистемы'],['MGNT','Магнит','Магнит'],['X5','X5','X5 Group'],['FIVE','X5','X5 Retail Group'],['OZON','Ozon','Озон'],['HEAD','HeadHunter','Хэдхантер'],['POSI','Группа Позитив','Positive Technologies'],['ASTR','Группа Астра','Астра'],['SVCB','Совкомбанк','Совкомбанк'],['MOEX','Московская биржа','Мосбиржа'],['AFLT','Аэрофлот','Аэрофлот'],['IRAO','Интер РАО','Интер РАО ЕЭС'],['HYDR','РусГидро','Русгидро'],['TATN','Татнефть','Татнефть'],['SNGS','Сургутнефтегаз','Сургутнефтегаз'],['PHOR','ФосАгро','Фосагро'],['PIKK','ПИК','Группа ПИК'],['RUAL','РУСАЛ','Русал'],['ENPG','Эн+','Эн плюс'],['BSPB','Банк Санкт-Петербург','Банк Санкт-Петербург'],['CBOM','МКБ','Московский кредитный банк'],['RENI','Ренессанс Страхование','Ренессанс'],['VKCO','ВК','VK компания'],['FIXP','Fix Price','Фикс прайс'],['BELU','Новабев','Новабев групп'],['DELI','Делимобиль','Каршеринг Руссия'],['WUSH','Whoosh','ВУШ Холдинг'],['LEAS','Европлан','Европлан'],['SMLT','Самолёт','Группа Самолет'],['PLZL','Полюс','Полюс золото'],['FLOT','Совкомфлот','Совкомфлот'],['RNFT','РуссНефть','Русснефть'],['LSRG','Группа ЛСР','ЛСР'],['SELG','Селигдар','Селигдар'],['AKRN','Акрон','Акрон'],['MTLR','Мечел','Мечел'],['TRMK','ТМК','Трубная металлургическая компания'],['SOFL','Софтлайн','Софтлайн'],['DIAS','Диасофт','Диасофт'],['RASP','Распадская','Распадская'],['NMTP','НМТП','Новороссийский морской торговый порт'],['MSNG','Мосэнерго','Мосэнерго'],['RTKM','Ростелеком','Ростелеком'],['SIBN','Газпром нефть','Газпромнефть'],['KMAZ','КАМАЗ','Камаз'],['LENT','Лента','Лента'],['FESH','ДВМП','Дальневосточное морское пароходство'],['MDMG','Мать и дитя','МД Медикал']
-];
-const aliases=issuers.flatMap(([ticker,name,full])=>[ticker,name,full].filter(Boolean).map(s=>({ticker,name,needle:s.toLocaleLowerCase('ru-RU')})));
-let items=[],visible=30,filter='all',sourceStatus={};
-const aiConfig=window.YUAN_AI_CONFIG||{mode:'test',workerUrl:''};
+const feeds=[{id:'Финам',key:'finam',url:'https://www.finam.ru/analysis/conews/rsspoint/'},{id:'Smart-Lab',key:'smartlab',url:'https://smart-lab.ru/allnews/rss/'}];
+const proxies=[u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),u=>'https://corsproxy.io/?url='+encodeURIComponent(u),u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)];
+const issuers=[['SBER','Сбербанк','Сбер'],['GAZP','Газпром'],['LKOH','ЛУКОЙЛ','Лукойл'],['ROSN','Роснефть'],['NVTK','НОВАТЭК'],['GMKN','Норникель'],['YDEX','Яндекс'],['T','Т-Технологии','Т-Банк'],['VTBR','ВТБ'],['ALRS','АЛРОСА'],['NLMK','НЛМК'],['CHMF','Северсталь'],['MAGN','ММК'],['MTSS','МТС'],['MGNT','Магнит'],['X5','X5'],['OZON','Ozon'],['HEAD','HeadHunter'],['POSI','Группа Позитив'],['ASTR','Группа Астра'],['SVCB','Совкомбанк'],['MOEX','Московская биржа','Мосбиржа'],['AFLT','Аэрофлот'],['IRAO','Интер РАО'],['HYDR','РусГидро'],['TATN','Татнефть'],['SNGS','Сургутнефтегаз'],['PHOR','ФосАгро'],['PIKK','ПИК'],['RUAL','РУСАЛ'],['BSPB','Банк Санкт-Петербург'],['CBOM','МКБ'],['RENI','Ренессанс Страхование'],['VKCO','ВК'],['FIXP','Fix Price'],['BELU','Новабев'],['DELI','Делимобиль'],['WUSH','Whoosh'],['LEAS','Европлан'],['SMLT','Самолёт'],['PLZL','Полюс'],['FLOT','Совкомфлот'],['RNFT','РуссНефть'],['LSRG','Группа ЛСР'],['SELG','Селигдар'],['AKRN','Акрон'],['MTLR','Мечел'],['TRMK','ТМК'],['SOFL','Софтлайн'],['DIAS','Диасофт'],['RASP','Распадская'],['NMTP','НМТП'],['MSNG','Мосэнерго'],['RTKM','Ростелеком'],['SIBN','Газпром нефть'],['KMAZ','КАМАЗ'],['LENT','Лента'],['FESH','ДВМП'],['MDMG','Мать и дитя']];
+const aliases=issuers.flatMap(x=>x.map(v=>({ticker:x[0],name:x[1],value:v})));
+let items=[],visible=35,filter='all',sort='new',loading=false,status={};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function identify(text){const t=String(text||'').toLocaleLowerCase('ru-RU');const found=[];for(const a of aliases){if(a.needle.length<3)continue;const re=new RegExp('(^|[^a-zа-яё0-9])'+a.needle.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-zа-яё0-9]|$)','i');if(re.test(t)&&!found.some(x=>x.ticker===a.ticker))found.push({ticker:a.ticker,name:a.name})}return found}
-function dateVal(v){
- if(!v)return null;
- const raw=String(v).trim();
- const d=new Date(raw);
- if(!Number.isNaN(+d))return d;
- const ru=raw.match(/^(\\d{1,2})[.\\-/](\\d{1,2})[.\\-/](\\d{4})(?:\\s+(\\d{1,2}):(\\d{2})(?::(\\d{2}))?)?/);
- if(ru)return new Date(+ru[3],+ru[2]-1,+ru[1],+(ru[4]||0),+(ru[5]||0),+(ru[6]||0));
- return null;
+function dateOf(v){if(!v)return null;let d=new Date(v);if(!Number.isNaN(+d))return d;let m=String(v).match(/^(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);return m?new Date(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0),+(m[6]||0)):null}
+function clean(v){let e=document.createElement('div');e.innerHTML=String(v||'');return(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,900)}
+function companies(t){let found=[],s=String(t).toLocaleLowerCase('ru-RU');for(const a of aliases){let n=a.value.toLocaleLowerCase('ru-RU');if(n.length<3)continue;let re=new RegExp('(^|[^a-zа-яё0-9])'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-zа-яё0-9]|$)','i');if(re.test(s)&&!found.some(x=>x.ticker===a.ticker))found.push({ticker:a.ticker,name:a.name})}return found}
+function make(feed,title,desc,url,date,i){let link=/^https?:\/\//i.test(String(url||''))?String(url):(feed.key==='finam'?'https://www.finam.ru/analysis/conews/':'https://smart-lab.ru/news/');return{id:feed.key+'-'+(link||title||i),title,description:desc,url:link,date,source:feed.id,companies:companies(title+' '+desc)}}
+function parse(feed,body,json){
+ if(json){let d=JSON.parse(body);if(d.status&&d.status!=='ok')throw Error(d.message||'RSS API error');let a=d.items||d.data||[];return a.map((x,i)=>make(feed,clean(x.title)||'Без заголовка',clean(x.description||x.content||x.contentSnippet),x.link||x.url||x.guid,dateOf(x.pubDate||x.isoDate||x.date),i))}
+ let doc=new DOMParser().parseFromString(body,'application/xml');if(doc.querySelector('parsererror'))throw Error('Некорректный XML');
+ let nodes=[...doc.getElementsByTagName('item')];if(!nodes.length)nodes=[...doc.getElementsByTagName('entry')];
+ const read=(n,names)=>{for(let k of names){let e=n.getElementsByTagName(k)[0]||n.getElementsByTagNameNS('*',k)[0];if(e?.textContent?.trim())return e.textContent.trim()}return''};
+ return nodes.map((n,i)=>{let l=[...n.getElementsByTagName('link')],ln=l.find(x=>!x.getAttribute('rel')||x.getAttribute('rel')==='alternate')||l[0];return make(feed,clean(read(n,['title']))||'Без заголовка',clean(read(n,['description','encoded','summary','content'])),ln?.getAttribute('href')||ln?.textContent?.trim()||read(n,['guid','id']),dateOf(read(n,['pubDate','published','updated','date'])),i)});
 }
-function parseRSS(xml,source){
- const doc=new DOMParser().parseFromString(xml,'application/xml');
- if(doc.querySelector('parsererror'))throw Error('Источник вернул некорректный XML/RSS');
- const nodes=[...doc.getElementsByTagName('item')];
- const entries=[...doc.getElementsByTagName('entry')];
- const records=nodes.length?nodes:entries;
- const read=(node,names)=>{for(const name of names){const el=node.getElementsByTagName(name)[0]||node.getElementsByTagNameNS('*',name)[0];if(el?.textContent?.trim())return el.textContent.trim()}return ''};
- return records.map((node,i)=>{
-  const title=read(node,['title'])||'Без заголовка';
-  const description=read(node,['description','encoded','summary','content']);
-  const links=[...node.getElementsByTagName('link')];
-  const linkNode=links.find(el=>!el.getAttribute('rel')||el.getAttribute('rel')==='alternate')||links[0];
-  const link=linkNode?.getAttribute('href')||linkNode?.textContent?.trim()||read(node,['guid','id']);
-  const date=read(node,['pubDate','published','updated','dc:date','date']);
-  const clean=description.replace(/<!\\[CDATA\\[|\\]\\]>/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\\s+/g,' ').trim().slice(0,700);
-  const fallback=source.includes('Smart-Lab')?'https://smart-lab.ru/news/':'https://www.finam.ru/analysis/conews/';
-  return {id:source+'-'+(link||title||i),title,description:clean,date:dateVal(date),source,url:/^https?:\\/\\//i.test(link)?link:fallback,companies:identify(title+' '+clean),kind:'company'};
- });
+async function request(url,json,via){let r=await fetch(url,{mode:'cors',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(9000),headers:{Accept:'application/json, application/rss+xml, application/xml, text/xml, */*'}});if(!r.ok)throw Error('HTTP '+r.status);let body=await r.text();if(!body.trim())throw Error('Пустой ответ');if(!json&&/^\s*<html/i.test(body))throw Error('Получена HTML-страница вместо RSS');return{body,via}}
+async function load(feed){
+ let tasks=[{url:'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url),json:true,via:'RSS API'}, {url:feed.url,json:false,via:'напрямую'},...proxies.map((fn,i)=>({url:fn(feed.url),json:false,via:'прокси '+(i+1)}))],errors=[];
+ let jobs=tasks.map(async t=>{try{let r=await request(t.url,t.json,t.via),rows=parse(feed,r.body,t.json);if(!rows.length)throw Error('В RSS нет записей');return{items:rows,via:r.via}}catch(e){errors.push(e.message);throw e}});
+ try{return await Promise.any(jobs)}catch{throw Error([...new Set(errors)].slice(0,4).join(' · ')||'Нет ответа от RSS')}
 }
-const PROXIES=[
- url=>'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
- url=>'https://corsproxy.io/?url='+encodeURIComponent(url),
- url=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)
-];
-async function requestText(urls){
- const variants=(Array.isArray(urls)?urls:[urls]).filter(Boolean);
- const attempts=variants.flatMap((url,index)=>[url,...PROXIES.map(make=>make(url))].map((target,i)=>({target,variant:index,proxy:i})));
- const errors=[];
- const controllers=[];
- const jobs=attempts.map(async attempt=>{
-  const controller=new AbortController();controllers.push(controller);
-  const timer=setTimeout(()=>controller.abort(),8500);
-  try{
-   const r=await fetch(attempt.target,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'follow',signal:controller.signal,headers:{'Accept':'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'}});
-   if(!r.ok)throw Error('HTTP '+r.status);
-   const body=await r.text();
-   if(!body.trim())throw Error('Пустой ответ');
-   if(/^\\s*<!doctype html|^\\s*<html/i.test(body))throw Error('Вместо RSS получена HTML-страница');
-   if(!/<(?:rss|feed|rdf:RDF|item|entry)(?:\\s|>)/i.test(body))throw Error('Ответ не похож на RSS/Atom');
-   return {body,via:(attempt.variant?'альтернативный URL · ':'')+(attempt.proxy===0?'напрямую':'прокси '+attempt.proxy)};
-  }catch(e){errors.push(e.name==='AbortError'?'тайм-аут':e.message||'ошибка сети');throw e}
-  finally{clearTimeout(timer)}
- });
- try{return await Promise.any(jobs)}
- catch{throw Error([...new Set(errors)].slice(0,8).join(' → ')||'Все варианты подключения недоступны')}
- finally{controllers.forEach(x=>x.abort())}
-}
-async function fetchFeed(feed){
- const result=await requestText(feed.urls||feed.url);
- const rows=parseRSS(result.body,feed.id);
- if(!rows.length)throw Error('RSS доступен, но не содержит item/entry ('+result.via+')');
- return {items:rows,via:result.via};
-}
-function analyzeHeadline(item){
- const text=(item.title+' '+(item.description||'')).toLocaleLowerCase('ru-RU');
- const rules=[
-  {type:'Отчётность',rx:/отчет|отчёт|финансов(?:ые|ых) результат|выручк|ebitda|чист(?:ая|ой) прибыл|убыт|дивидендн|мсфо|рсбу/,weight:3},
-  {type:'Дивиденды',rx:/дивиденд|рекомендац.{0,30}выплат|дата отсеч|реестр акционер/,weight:4},
-  {type:'Сделка / M&A',rx:/покупк|приобрет|продаж.{0,20}актив|слияни|поглощени|выкуп.{0,20}акци|buyback|обратн.{0,15}выкуп/,weight:4},
-  {type:'Долг / ликвидность',rx:/дефолт|реструктуризац|долг|долгов.{0,15}нагруз|кредитн.{0,15}рейтинг|ликвидност|облигац/,weight:4},
-  {type:'Регуляторный риск',rx:/санкци|суд|иск|штраф|фас |цб рф|центральн.{0,15}банк|регулятор|лицензи|ограничени|запрет/,weight:4},
-  {type:'Операционная деятельность',rx:/производств|добыч|поставк|контракт|запуск|останов|авари|мощност|экспорт|импорт/,weight:2},
-  {type:'Корпоративное событие',rx:/совет директор|собрани.{0,15}акционер|назначен|увольнен|смен.{0,15}руковод|реорганизац/,weight:2}
- ];
- const matched=rules.filter(r=>r.rx.test(text));
- const positive=[/рост|увеличен|рекорд|прибыл|повышен|одобрен|разрешен|запуск|расширен|контракт на|дивиденд/];
- const negative=[/снижен|падени|сокращен|убыт|дефолт|санкци|штраф|иск|авари|останов|ухудшен|отрицательн|отказ|запрет/];
- const pos=positive.filter(r=>r.test(text)).length,neg=negative.filter(r=>r.test(text)).length;
- const sentiment=pos>neg?'positive':neg>pos?'negative':pos&&neg?'mixed':'neutral';
- const importance=Math.max(1,Math.min(5,matched.reduce((n,r)=>n+r.weight,0)>6?5:matched.reduce((n,r)=>n+r.weight,0)>3?4:matched.length?3:2));
- const event=matched[0]?.type||'Общая новость';
- const direction=sentiment==='positive'?'Потенциально позитивный сигнал':sentiment==='negative'?'Потенциально негативный сигнал':sentiment==='mixed'?'Смешанный сигнал':'Направление влияния не определено';
- const explanation=matched.length?'В тексте обнаружены признаки события: '+matched.map(x=>x.type.toLowerCase()).join(', ')+'.':'В заголовке и описании нет явного корпоративного триггера из базового списка.';
- const horizon=matched.some(x=>/Отчётность|Дивиденды|Сделка/.test(x.type))?'1–4 недели':matched.some(x=>/Регуляторный|Долг/.test(x.type))?'От нескольких дней':'Не определён';
- return {event,sentiment,importance,direction,explanation,horizon,confidence:matched.length?'Средняя':'Низкая'};
-}
-function analysisMarkup(a){
- const tone=a.sentiment==='positive'?'positive':a.sentiment==='negative'?'negative':a.sentiment==='mixed'?'mixed':'neutral';
- return '<div class="news-analysis"><div class="news-analysis-top"><span class="news-analysis-label">ПРЕДВАРИТЕЛЬНЫЙ РАЗБОР</span><span class="news-sentiment '+tone+'">'+a.direction+'</span></div><div class="news-analysis-grid"><span><small>СОБЫТИЕ</small><b>'+esc(a.event)+'</b></span><span><small>ВАЖНОСТЬ</small><b>'+a.importance+'/5</b></span><span><small>ГОРИЗОНТ</small><b>'+esc(a.horizon)+'</b></span></div><p>'+esc(a.explanation)+' Тональность по ключевым словам: '+(a.sentiment==='positive'?'позитивная':a.sentiment==='negative'?'негативная':a.sentiment==='mixed'?'смешанная':'нейтральная')+'. Уверенность: '+a.confidence.toLowerCase()+'.</p></div>';
-}
-function timeText(d){if(!d)return 'Дата не указана';return d.toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
-function updateSourceList(){
- $('newsSourceList').innerHTML=feeds.map(f=>{
-  const s=sourceStatus[f.id]||{ok:false,error:'Нет ответа'};
-  const label=s.ok?'Подключён':'Ошибка';
-  return '<div class="source-row" title="'+esc(s.error||'Источник отвечает')+'"><span>'+esc(f.id)+'</span><b class="'+(s.ok?'ok':'fail')+'">'+label+'</b></div>';
- }).join('');
- const ok=Object.values(sourceStatus).filter(s=>s.ok).length;
- $('newsSourcesOk').textContent=ok+'/'+feeds.length;
- $('newsConnection').textContent=ok?'ИСТОЧНИКИ: '+ok+'/'+feeds.length:'ИСТОЧНИКИ НЕДОСТУПНЫ';
-}
-function moscowYesterdayStart(){const now=new Date(Date.now()+3*60*60*1000);return Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()-1)-3*60*60*1000}
-function merge(list){const seen=new Set(),from=moscowYesterdayStart();return list.filter(x=>{if(x.date&&x.date.getTime()<from)return false;const key=(x.url||x.title).toLowerCase().replace(/[?#].*$/,'').replace(/\\/$/,'');if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>(b.date?.getTime()||0)-(a.date?.getTime()||0))}
-function render(){const q=$('newsSearch').value.trim().toLocaleLowerCase('ru-RU'),sort=$('newsSort').value;let list=items.filter(x=>filter==='company'?x.companies.length>0:filter==='market'?x.companies.length===0:true);if(q)list=list.filter(x=>(x.title+' '+x.description+' '+x.companies.map(c=>c.ticker+' '+c.name).join(' ')).toLocaleLowerCase('ru-RU').includes(q));list.sort((a,b)=>sort==='old'?(a.date||0)-(b.date||0):sort==='importance'?analyzeHeadline(b).importance-analyzeHeadline(a).importance:(b.date||0)-(a.date||0));$('newsFeedCount').textContent=list.length+' публикаций';$('newsTotal').textContent=items.length;$('newsCompanies').textContent=new Set(items.flatMap(x=>x.companies.map(c=>c.ticker))).size;$('newsLoadMore').hidden=list.length<=visible;
- if(!list.length){$('newsFeed').innerHTML='<div class="news-empty">По выбранным условиям публикаций не найдено.<br>Попробуйте другой фильтр или обновите ленту.</div>';return}
- $('newsFeed').innerHTML=list.slice(0,visible).map(x=>{const a=x.analysis||analyzeHeadline(x);return '<article class="news-item"><div class="news-item-meta"><span>'+timeText(x.date)+'</span><span>·</span><span class="news-source-tag">'+esc(x.source)+'</span>'+(x.companies.length?x.companies.slice(0,3).map(c=>'<span class="news-company-tag">'+esc(c.ticker)+' · '+esc(c.name)+'</span>').join(''):'')+'</div><h3>'+esc(x.title)+'</h3>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+analysisMarkup(a)+'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a></article>'}).join('')}
-let refreshing=false;\nasync function refresh(){if(refreshing)return;refreshing=true;$('newsRefresh').disabled=true; $('newsFeed').innerHTML='<div class="news-loading"><span class="news-spinner"></span> Загружаем новости Финам и Smart-Lab с 00:00 вчерашнего дня по Москве…</div>';$('newsRefresh').textContent='…';sourceStatus={};const results=await Promise.allSettled(feeds.map(fetchFeed));let merged=[];results.forEach((r,i)=>{sourceStatus[feeds[i].id]=r.status==='fulfilled'?{ok:true,error:'Получено через '+r.value.via+' · '+r.value.items.length+' в ленте'}:{ok:false,error:r.reason?.message||'Ошибка загрузки'};if(r.status==='fulfilled')merged.push(...r.value.items)});items=merge(merged);visible=60;updateSourceList();$('newsUpdated').textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('newsRefresh').textContent='↻';$('newsRefresh').disabled=false;refreshing=false;$('newsRange')?.replaceChildren(document.createTextNode('Период: с '+new Date(moscowYesterdayStart()).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'})+' МСК · '+items.length+' новостей'));if(!items.length){$('newsFeed').innerHTML='<div class="news-empty news-error">За выбранный период не получено публикаций с датой. Проверьте ошибки источников справа и повторите загрузку.<br><a href="https://www.finam.ru/publications/section/companies/" target="_blank" rel="noopener">Новости компаний Финам ↗</a> · <a href="https://smart-lab.ru/news/" target="_blank" rel="noopener">Новости Smart-Lab ↗</a></div>';}else render()}
-$('newsRefresh').addEventListener('click',refresh);$('newsSearch').addEventListener('input',()=>{visible=30;render()});$('newsSort').addEventListener('change',render);$('newsFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;visible=30;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});$('newsLoadMore').addEventListener('click',()=>{visible+=30;render()});
-const aiButton=$('newsAiTest');
-if(aiButton)aiButton.addEventListener('click',runAiTest);
-async function runAiTest(){
- const state=$('newsAiState'),result=$('newsAiResult');
- if(!items.length){state.textContent='Сначала загрузите новости';return}
- if(!aiConfig.workerUrl){state.textContent='Worker ещё не развёрнут. Нужен URL Cloudflare Worker.';return}
- const testToken=$('newsAiToken')?.value?.trim();if(!testToken){state.textContent='Введи тестовый токен доступа, который задан в Cloudflare Secrets.';return}
- const item=items[0];aiButton.disabled=true;aiButton.textContent='Анализируем…';state.textContent='Проверяем соединение с Groq…';result.innerHTML='';
- try{
-  const health=await fetch(aiConfig.workerUrl.replace(/\/$/,'')+'/health',{cache:'no-store'});
-  if(!health.ok)throw Error('Worker health: HTTP '+health.status);
-  const response=await fetch(aiConfig.workerUrl.replace(/\/$/,'')+'/analyze',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+testToken},body:JSON.stringify({title:item.title,description:item.description,companies:item.companies})});
-  const data=await response.json();if(!response.ok||!data.ok)throw Error(data.error||('HTTP '+response.status));
-  const a=data.analysis||{};
-  const escv=esc;
-  result.innerHTML='<div class="news-ai-result-head"><b>ИИ-разбор · '+escv(data.model||'Groq')+'</b><span>'+escv(a.sentiment||'neutral').toUpperCase()+' · важность '+escv(a.importance??'—')+'/5</span></div><p><b>'+escv(a.summary||'')+'</b></p><p>'+escv(a.impact||'')+'</p><p>Горизонт: '+escv(a.horizon||'не определён')+' · Уверенность: '+escv(a.confidence||'—')+'</p>'+(Array.isArray(a.tickers)&&a.tickers.length?'<p>Тикеры: '+a.tickers.map(escv).join(', ')+'</p>':'')+(Array.isArray(a.risks)&&a.risks.length?'<ul>'+a.risks.map(x=>'<li>'+escv(x)+'</li>').join('')+'</ul>':'');
-  state.textContent='Groq подключён · тестовый запрос выполнен';
- }catch(e){state.textContent='Ошибка ИИ: '+e.message}
- finally{aiButton.disabled=false;aiButton.textContent='Повторить тест ИИ'}
-}
-refresh();
+function category(t){if(/отчет|отчёт|мсфо|рсбу|выручк|ebitda|чист.{0,10}прибыл|убыт/.test(t))return'Финансовые результаты';if(/дивиденд|отсечк|buyback|выкуп.{0,15}акци/.test(t))return'Дивиденды / buyback';if(/дефолт|долг|реструктуризац|рейтинг|облигац|ликвидност/.test(t))return'Долг / кредитный риск';if(/сделк|покупк|продаж.{0,20}актив|приобрете|слияни|поглощен/.test(t))return'Сделка / M&A';if(/санкци|суд|иск|штраф|фас|цб рф|регулятор|лицензи|запрет/.test(t))return'Регуляторный риск';if(/производств|добыч|поставк|контракт|запуск|останов|авари|экспорт|импорт|продаж/.test(t))return'Операционная деятельность';return'Общая новость'}
+function analyse(x){let t=(x.title+' '+x.description).toLocaleLowerCase('ru-RU');let p=[/увеличил[аиось]?|выросл[аиось]?|рост\b|прибыл|рекордн|повысил|повышен|одобрен|разрешен|запустил|запущен|расширил|выиграл|дивиденд.{0,30}(?:рекоменд|объяв|выплат|увелич)|выкуп.{0,15}акци|buyback|контракт на|улучшил.{0,20}прогноз/],n=[/сократил[аиось]?|снизил[аиось]?|снижен|снижение|падени|убыт|дефолт|техдефолт|банкротств|санкци|штраф|иск к|арест|авари|остановил|остановлен|ухудшил|понизил.{0,20}рейтинг|отрицательн.{0,15}прогноз|отозвал.{0,15}лиценз/];let pc=p[0].filter(r=>r.test(t)).length,nc=n[0].filter(r=>r.test(t)).length;let tone=pc>nc?'positive':nc>pc?'negative':'neutral';let co=x.companies[0],cat=category(t);let impact=tone==='positive'?'Потенциально позитивно для '+(co?co.name+' ('+co.ticker+')':'упомянутого эмитента')+': событие может поддержать ожидания по финансовым результатам или оценке компании.':tone==='negative'?'Потенциально негативно для '+(co?co.name+' ('+co.ticker+')':'упомянутого эмитента')+': событие может ухудшить ожидания или повысить риск.':'Явного направленного влияния на акцию не выявлено. Эффект зависит от деталей события и ожиданий рынка.';return{tone,label:tone==='positive'?'Позитивная':tone==='negative'?'Негативная':'Нейтральная',impact,reason:tone==='neutral'?'Нет однозначного перевеса позитивных или негативных маркеров.':'В тексте обнаружены маркеры '+(tone==='positive'?'позитивного':'негативного')+' события.',category:cat,importance:Math.min(5,Math.max(1,(cat==='Общая новость'?1:2)+(co?1:0)+(/дефолт|банкротств|дивиденд|отчет|отчёт|прибыл|убыт|санкци|сделк/.test(t)?2:0))) }}
+function moscowStart(){let s=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Moscow'}));return Date.UTC(s.getFullYear(),s.getMonth(),s.getDate()-1)-10800000}
+function merge(rows){let seen=new Set(),from=moscowStart();return rows.filter(x=>{if(x.date&&x.date.getTime()<from)return false;let k=x.url.toLowerCase().replace(/[?#].*$/,'').replace(/\/$/,'');if(seen.has(k))return false;seen.add(k);x.analysis=analyse(x);return true}).sort((a,b)=>(b.date?.getTime()||0)-(a.date?.getTime()||0))}
+function time(d){return d?d.toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'Дата не указана'}
+function updateStatus(){let ok=Object.values(status).filter(x=>x.ok).length;$('newsSourcesOk').textContent=ok+'/2';$('newsConnection').textContent=ok===2?'ОБА ИСТОЧНИКА ПОДКЛЮЧЕНЫ':ok===1?'ПОДКЛЮЧЁН 1 ИЗ 2':'ИСТОЧНИКИ НЕДОСТУПНЫ';$('sideStatusDot').classList.toggle('ok',ok>0);$('newsSourceList').innerHTML=feeds.map(f=>{let s=status[f.key]||{};return'<div class="source-row"><span>'+f.id+'</span><div><b class="'+(s.ok?'ok':s.done?'fail':'')+'">'+(s.ok?'Подключён':s.done?'Ошибка':'Загрузка')+'</b><small>'+(s.ok?esc(s.via+' · '+s.count+' записей'):esc(s.error||''))+'</small></div></div>'}).join('')}
+function render(){let q=$('newsSearch').value.trim().toLocaleLowerCase('ru-RU'),list=items.filter(x=>filter==='all'||x.analysis.tone===filter);if(q)list=list.filter(x=>(x.title+' '+x.description+' '+x.companies.map(c=>c.ticker+' '+c.name).join(' ')).toLocaleLowerCase('ru-RU').includes(q));list.sort((a,b)=>sort==='old'?(a.date?.getTime()||0)-(b.date?.getTime()||0):sort==='importance'?b.analysis.importance-a.analysis.importance:(b.date?.getTime()||0)-(a.date?.getTime()||0));$('newsFeedCount').textContent=list.length+' публикаций';$('newsTotal').textContent=items.length;let pos=items.filter(x=>x.analysis.tone==='positive').length,neg=items.filter(x=>x.analysis.tone==='negative').length;$('newsSignalCount').textContent=pos+' / '+neg;$('newsLoadMore').hidden=list.length<=visible;if(!list.length){$('newsFeed').innerHTML='<div class="news-empty">По выбранным условиям публикаций не найдено.<br>Измени фильтр или поисковый запрос.</div>';return}$('newsFeed').innerHTML=list.slice(0,visible).map(x=>{let a=x.analysis,tags=x.companies.slice(0,3).map(c=>'<span class="news-company-tag">'+esc(c.ticker)+' · '+esc(c.name)+'</span>').join('');return'<article class="news-item '+a.tone+'"><div class="news-item-meta"><span>'+time(x.date)+'</span><span>·</span><span class="news-source-tag">'+esc(x.source)+'</span>'+tags+'</div><h3>'+esc(x.title)+'</h3>'+(x.description?'<p class="news-item-description">'+esc(x.description)+'</p>':'')+'<div class="news-analysis"><div class="analysis-head"><span class="analysis-label">ВЛИЯНИЕ НА АКЦИЮ</span><span class="sentiment-pill '+a.tone+'">'+a.label+'</span></div><p class="analysis-impact">'+esc(a.impact)+'</p><p class="analysis-detail">'+esc(a.reason)+'</p><div class="analysis-bottom"><span class="analysis-category">'+esc(a.category)+'</span><span class="analysis-confidence">Важность '+a.importance+'/5 · предварительная оценка</span></div></div><a class="news-item-link" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Читать оригинал ↗</a></article>'}).join('')}
+async function refresh(){if(loading)return;loading=true;$('newsRefresh').disabled=true;$('newsRefresh').textContent='…';$('newsFeed').innerHTML='<div class="news-loading">Загружаем Финам и Smart-Lab…</div>';status={};feeds.forEach(f=>status[f.key]={done:false});updateStatus();let results=await Promise.allSettled(feeds.map(load)),rows=[];results.forEach((r,i)=>{let f=feeds[i];status[f.key]=r.status==='fulfilled'?{ok:true,done:true,via:r.value.via,count:r.value.items.length}:{ok:false,done:true,error:r.reason?.message||'Ошибка загрузки'};if(r.status==='fulfilled')rows.push(...r.value.items)});items=merge(rows);visible=35;updateStatus();$('newsUpdated').textContent=new Date().toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'});$('newsRange').textContent='С 00:00 вчерашнего дня · московское время · '+items.length+' публикаций после удаления дублей';if(items.length)render();else{$('newsFeed').innerHTML='<div class="news-empty news-error">Не удалось загрузить новости.<span class="news-error-detail">'+esc(feeds.map(f=>f.id+': '+(status[f.key].error||'нет данных')).join(' · '))+'</span><a href="https://www.finam.ru/analysis/conews/" target="_blank" rel="noopener">Финам ↗</a> · <a href="https://smart-lab.ru/news/" target="_blank" rel="noopener">Smart-Lab ↗</a></div>'}$('newsRefresh').textContent='↻';$('newsRefresh').disabled=false;loading=false}
+$('newsRefresh').addEventListener('click',refresh);$('newsSearch').addEventListener('input',()=>{visible=35;render()});$('newsSort').addEventListener('change',e=>{sort=e.target.value;render()});$('newsFilters').addEventListener('click',e=>{let b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;$('newsFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));visible=35;render()});$('newsLoadMore').addEventListener('click',()=>{visible+=35;render()});refresh();
 })();

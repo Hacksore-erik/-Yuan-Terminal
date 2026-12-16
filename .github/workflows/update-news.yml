@@ -1,6 +1,10 @@
 name: Update company news feeds
 
 on:
+  push:
+    paths:
+      - ".github/workflows/update-news.yml"
+      - "scripts/update_news.py"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:

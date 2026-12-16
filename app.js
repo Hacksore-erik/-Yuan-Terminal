@@ -36,7 +36,7 @@ const pct=n=>(Number(n)>0?'+':'')+fmt(n,2)+'%';
 const money=n=>Number.isFinite(+n)?(+n).toLocaleString('ru-RU',{notation:'compact',maximumFractionDigits:1})+' ₽':'—';
 const clean=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2500)}
-async function getJSON(url,timeout=15000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout),freshUrl=url+(url.includes('?')?'&':'?')+'_request_ts='+Date.now();try{const r=await fetch(freshUrl,{headers:{Accept:'application/json','Cache-Control':'no-cache','Pragma':'no-cache'},cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}catch(e){if(e.name==='AbortError')throw Error('Превышено время ожидания ответа MOEX ('+Math.round(timeout/1000)+' сек.)');throw e}finally{clearTimeout(timer)}}
+async function getJSON(url,timeout=15000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}catch(e){if(e.name==='AbortError')throw Error('Превышено время ожидания ответа MOEX ('+Math.round(timeout/1000)+' сек.)');throw e}finally{clearTimeout(timer)}}
 function tableRows(block){const cols=block?.columns||[],rows=block?.data||[];return rows.map(row=>Object.fromEntries(cols.map((c,i)=>[c,row[i]])))}
 async function loadMarket(market,reset=true){
  if(state.loadingMarkets[market])return;

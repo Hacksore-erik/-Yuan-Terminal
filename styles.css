@@ -832,3 +832,7 @@ button,input,select,textarea{max-width:100%}
 .overview-action:hover{border-color:#b9d1f2;background:#f5f9ff;color:#326fc5}
 .overview-action.primary{background:#3978cf;border-color:#3978cf;box-shadow:0 5px 12px rgba(57,120,207,.18)}
 .overview-action.primary:hover{background:#2868bd;border-color:#2868bd;color:#fff}
+
+
+/* v75 · Remove the four redundant top summary tiles */
+.stats-grid{display:none!important}

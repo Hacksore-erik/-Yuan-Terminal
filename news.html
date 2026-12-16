@@ -1,49 +1,46 @@
 <!doctype html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fb"><meta name="description" content="Новости российских компаний и краткий разбор влияния на акции">
+<meta name="theme-color" content="#101a2b"><meta name="description" content="Новости российских компаний и события, влияющие на рынок">
 <link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
-<link rel="stylesheet" href="./styles.css?v=75"><link rel="stylesheet" href="./news.css?v=9">
-<title>Новости рынка · IDEA SCANNER</title>
-</head>
+<link rel="stylesheet" href="./styles.css?v=75"><link rel="stylesheet" href="./news.css?v=12">
+<title>Newsroom · IDEA SCANNER</title></head>
 <body class="news-page">
 <div class="news-app">
 <header class="news-header">
-  <a class="news-brand" href="./index.html"><span class="brand-symbol">I<span>·</span></span><span><b>IDEA SCANNER</b><small>MARKET INTELLIGENCE</small></span></a>
-  <nav class="news-nav"><a href="./index.html">Обзор рынка</a><a class="active" href="./news.html">Новости компаний</a></nav>
-  <div class="header-right"><span class="live-indicator"><i id="sideStatusDot"></i> <span id="newsConnection">ПОДКЛЮЧЕНИЕ К ИСТОЧНИКАМ</span></span><button id="newsRefresh" aria-label="Обновить новости" title="Обновить">↻</button></div>
+ <a class="news-brand" href="./index.html"><span class="brand-symbol">I<span>·</span></span><span><b>IDEA SCANNER</b><small>MARKET INTELLIGENCE</small></span></a>
+ <nav class="news-nav"><a href="./index.html">Обзор рынка</a><a class="active" href="./news.html">Новости</a></nav>
+ <div class="header-right"><span class="live-indicator"><i id="sideStatusDot"></i><span id="newsConnection">ПОДКЛЮЧЕНИЕ К ИСТОЧНИКАМ</span></span><button id="newsRefresh" aria-label="Обновить новости" title="Обновить">↻</button></div>
 </header>
 <main class="news-content">
-  <section class="news-hero">
-    <div class="hero-copy"><div class="eyebrow"><span></span> РЫНОК РОССИИ <b>/</b> ЛЕНТА СОБЫТИЙ</div><h1>Новости, которые <em>двигают рынок</em></h1><p>Главное за сегодня — с кратким содержанием и локальной оценкой возможного влияния на акции.</p></div>
-    <div class="hero-date"><small>СЕГОДНЯ · МОСКВА</small><b id="newsUpdated">—</b><span id="newsFreshness">Ожидание данных</span></div>
+ <section class="news-masthead">
+  <div class="masthead-copy"><div class="masthead-kicker"><span></span> MARKET NEWSROOM <b> / </b> 16 ДЕКАБРЯ · МОСКВА</div><h1>Пульс <em>рынка.</em></h1><p>События дня, важные для инвестора. Коротко о главном — с контекстом и оценкой влияния на эмитентов.</p></div>
+  <div class="masthead-aside"><div class="masthead-live"><i></i> DAILY EDITION</div><small>ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ</small><b id="newsUpdated">—</b><span id="newsFreshness">Ожидание данных</span></div>
+  <div class="masthead-orbit orbit-one"></div><div class="masthead-orbit orbit-two"></div>
+ </section>
+ <section class="news-overview">
+  <div class="overview-stat"><span class="stat-icon">▤</span><div><small>НОВОСТЕЙ СЕГОДНЯ</small><b id="newsTotal">—</b></div><span class="stat-caption">все источники</span></div>
+  <div class="overview-stat positive-stat"><span class="stat-icon">↗</span><div><small>ПОЗИТИВНЫЙ ФОН</small><b id="positiveCount">—</b></div></div>
+  <div class="overview-stat negative-stat"><span class="stat-icon">↘</span><div><small>НЕГАТИВНЫЙ ФОН</small><b id="negativeCount">—</b></div></div>
+  <div class="overview-stat source-stat"><span class="stat-icon">◎</span><div><small>ИСТОЧНИКОВ ONLINE</small><b id="newsSourcesOk">0/2</b></div></div>
+ </section>
+ <section class="news-tools">
+  <label class="news-search"><span>⌕</span><input id="newsSearch" placeholder="Поиск по компаниям, тикерам и событиям…" autocomplete="off"></label>
+  <div class="news-filters" id="newsFilters"><button class="active" data-filter="all">Все события</button><button data-filter="positive">Позитив</button><button data-filter="neutral">Нейтрально</button><button data-filter="negative">Негатив</button></div>
+  <select id="newsSort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="importance">По важности</option><option value="old">Сначала старые</option></select>
+ </section>
+ <div class="news-layout">
+  <section class="feed-panel">
+   <div class="feed-heading"><div><div class="section-kicker">TODAY'S COVERAGE</div><h2>Лента событий</h2><p id="newsRange">Загружаем публикации за сегодня…</p></div><span class="feed-count" id="newsFeedCount">—</span></div>
+   <div id="newsFeed" class="news-feed" aria-live="polite"><div class="news-loading">Собираем события дня…</div></div>
+   <button id="newsLoadMore" class="news-load-more" hidden>Загрузить ещё <span>↓</span></button>
   </section>
-  <section class="news-overview">
-    <div class="overview-stat"><span class="stat-icon blue">▤</span><div><small>ПУБЛИКАЦИЙ СЕГОДНЯ</small><b id="newsTotal">—</b></div></div>
-    <div class="overview-stat"><span class="stat-icon green">↗</span><div><small>ПОЗИТИВНЫХ</small><b id="positiveCount">—</b></div></div>
-    <div class="overview-stat"><span class="stat-icon red">↘</span><div><small>НЕГАТИВНЫХ</small><b id="negativeCount">—</b></div></div>
-    <div class="overview-stat"><span class="stat-icon violet">◎</span><div><small>ИСТОЧНИКОВ ДОСТУПНО</small><b id="newsSourcesOk">0/2</b></div></div>
-  </section>
-  <section class="news-toolbar">
-    <label class="news-search"><span>⌕</span><input id="newsSearch" placeholder="Найти компанию, тикер или событие…" autocomplete="off"></label>
-    <div class="news-filters" id="newsFilters"><button class="active" data-filter="all">Все новости</button><button data-filter="positive">Позитивные</button><button data-filter="neutral">Нейтральные</button><button data-filter="negative">Негативные</button></div>
-    <select id="newsSort" aria-label="Сортировка"><option value="new">Новые</option><option value="importance">Важные</option><option value="old">Старые</option></select>
-  </section>
-  <div class="news-columns">
-    <section class="feed-panel">
-      <div class="feed-heading"><div><div class="section-kicker">DAILY BRIEFING</div><h2>Лента новостей</h2><p id="newsRange">Загружаем публикации за сегодня…</p></div><span class="feed-count" id="newsFeedCount">—</span></div>
-      <div id="newsFeed" class="news-feed" aria-live="polite"><div class="news-loading">Загружаем новости за сегодня…</div></div>
-      <button id="newsLoadMore" class="news-load-more" hidden>Показать ещё новости <span>↓</span></button>
-    </section>
-    <aside class="news-rail">
-      <section class="rail-card sources-card"><div class="rail-title"><span class="rail-icon">⌁</span><div><h3>Источники</h3><p>Статус получения данных</p></div></div><div id="newsSourceList"><div class="source-row"><span>Финам</span><b>Ожидание</b></div><div class="source-row"><span>Smart-Lab</span><b>Ожидание</b></div></div><div class="source-links"><a href="https://www.finam.ru/analysis/conews/" target="_blank" rel="noopener">Финам ↗</a><a href="https://smart-lab.ru/allnews/" target="_blank" rel="noopener">Smart-Lab ↗</a></div><p class="rail-footnote">Ленты обновляются независимо. При недоступности источника может использоваться последняя сохранённая копия.</p></section>
-      <section class="rail-card"><div class="section-kicker">HOW TO READ</div><h3>Оценка события</h3><div class="tone-key"><i class="tone-dot positive"></i><span><b>Позитив</b><small>Потенциальная поддержка эмитента</small></span></div><div class="tone-key"><i class="tone-dot neutral"></i><span><b>Нейтрально</b><small>Однозначный эффект не выявлен</small></span></div><div class="tone-key"><i class="tone-dot negative"></i><span><b>Негатив</b><small>Потенциальный фактор риска</small></span></div><p class="rail-footnote">Это локальная классификация текста, а не прогноз доходности или инвестиционная рекомендация.</p></section>
-      <section class="rail-card"><div class="section-kicker">EVENT RADAR</div><h3>Что анализируем</h3><div class="topic-chips"><span>Отчётность</span><span>Дивиденды</span><span>Долг и рейтинги</span><span>Сделки</span><span>Контракты</span><span>Санкции</span><span>Прогнозы</span></div><p class="rail-footnote">Эмитенты определяются по локальному справочнику компаний и тикеров — без стороннего ИИ.</p></section>
-    </aside>
-  </div>
-  <footer class="news-footer"><span>IDEA SCANNER <i>·</i> CORPORATE NEWS</span><span>Только публикации за текущий день по Москве</span></footer>
-</main>
-</div>
-<script src="./news.js?v=9" defer></script>
-</body></html>
+  <aside class="news-rail">
+   <section class="rail-card"><div class="rail-head"><span class="rail-symbol">◉</span><div><h3>Источники данных</h3><p>Независимый статус лент</p></div></div><div id="newsSourceList"><div class="source-row"><span>Финам</span><b>Ожидание</b></div><div class="source-row"><span>Smart-Lab</span><b>Ожидание</b></div></div><div class="source-links"><a href="https://www.finam.ru/analysis/conews/" target="_blank" rel="noopener">Финам ↗</a><a href="https://smart-lab.ru/allnews/" target="_blank" rel="noopener">Smart-Lab ↗</a></div><p class="rail-note">Если источник временно недоступен, может использоваться последняя сохранённая копия.</p></section>
+   <section class="rail-card"><div class="section-kicker">SIGNAL GUIDE</div><h3>Как читать сигналы</h3><div class="signal-guide"><div><i class="guide-dot positive"></i><span><b>Позитив</b><small>Потенциальная поддержка эмитента</small></span></div><div><i class="guide-dot neutral"></i><span><b>Нейтрально</b><small>Направление влияния неочевидно</small></span></div><div><i class="guide-dot negative"></i><span><b>Негатив</b><small>Потенциальный фактор риска</small></span></div></div><p class="rail-note">Оценка построена на локальных правилах и не является прогнозом цены.</p></section>
+   <section class="rail-card radar-card"><div class="section-kicker">LOCAL EVENT RADAR</div><h3>В фокусе анализа</h3><div class="radar-tags"><span>Отчётность</span><span>Дивиденды</span><span>Долг</span><span>Рейтинги</span><span>Сделки</span><span>Контракты</span><span>Санкции</span><span>Прогнозы</span></div><p class="rail-note">Эмитенты определяются по локальному справочнику компаний и тикеров — без стороннего ИИ.</p></section>
+  </aside>
+ </div>
+ <footer class="news-footer"><span>IDEA SCANNER <i>·</i> MARKET NEWSROOM</span><span>Публикации за текущий день · Europe/Moscow</span></footer>
+</main></div>
+<script src="./news.js?v=12" defer></script></body></html>

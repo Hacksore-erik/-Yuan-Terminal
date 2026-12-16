@@ -13,6 +13,10 @@ FEEDS = {
     "smartlab": [
         "https://smart-lab.ru/allnews/rss/",
         "https://smart-lab.ru/allnews/",
+        "https://smart-lab.ru/news/",
+        "https://smart-lab.ru/mobile/news/",
+        "https://smart-lab.ru/mobile/allnews/",
+        "https://smart-lab.ru/news/rss/",
     ],
 }
 OUT = Path("news-feed.json")
@@ -82,16 +86,18 @@ class SmartLabParser(HTMLParser):
         self.anchor = None
         self.depth = 0
         self.raw_dates = []
+        self.current_date = ""
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag.lower() == "time":
             stamp = attrs.get("datetime") or attrs.get("title") or ""
             if stamp:
                 self.raw_dates.append(stamp)
+                self.current_date = parse_date(stamp)
         if tag.lower() == "a":
             href = attrs.get("href", "")
             if re.search(r"/(?:blog|news|post)/[^\"?#]+", href):
-                self.anchor = {"href": href, "title": "", "depth": 1}
+                self.anchor = {"href": href, "title": "", "depth": 1, "pubDate": self.current_date}
         elif self.anchor:
             self.anchor["depth"] += 1
     def handle_endtag(self, tag):
@@ -99,7 +105,7 @@ class SmartLabParser(HTMLParser):
             if tag.lower() == "a" and self.anchor["depth"] == 1:
                 title = re.sub(r"\s+", " ", self.anchor["title"]).strip()
                 if len(title) > 12:
-                    self.items.append({"title": title, "description": "", "link": urljoin("https://smart-lab.ru", self.anchor["href"]), "pubDate": ""})
+                    self.items.append({"title": title, "description": "", "link": urljoin("https://smart-lab.ru", self.anchor["href"]), "pubDate": self.anchor.get("pubDate", "")})
                 self.anchor = None
             else:
                 self.anchor["depth"] = max(1, self.anchor["depth"] - 1)

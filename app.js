@@ -74,6 +74,7 @@ async function loadMarket(market,reset=true){
    $('universeCount').textContent=rows.length.toLocaleString('ru-RU');render();
   }
   $('sharesCount').textContent=state.all.shares.length||'—';
+  return true;
  }catch(e){
   console.error(e);
   if(state.market===market){
@@ -87,6 +88,7 @@ async function loadMarket(market,reset=true){
     const b=$('retryBtn');if(b)b.onclick=()=>loadMarket(market);
    }
   }
+  return false;
  }finally{state.loadingMarkets[market]=false}
 }
 function setIndexQuote(value,change){
@@ -244,10 +246,12 @@ function tradingSessionAgeDays(dateString,todayString,calendar){
 }
 function withLiveQuote(candles,quote,calendar){
  const rows=candles.map(x=>({...x,open:Number(x.open),high:Number(x.high),low:Number(x.low),close:Number(x.close),volume:Number(x.volume)||0}));
- const today=moscowDate(),last=rows.at(-1),price=Number(quote.price),quoteDate=String(last?.begin||'').slice(0,10);
+ const today=moscowDate(),last=rows.at(-1),price=Number(quote.price),quoteDate=String(last?.begin||'').slice(0,10),tradeDate=String(quote.TRADEDATE||'').slice(0,10);
  if(!last||!Number.isFinite(price)||price<=0)return null;
  const sessionAge=tradingSessionAgeDays(quoteDate,today,calendar);
  if(sessionAge===null||sessionAge>7)return null;
+ // Never manufacture a current-day candle from a quote belonging to an earlier trading date.
+ if(tradeDate!==today)return rows;
  if(quoteDate===today){
   last.close=price;last.high=Math.max(last.high,price);last.low=Math.min(last.low,price);
   if(Number(quote.volumeToday)>0)last.volume=Number(quote.volumeToday);
@@ -262,7 +266,7 @@ function calcSignal(candles){
  const macdValues=[];for(let i=25;i<closes.length;i++)macdValues.push(ema(closes.slice(0,i+1),12)-ema(closes.slice(0,i+1),26));
  const signalLine=ema(macdValues,9),macdHist=m!==null&&signalLine!==null?m-signalLine:null,volatility=atr(rows,14),atrPct=volatility&&last?volatility/last*100:null;
  const recentVol=rows.slice(-21,-1),avgVol=recentVol.reduce((s,x)=>s+x.volume,0)/Math.max(1,recentVol.length),volRatio=avgVol>0?rows.at(-1).volume/avgVol:null;
- const rising50=s50!==null&&s50prev!==null&&s50>s50prev;
+ const rising50=s50!==null&&s50prev!==null&&s50>s50prev,falling50=s50!==null&&s50prev!==null&&s50<s50prev;
  const recent=rows.slice(-21,-1),priorHigh=recent.length?Math.max(...recent.map(x=>x.high)):null,priorLow=recent.length?Math.min(...recent.map(x=>x.low)):null;
  const breakout=priorHigh!==null&&last>priorHigh,nearBreakout=priorHigh!==null&&last<=priorHigh&&last>=priorHigh*.985,breakdown=priorLow!==null&&last<priorLow,nearBreakdown=priorLow!==null&&last>=priorLow&&last<=priorLow*1.015;
  const directional=(end)=>{let tr=0,plus=0,minus=0;for(let i=end-14+1;i<=end;i++){const cur=rows[i],prev=rows[i-1],up=cur.high-prev.high,down=prev.low-cur.low;tr+=Math.max(cur.high-cur.low,Math.abs(cur.high-prev.close),Math.abs(cur.low-prev.close));if(up>down&&up>0)plus+=up;if(down>up&&down>0)minus+=down}const p=tr?plus/tr*100:null,mn=tr?minus/tr*100:null,dx=p!==null&&mn!==null?Math.abs(p-mn)/(p+mn||1)*100:null;return{plusDI:p,minusDI:mn,dx}};
@@ -295,7 +299,7 @@ function calcSignal(candles){
  if(breakout){longScore++;longReasons.push('Пробой максимума 20 сессий')}else if(breakdown){shortScore++;shortReasons.push('Пробой минимума 20 сессий')}
 
  if(relative20!==null){if(relative20>1){longScore++;longReasons.push('Опережает IMOEX на '+fmt(relative20,1)+' п.п.')}else if(relative20< -1){shortScore++;shortReasons.push('Слабее IMOEX на '+fmt(Math.abs(relative20),1)+' п.п.')}}
- const trendUp=s20!==null&&s50!==null&&s20>s50&&rising50,trendDown=s20!==null&&s50!==null&&s20<s50&&!rising50;
+ const trendUp=s20!==null&&s50!==null&&s20>s50&&(rising50||last>s50),trendDown=s20!==null&&s50!==null&&s20<s50&&(falling50||last<s50);
  const status=longScore>=5&&longScore-shortScore>=2&&trendUp?'long':shortScore>=5&&shortScore-longScore>=2&&trendDown?'short':'neutral',direction=status==='long'?'long':status==='short'?'short':(longScore>=shortScore?'long':'short');
  const entry=last,stop=volatility?(direction==='long'?entry-volatility*1.5:entry+volatility*1.5):null,target=stop!==null?(direction==='long'?entry+(entry-stop)*2:entry-(stop-entry)*2):null;
  const patterns=[];if(breakout)patterns.push('Пробой максимума 20 сессий');else if(nearBreakout)patterns.push('Цена у максимума 20 сессий');if(breakdown)patterns.push('Пробой минимума 20 сессий');else if(nearBreakdown)patterns.push('Цена у минимума 20 сессий');if(volRatio!==null&&volRatio>=1.5)patterns.push('Всплеск объёма');
@@ -329,8 +333,15 @@ async function scan(){
  $('signalsBody').innerHTML='<div class="scan-progress"><b>Запрашиваем свежие котировки MOEX…</b><small>Старые цены не будут использоваться в расчёте.</small></div>';
  try{
   while(state.loadingMarkets.shares)await new Promise(resolve=>setTimeout(resolve,150));
-  await loadMarket('shares');
- }catch(e){}
+  const refreshed=await loadMarket('shares');
+  if(!refreshed)throw Error('Не удалось получить новый список акций MOEX');
+ }catch(e){
+  state.signals=[];
+  $('signalsBody').innerHTML='<div class="freshness-empty"><b>Сканирование остановлено: нет свежего списка MOEX</b><p>Старые котировки и предыдущие идеи не используются. Проверьте соединение и повторите обновление.</p><button class="primary-btn" id="retryFreshScan">Повторить</button></div>';
+  const retry=$('retryFreshScan');if(retry)retry.onclick=scan;
+  if(runButton){runButton.disabled=false;runButton.textContent='↻ Обновить и сканировать'}
+  return;
+ }
  // Only equity instruments from the TQBR shares board enter the scanner; funds are excluded.
   const universe=state.all.shares.filter(x=>x.SECID&&!isFundInstrument(x)&&Number(x.price)>0);
  const ranked=universe.slice().sort((a,b)=>(Number(b.turnover)||0)-(Number(a.turnover)||0));
@@ -353,7 +364,7 @@ async function scan(){
      try{quote=await loadScannerQuote(x);quoteState=quoteFreshness(quote)}catch(quoteError){quoteErrors++;quoteState={age:null,time:'н/д',stale:true,reason:'Не удалось обновить котировку: '+(quoteError.message||'ошибка MOEX')}}
      if(quoteState.stale)staleQuotes++;else freshQuotes++;
      const j=await getJSON(API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(x.SECID)+'/candles.json?interval=24&iss.meta=off&limit=120',16000);
-     const candles=tableRows(j.candles).filter(c=>[c.open,c.high,c.low,c.close].every(v=>Number.isFinite(Number(v))&&Number(v)>0));
+     const candles=tableRows(j.candles).filter(c=>[c.open,c.high,c.low,c.close].every(v=>Number.isFinite(Number(v))&&Number(v)>0)).sort((a,b)=>String(a.begin||'').localeCompare(String(b.begin||'')));
      if(candles.length<scannerSettings.minCandles){failed++;return null}
      const lastDate=String(candles.at(-1)?.begin||'').slice(0,10),sessionAge=tradingSessionAgeDays(lastDate,moscowDate(),stockCalendar);
      if(sessionAge===null||sessionAge>scannerSettings.maxHistoryAge){staleHistory++;return null}

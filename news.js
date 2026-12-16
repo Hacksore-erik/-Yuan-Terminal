@@ -89,11 +89,12 @@ async function runAiTest(){
  const state=$('newsAiState'),result=$('newsAiResult');
  if(!items.length){state.textContent='Сначала загрузите новости';return}
  if(!aiConfig.workerUrl){state.textContent='Worker ещё не развёрнут. Нужен URL Cloudflare Worker.';return}
+ const testToken=$('newsAiToken')?.value?.trim();if(!testToken){state.textContent='Введи тестовый токен доступа, который задан в Cloudflare Secrets.';return}
  const item=items[0];aiButton.disabled=true;aiButton.textContent='Анализируем…';state.textContent='Проверяем соединение с Groq…';result.innerHTML='';
  try{
   const health=await fetch(aiConfig.workerUrl.replace(/\/$/,'')+'/health',{cache:'no-store'});
   if(!health.ok)throw Error('Worker health: HTTP '+health.status);
-  const response=await fetch(aiConfig.workerUrl.replace(/\/$/,'')+'/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:item.title,description:item.description,companies:item.companies})});
+  const response=await fetch(aiConfig.workerUrl.replace(/\/$/,'')+'/analyze',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+testToken},body:JSON.stringify({title:item.title,description:item.description,companies:item.companies})});
   const data=await response.json();if(!response.ok||!data.ok)throw Error(data.error||('HTTP '+response.status));
   const a=data.analysis||{};
   const escv=esc;

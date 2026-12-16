@@ -251,11 +251,26 @@ function calcSignal(candles){
  return{last,return10,close10,s20,s50,rsi:rv,macd:m,macdHist,atr:volatility,atrPct,volRatio,adx,plusDI,minusDI,bbPct,stoch,obvRising,obvFalling,relative20,longScore,shortScore,score:Math.max(longScore,shortScore),status,direction,entry,stop,target,longReasons,shortReasons,reasons:status==='short'?shortReasons:longReasons,risks,patterns,priorHigh,priorLow,begin:rows.at(-1)?.begin};
 }
 async function loadIMOEXMembers(){
- const j=await getJSON(API+'/statistics/engines/stock/markets/index/analytics/IMOEX.json?iss.meta=off&limit=500',16000);
- const block=j.analytics||j.securities||j.data;
- const rows=tableRows(block).filter(x=>x.SECID);
- if(!rows.length)throw Error('MOEX не вернула состав индекса IMOEX');
- state.indexMembers=[...new Set(rows.map(x=>String(x.SECID).toUpperCase()))];
+ const url=API+'/statistics/engines/stock/markets/index/analytics/IMOEX.json?iss.meta=off&limit=500';
+ const j=await getJSON(url,16000);
+ const blocks=Object.entries(j||{}).filter(([,v])=>v&&Array.isArray(v.columns)&&Array.isArray(v.data));
+ const preferred=blocks.find(([name])=>name.toLowerCase()==='analytics');
+ const ordered=[...(preferred?[preferred]:[]),...blocks.filter(x=>x!==preferred)];
+ const aliases=['SECID','TICKER','SECURITYID','SECURITY_ID','SECURITYCODE','SECURITY_CODE','INSTRUMENT'];
+ let members=[];
+ for(const [name,block] of ordered){
+  const cols=block.columns.map(x=>String(x).toUpperCase());
+  const key=aliases.find(alias=>cols.includes(alias));
+  if(!key)continue;
+  const rows=tableRows(block);
+  members=rows.map(row=>String(row[key]??'').trim().toUpperCase()).filter(x=>/^[A-Z0-9._-]{1,24}$/.test(x));
+  if(members.length)break;
+ }
+ if(!members.length){
+  const shapes=blocks.map(([name,block])=>name+': '+block.columns.join(', ')).join(' | ')||Object.keys(j||{}).join(', ');
+  throw Error('MOEX вернула ответ без распознанного тикерного поля (блоки: '+(shapes||'пусто')+')');
+ }
+ state.indexMembers=[...new Set(members)];
  return state.indexMembers;
 }
 async function scan(){

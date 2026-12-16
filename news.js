@@ -1,7 +1,7 @@
 'use strict';
 (()=> {
 const $=id=>document.getElementById(id);
-const feeds=[{id:'Финам',key:'finam',url:'https://www.finam.ru/analysis/conews/rsspoint/'},{id:'Smart-Lab',key:'smartlab',url:'https://smart-lab.ru/allnews/rss/'}];
+const feeds=[{id:'Финам',key:'finam'},{id:'Smart-Lab',key:'smartlab'}];
 const proxies=[u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),u=>'https://corsproxy.io/?url='+encodeURIComponent(u),u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)];
 const issuers=[['SBER','Сбербанк','Сбер'],['GAZP','Газпром'],['LKOH','ЛУКОЙЛ','Лукойл'],['ROSN','Роснефть'],['NVTK','НОВАТЭК'],['GMKN','Норникель'],['YDEX','Яндекс'],['T','Т-Технологии','Т-Банк'],['VTBR','ВТБ'],['ALRS','АЛРОСА'],['NLMK','НЛМК'],['CHMF','Северсталь'],['MAGN','ММК'],['MTSS','МТС'],['MGNT','Магнит'],['X5','X5'],['OZON','Ozon'],['HEAD','HeadHunter'],['POSI','Группа Позитив'],['ASTR','Группа Астра'],['SVCB','Совкомбанк'],['MOEX','Московская биржа','Мосбиржа'],['AFLT','Аэрофлот'],['IRAO','Интер РАО'],['HYDR','РусГидро'],['TATN','Татнефть'],['SNGS','Сургутнефтегаз'],['PHOR','ФосАгро'],['PIKK','ПИК'],['RUAL','РУСАЛ'],['BSPB','Банк Санкт-Петербург'],['CBOM','МКБ'],['RENI','Ренессанс Страхование'],['VKCO','ВК'],['FIXP','Fix Price'],['BELU','Новабев'],['DELI','Делимобиль'],['WUSH','Whoosh'],['LEAS','Европлан'],['SMLT','Самолёт'],['PLZL','Полюс'],['FLOT','Совкомфлот'],['RNFT','РуссНефть'],['LSRG','Группа ЛСР'],['SELG','Селигдар'],['AKRN','Акрон'],['MTLR','Мечел'],['TRMK','ТМК'],['SOFL','Софтлайн'],['DIAS','Диасофт'],['RASP','Распадская'],['NMTP','НМТП'],['MSNG','Мосэнерго'],['RTKM','Ростелеком'],['SIBN','Газпром нефть'],['KMAZ','КАМАЗ'],['LENT','Лента'],['FESH','ДВМП'],['MDMG','Мать и дитя']];
 const aliases=issuers.flatMap(x=>x.map(v=>({ticker:x[0],name:x[1],value:v})));
@@ -20,14 +20,15 @@ function parse(feed,body,json){
 }
 async function request(url,json,via){let r=await fetch(url,{mode:'cors',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(9000),headers:{Accept:'application/json, application/rss+xml, application/xml, text/xml, */*'}});if(!r.ok)throw Error('HTTP '+r.status);let body=await r.text();if(!body.trim())throw Error('Пустой ответ');if(!json&&/^\s*<html/i.test(body))throw Error('Получена HTML-страница вместо RSS');return{body,via}}
 async function load(feed){
- const worker=window.YUAN_AI_CONFIG&&String(window.YUAN_AI_CONFIG.workerUrl||"").replace(/\/$/,"");
- if(!worker)throw Error("RSS-сервер не настроен: укажите Worker URL в ai-config.js");
- const response=await fetch(worker+"/rss?source="+encodeURIComponent(feed.key),{method:"GET",mode:"cors",cache:"no-store",signal:AbortSignal.timeout(18000),headers:{Accept:"application/json"}});
- let data;try{data=await response.json()}catch{throw Error("RSS-сервер вернул не JSON (HTTP "+response.status+")")}
- if(!response.ok||!data.ok)throw Error(data.error||("RSS-сервер: HTTP "+response.status));
- const rows=(data.items||[]).map((x,i)=>make(feed,clean(x.title)||"Без заголовка",clean(x.description||""),x.link||x.url,dateOf(x.pubDate||x.date),i));
- if(!rows.length)throw Error("Источник вернул пустую ленту");
- return {items:rows,via:"Cloudflare RSS gateway"};
+ const response=await fetch("./news-feed.json?ts="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(12000),headers:{Accept:"application/json"}});
+ if(!response.ok)throw Error("Не удалось получить статическую ленту: HTTP "+response.status);
+ const data=await response.json();
+ const source=data.sources&&data.sources[feed.key];
+ if(!source)throw Error("В JSON нет данных источника "+feed.id);
+ if(!source.ok)throw Error(source.error||"Последнее обновление источника не удалось");
+ const rows=(source.items||[]).map((x,i)=>make(feed,clean(x.title)||"Без заголовка",clean(x.description||""),x.link||x.url,dateOf(x.pubDate||x.date),i));
+ if(!rows.length)throw Error("В опубликованной ленте пока нет записей");
+ return {items:rows,via:"GitHub Actions · "+(data.updatedAt||"кэш")};
 }
 function category(t){if(/отчет|отчёт|мсфо|рсбу|выручк|ebitda|чист.{0,10}прибыл|убыт/.test(t))return'Финансовые результаты';if(/дивиденд|отсечк|buyback|выкуп.{0,15}акци/.test(t))return'Дивиденды / buyback';if(/дефолт|долг|реструктуризац|рейтинг|облигац|ликвидност/.test(t))return'Долг / кредитный риск';if(/сделк|покупк|продаж.{0,20}актив|приобрете|слияни|поглощен/.test(t))return'Сделка / M&A';if(/санкци|суд|иск|штраф|фас|цб рф|регулятор|лицензи|запрет/.test(t))return'Регуляторный риск';if(/производств|добыч|поставк|контракт|запуск|останов|авари|экспорт|импорт|продаж/.test(t))return'Операционная деятельность';return'Общая новость'}
 function analyse(x){let t=(x.title+' '+x.description).toLocaleLowerCase('ru-RU');let p=[/увеличил[аиось]?|выросл[аиось]?|рост\b|рекордн|повысил|повышен|одобрен|разрешен|запустил|запущен|расширил|выиграл|дивиденд.{0,30}(?:рекоменд|объяв|выплат|увелич)|выкуп.{0,15}акци|buyback|контракт на|улучшил.{0,20}прогноз/],n=[/сократил[аиось]?|снизил[аиось]?|снижен|снижение|падени|упал|упала|упали|убыт|дефолт|техдефолт|банкротств|санкци|штраф|иск к|арест|авари|остановил|остановлен|ухудшил|понизил.{0,20}рейтинг|отрицательн.{0,15}прогноз|отозвал.{0,15}лиценз/];let pc=p[0].filter(r=>r.test(t)).length,nc=n[0].filter(r=>r.test(t)).length;let tone=pc>nc?'positive':nc>pc?'negative':'neutral';let co=x.companies[0],cat=category(t);let impact=tone==='positive'?'Потенциально позитивно для '+(co?co.name+' ('+co.ticker+')':'упомянутого эмитента')+': событие может поддержать ожидания по финансовым результатам или оценке компании.':tone==='negative'?'Потенциально негативно для '+(co?co.name+' ('+co.ticker+')':'упомянутого эмитента')+': событие может ухудшить ожидания или повысить риск.':'Явного направленного влияния на акцию не выявлено. Эффект зависит от деталей события и ожиданий рынка.';return{tone,label:tone==='positive'?'Позитивная':tone==='negative'?'Негативная':'Нейтральная',impact,reason:tone==='neutral'?'Нет однозначного перевеса позитивных или негативных маркеров.':'В тексте обнаружены маркеры '+(tone==='positive'?'позитивного':'негативного')+' события.',category:cat,importance:Math.min(5,Math.max(1,(cat==='Общая новость'?1:2)+(co?1:0)+(/дефолт|банкротств|дивиденд|отчет|отчёт|прибыл|убыт|санкци|сделк/.test(t)?2:0))) }}

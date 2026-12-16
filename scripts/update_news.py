@@ -12,8 +12,9 @@ FEEDS = {
     "finam": ["https://www.finam.ru/analysis/conews/rsspoint/"],
     "smartlab": [
         "https://smart-lab.ru/allnews/rss/",
-        "https://smart-lab.ru/allnews/",
         "https://smart-lab.ru/news/",
+        "https://smart-lab.ru/mobile/news/",
+        "https://smart-lab.ru/allnews/",
         "https://smart-lab.ru/mobile/news/",
         "https://smart-lab.ru/mobile/allnews/",
         "https://smart-lab.ru/news/rss/",
@@ -87,6 +88,7 @@ class SmartLabParser(HTMLParser):
         self.depth = 0
         self.raw_dates = []
         self.current_date = ""
+        self.last_text_date = ""
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag.lower() == "time":
@@ -97,14 +99,14 @@ class SmartLabParser(HTMLParser):
         if tag.lower() == "a":
             href = attrs.get("href", "")
             if re.search(r"/(?:blog|news|post)/[^\"?#]+", href):
-                self.anchor = {"href": href, "title": "", "depth": 1, "pubDate": self.current_date}
+                self.anchor = {"href": href, "title": "", "depth": 1, "pubDate": self.current_date or self.last_text_date}
         elif self.anchor:
             self.anchor["depth"] += 1
     def handle_endtag(self, tag):
         if self.anchor:
             if tag.lower() == "a" and self.anchor["depth"] == 1:
                 title = re.sub(r"\s+", " ", self.anchor["title"]).strip()
-                if len(title) > 12:
+                if len(title) > 12 and title.lower() not in ("книжные рецензии", "новости", "все новости", "новости акций", "читать далее"):
                     self.items.append({"title": title, "description": "", "link": urljoin("https://smart-lab.ru", self.anchor["href"]), "pubDate": self.anchor.get("pubDate", "")})
                 self.anchor = None
             else:
@@ -112,6 +114,10 @@ class SmartLabParser(HTMLParser):
     def handle_data(self, data):
         if self.anchor:
             self.anchor["title"] += " " + data
+        else:
+            match = re.search(r"(?:сегодня|вчера)?\\s*[,|]?\\s*(\\d{1,2}[. ]\\d{1,2}[. ]\\d{4}\\s+\\d{1,2}:\\d{2}|\\d{1,2}:\\d{2})", data, re.I)
+            if match:
+                self.last_text_date = parse_date(match.group(1))
 
 def parse_smartlab_html(raw):
     text = raw.decode("utf-8", errors="replace")

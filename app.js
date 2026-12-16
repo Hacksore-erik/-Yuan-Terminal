@@ -311,8 +311,12 @@ async function scan(){
      if(candles.length<50){failed++;return null}
      const lastDate=String(candles.at(-1)?.begin||'').slice(0,10),lastMs=Date.parse(lastDate+'T00:00:00+03:00'),todayMs=Date.parse(moscowDate()+'T00:00:00+03:00'),ageDays=(todayMs-lastMs)/86400000;
      if(!Number.isFinite(ageDays)||ageDays<0||ageDays>7){staleHistory++;return null}
-     const live=z.f&&!z.f.stale?withLiveQuote(candles,x):candles;if(!live){staleHistory++;return null}
-     const analysis=calcSignal(live),quoteConfirmed=!!z.f&&!z.f.stale;
+     const quoteConfirmed=!!z.f&&!z.f.stale;
+     // A quote without an intraday timestamp may still be verified by MOEX TRADEDATE.
+     // Keep the live quote only when it is confirmed; otherwise analyse the candles as watch-only.
+     const live=quoteConfirmed?withLiveQuote(candles,x):candles;
+     if(!live){staleHistory++;return null}
+     const analysis=calcSignal(live);
      if(!quoteConfirmed){analysis.status='neutral';analysis.reasons=['Нет подтверждённой свежей котировки — только наблюдение',...analysis.reasons];analysis.risks=[...(analysis.risks||[]),'Котировка устарела или не подтверждена'];analysis.stop=null;analysis.target=null}
      return{...x,...analysis,quoteTime:z.f?.time||x.UPDATETIME||x.TIME||'н/д',quoteAge:z.f?.age??null,quoteStale:!quoteConfirmed,quoteConfirmed,candleDate:lastDate};
     }catch(e){failed++;return null}

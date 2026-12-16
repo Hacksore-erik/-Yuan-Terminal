@@ -183,27 +183,37 @@ function quoteFreshness(x){
  const datePattern=/^\d{4}-\d{2}-\d{2}$/;
  const parseStamp=value=>{
   const s=String(value??'').trim();
-  const m=s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/);
-  if(m)return{date:m[1],hour:Number(m[2]),minute:Number(m[3]),second:Number(m[4]||0),text:m[2].padStart(2,'0')+':'+m[3]+(m[4]?':'+m[4]:'')};
-  const t=s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
-  return t?{date:null,hour:Number(t[1]),minute:Number(t[2]),second:Number(t[3]||0),text:t[0]}:null;
+  const full=s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if(full)return{date:full[1],hour:Number(full[2]),minute:Number(full[3]),second:Number(full[4]||0),text:full[2].padStart(2,'0')+':'+full[3]+(full[4]?':'+full[4]:'')};
+  const clock=s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  return clock?{date:null,hour:Number(clock[1]),minute:Number(clock[2]),second:Number(clock[3]||0),text:clock[1].padStart(2,'0')+':'+clock[2]+(clock[3]?':'+clock[3]:'')}:null;
  };
  const tradeDate=String(x?.TRADEDATE||'').trim();
  const candidates=[parseStamp(x?.UPDATETIME),parseStamp(x?.TIME),parseStamp(x?.SYSTIME)].filter(Boolean);
- if(!candidates.length)return{age:null,time:'н/д',stale:true,sessionActive:false,reason:'MOEX не передала время последней сделки'};
- const clock=candidates[0];
- const date=clock.date||(datePattern.test(tradeDate)?tradeDate:today);
- const stamp=Date.parse(date+'T'+String(clock.hour).padStart(2,'0')+':'+String(clock.minute).padStart(2,'0')+':'+String(clock.second).padStart(2,'0')+'+03:00');
- if(!Number.isFinite(stamp))return{age:null,time:clock.text,stale:true,sessionActive:false,reason:'Не удалось разобрать время котировки'};
+ const stampData=candidates[0];
+ let stamp=null,timeLabel='н/д';
+ if(stampData){
+  const date=stampData.date||(datePattern.test(tradeDate)?tradeDate:today);
+  stamp=Date.parse(date+'T'+String(stampData.hour).padStart(2,'0')+':'+String(stampData.minute).padStart(2,'0')+':'+String(stampData.second).padStart(2,'0')+'+03:00');
+  timeLabel=stampData.text;
+ }else if(datePattern.test(tradeDate)&&tradeDate===today){
+  // If MOEX supplies a current trading date and a valid price but omits both
+  // time fields, accept it for the current trading day and show missing time honestly.
+  stamp=Date.parse(today+'T'+String(parts.hour).padStart(2,'0')+':'+String(parts.minute).padStart(2,'0')+':00+03:00');
+  timeLabel='время не передано MOEX';
+ }else{
+  return{age:null,time:timeLabel,stale:true,sessionActive:false,reason:'MOEX не передала время; дата торгов не совпадает с текущей'};
+ }
+ if(!Number.isFinite(stamp))return{age:null,time:timeLabel,stale:true,sessionActive:false,reason:'Не удалось разобрать время котировки'};
  const age=(now-stamp)/60000;
- if(age< -5)return{age:0,time:clock.text,stale:true,sessionActive:false,reason:'Время котировки позже текущего времени'};
+ if(age< -5)return{age:0,time:timeLabel,stale:true,sessionActive:false,reason:'Время котировки позже текущего времени'};
  const weekday=new Date(today+'T12:00:00+03:00').getDay();
  const minutes=Number(parts.hour)*60+Number(parts.minute);
  const sessionActive=weekday>=1&&weekday<=5&&minutes>=590&&minutes<=1430;
  const ageMinutes=Math.max(0,age);
- if(sessionActive&&ageMinutes>45)return{age:ageMinutes,time:clock.text,stale:true,sessionActive,reason:'Котировка старше 45 минут в активную сессию'};
- if(!sessionActive&&ageMinutes>96*60)return{age:ageMinutes,time:clock.text,stale:true,sessionActive,reason:'Последняя котировка старше четырёх суток'};
- return{age:ageMinutes,time:clock.text,stale:false,sessionActive,reason:null};
+ if(sessionActive&&ageMinutes>45)return{age:ageMinutes,time:timeLabel,stale:true,sessionActive,reason:'Котировка старше 45 минут в активную сессию'};
+ if(!sessionActive&&ageMinutes>96*60)return{age:ageMinutes,time:timeLabel,stale:true,sessionActive,reason:'Последняя котировка старше четырёх суток'};
+ return{age:ageMinutes,time:timeLabel,stale:false,sessionActive,reason:null};
 }
 function tradingSessionAgeDays(dateString,todayString){
  const from=Date.parse(String(dateString).slice(0,10)+'T12:00:00+03:00');

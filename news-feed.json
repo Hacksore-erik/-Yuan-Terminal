@@ -1,17 +1,618 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-16T17:38:29.628392+00:00",
   "sources": {
     "finam": {
-      "ok": false,
-      "items": [],
-      "count": 0,
-      "error": "Ожидает первого обновления GitHub Actions"
+      "ok": true,
+      "items": [
+        {
+          "title": "Минэнерго России прорабатывает меры поддержки строительства новых ГЭС и ГАЭС",
+          "description": "Разработан проект о применении механизма договоров о предоставлении мощности для строительства ГЭС и ГАЭС...<a href=\"https://www.finam.ru/publications/item/minenergo-rossii-prorabatyvaet-mery-podderzhki-stroitelstva-novykh-ges-i-gaes-20261216-2000/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/minenergo-rossii-prorabatyvaet-mery-podderzhki-stroitelstva-novykh-ges-i-gaes-20261216-2000/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T17:00:58+00:00"
+        },
+        {
+          "title": "Рынок в плюсе вместе с нефтью, в лидерах префы «Сургутнефтегаза» и акции «Татнефти»",
+          "description": "Данные по инфляции не оказали существенного влияния на ход торгов...<a href=\"https://www.finam.ru/publications/item/rynok-v-plyuse-vmeste-s-neftyu-v-liderakh-prefy-surgutneftegaza-i-aktsii-tatnefti-20261216-1939/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rynok-v-plyuse-vmeste-s-neftyu-v-liderakh-prefy-surgutneftegaza-i-aktsii-tatnefti-20261216-1939/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T16:39:12+00:00"
+        },
+        {
+          "title": "Годовая инфляция в России на 14 декабря ускорилась до 7,78%",
+          "description": "В ноябре месячная замедлилась до 0,81%...<a href=\"https://www.finam.ru/publications/item/godovaya-inflyatsiya-v-rf-na-14-dekabrya-uskorilas-do-778-20261216-1920/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/godovaya-inflyatsiya-v-rf-na-14-dekabrya-uskorilas-do-778-20261216-1920/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T16:20:47+00:00"
+        },
+        {
+          "title": "Бензин за неделю в России подорожал на 1%, дизтопливо - на 0,5%",
+          "description": "Цены продолжают разгоняться...<a href=\"https://www.finam.ru/publications/item/benzin-za-nedelyu-v-rossii-podorozhal-na-1-diztoplivo-na-05-20261216-1910/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/benzin-za-nedelyu-v-rossii-podorozhal-na-1-diztoplivo-na-05-20261216-1910/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T16:10:49+00:00"
+        },
+        {
+          "title": "Инфляция в России с 8 по 14 декабря составила 0,25%",
+          "description": "С начала года цены выросли на 7,54%...<a href=\"https://www.finam.ru/publications/item/inflyatsiya-v-rossii-s-8-po-14-dekabrya-sostavila-025-20261216-1903/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/inflyatsiya-v-rossii-s-8-po-14-dekabrya-sostavila-025-20261216-1903/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T16:03:04+00:00"
+        },
+        {
+          "title": "ЦБ повысил официальный курс доллара на 17 декабря до 83,7233 рубля",
+          "description": "Курс евро увеличен до 89,8602 рубля, а курс юаня составит 12,4212 рубля...<a href=\"https://www.finam.ru/publications/item/tsb-povysil-ofitsialnyy-kurs-dollara-na-17-dekabrya-do-837233-rublya-20261216-1806/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/tsb-povysil-ofitsialnyy-kurs-dollara-na-17-dekabrya-do-837233-rublya-20261216-1806/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T15:06:26+00:00"
+        },
+        {
+          "title": "Путин вывел из временного управления российские активы производителя красок Akzo Nobel",
+          "description": "Отменен указ, в соответствии с которым активы Akzo Nobel передавались в управление акционерному обществу «Развитие Строительных Активов»...<a href=\"https://www.finam.ru/publications/item/putin-vyvel-iz-vremennogo-upravleniya-rossiyskie-aktivy-proizvoditelya-krasok-akzo-nobel-20261216-1644/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/putin-vyvel-iz-vremennogo-upravleniya-rossiyskie-aktivy-proizvoditelya-krasok-akzo-nobel-20261216-1644/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T13:44:54+00:00"
+        },
+        {
+          "title": "Путин продлил на 2 года право компаний принимать решения без учета голосов акционеров из недружественных стран",
+          "description": "Порядок распространяется на российские компании из сферы энергетики, машиностроения и торговли...<a href=\"https://www.finam.ru/publications/item/putin-prodlil-na-2-goda-pravo-kompaniy-prinimat-resheniya-bez-ucheta-golosov-aktsionerov-iz-nedruzhestvennykh-stran-20261216-1556/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/putin-prodlil-na-2-goda-pravo-kompaniy-prinimat-resheniya-bez-ucheta-golosov-aktsionerov-iz-nedruzhestvennykh-stran-20261216-1556/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T12:50:37+00:00"
+        },
+        {
+          "title": "Путин продлил на год срок продажи невостребованной доли иностранцев в проекте «Сахалин-1»",
+          "description": "Срок продлен до 1 января 2028 года...<a href=\"https://www.finam.ru/publications/item/putin-prodlil-na-god-srok-prodazhi-nevostrebovannoy-doli-inostrantsev-v-proekte-sakhalin-1-20261216-1523/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/putin-prodlil-na-god-srok-prodazhi-nevostrebovannoy-doli-inostrantsev-v-proekte-sakhalin-1-20261216-1523/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T12:23:37+00:00"
+        },
+        {
+          "title": "Расширение портовой инфраструктуры России для поставок топлива планируется к началу 2027 года",
+          "description": "Расширение портовой инфраструктуры и перевалочных мощностей позволит обеспечить стабильность внутреннего топливного рынка...<a href=\"https://www.finam.ru/publications/item/rasshirenie-portovoy-infrastruktury-rossii-dlya-postavok-topliva-planiruetsya-k-nachalu-2027-goda-20261216-1512/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rasshirenie-portovoy-infrastruktury-rossii-dlya-postavok-topliva-planiruetsya-k-nachalu-2027-goda-20261216-1512/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T12:12:09+00:00"
+        },
+        {
+          "title": "Инфляционные ожидания россиян выросли в декабре до 13,8%",
+          "description": "В ноябре показатель составлял 13,5%...<a href=\"https://www.finam.ru/publications/item/inflyatsionnye-ozhidaniya-rossiyan-vyrosli-v-dekabre-do-138-20261216-1501/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/inflyatsionnye-ozhidaniya-rossiyan-vyrosli-v-dekabre-do-138-20261216-1501/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T12:01:31+00:00"
+        },
+        {
+          "title": "«Газпром» досрочно выполнит поручение Путина по газификации 1,6 млн домов в России",
+          "description": "Компания достигнет этой цели в 2027 году вместо ранее порученного 2030 года...<a href=\"https://www.finam.ru/publications/item/gazprom-dosrochno-vypolnit-poruchenie-putina-po-gazifikatsii-16-mln-domov-v-rossii-20261216-1329/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/gazprom-dosrochno-vypolnit-poruchenie-putina-po-gazifikatsii-16-mln-domov-v-rossii-20261216-1329/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T10:22:55+00:00"
+        },
+        {
+          "title": "Рост на рынке остается осторожным",
+          "description": "Рынок удерживается в плюсе, но без эйфории...<a href=\"https://www.finam.ru/publications/item/rost-na-rynke-ostaetsya-ostorozhnym-20261216-1322/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rost-na-rynke-ostaetsya-ostorozhnym-20261216-1322/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T10:22:13+00:00"
+        },
+        {
+          "title": "Инвесторы в лице АВО призвали ЦБ оценить необходимость оферты миноритариям «Магнита»",
+          "description": "Какие пакеты следует учитывать вместе и был ли превышен установленный законом порог еще до сделки или будет превышен при ее исполнении...<a href=\"https://www.finam.ru/publications/item/investory-v-litse-avo-prizvali-tsb-otsenit-neobkhodimost-oferty-minoritariyam-magnita-20261216-1322/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/investory-v-litse-avo-prizvali-tsb-otsenit-neobkhodimost-oferty-minoritariyam-magnita-20261216-1322/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T10:22:37+00:00"
+        },
+        {
+          "title": "Ценовые ожидания бизнеса в России выросли в декабре",
+          "description": "Ожидания предприятий составили 20,2 пункта...<a href=\"https://www.finam.ru/publications/item/tsenovye-ozhidaniya-biznesa-v-rossii-vyrosli-v-dekabre-20261216-1248/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/tsenovye-ozhidaniya-biznesa-v-rossii-vyrosli-v-dekabre-20261216-1248/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T09:48:20+00:00"
+        },
+        {
+          "title": "Винченцо Трани вернулся на пост председателя совета директоров «Делимобиля»",
+          "description": "Леонид Марков стал генеральным директором «Делимобиля»...<a href=\"https://www.finam.ru/publications/item/vinchentso-trani-vernulsya-na-post-predsedatelya-soveta-direktorov-delimobilya-20261216-1003/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/vinchentso-trani-vernulsya-na-post-predsedatelya-soveta-direktorov-delimobilya-20261216-1003/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T06:14:23+00:00"
+        },
+        {
+          "title": "«Авито» и «Дом.РФ» готовят пилот эскроу-сервиса для частного домостроения в Московской области",
+          "description": "Данная платформа сведет заказчика, застройщика, банк и технадзор в один контур...<a href=\"https://www.finam.ru/publications/item/avito-i-domrf-gotovyat-pilot-eskrou-servisa-dlya-chastnogo-domostroeniya-v-moskovskoy-oblasti-20261216-0958/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/avito-i-domrf-gotovyat-pilot-eskrou-servisa-dlya-chastnogo-domostroeniya-v-moskovskoy-oblasti-20261216-0958/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T06:58:44+00:00"
+        },
+        {
+          "title": "Россия вышла на полное импортозамещение основных лекарственных препаратов",
+          "description": "Мишустин отметил успехи фармацевтической отрасли России...<a href=\"https://www.finam.ru/publications/item/rossiya-vyshla-na-polnoe-importozameshchenie-osnovnykh-lekarstvennykh-preparatov-20261216-0945/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rossiya-vyshla-na-polnoe-importozameshchenie-osnovnykh-lekarstvennykh-preparatov-20261216-0945/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T06:35:24+00:00"
+        },
+        {
+          "title": "Выручка «Банка «Санкт-Петербург» по РСБУ за 11 месяцев снизилась на 8,4%",
+          "description": "Чистая прибыль упала на 19,7%...<a href=\"https://www.finam.ru/publications/item/vyruchka-banka-sankt-peterburg-po-rsbu-za-11-mesyatsev-snizilas-na-84-20261216-0933/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/vyruchka-banka-sankt-peterburg-po-rsbu-za-11-mesyatsev-snizilas-na-84-20261216-0933/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T06:29:01+00:00"
+        },
+        {
+          "title": "Минцифры предложило продолжить программу IT-ипотеки в регионах",
+          "description": "Шадаев предложил финансировать ее из региональных бюджетов...<a href=\"https://www.finam.ru/publications/item/mintsifry-predlozhilo-prodolzhit-programmu-it-ipoteki-v-regionakh-20261216-0924/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/mintsifry-predlozhilo-prodolzhit-programmu-it-ipoteki-v-regionakh-20261216-0924/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T06:18:49+00:00"
+        },
+        {
+          "title": "На российском рынке акций наблюдается коррекция после просадки",
+          "description": "Индексы растут на 0,6%...<a href=\"https://www.finam.ru/publications/item/na-rossiyskom-rynke-aktsiy-nablyudaetsya-korrektsiya-posle-prosadki-20261216-0923/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/na-rossiyskom-rynke-aktsiy-nablyudaetsya-korrektsiya-posle-prosadki-20261216-0923/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T06:23:23+00:00"
+        },
+        {
+          "title": "Путин не будет оглашать послание Федеральному собранию до конца 2026 года",
+          "description": "До конца года президент России встретится с представителями бизнеса...<a href=\"https://www.finam.ru/publications/item/putin-ne-budet-oglashat-poslanie-federalnomu-sobraniyu-do-kontsa-2026-goda-20261216-0918/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/putin-ne-budet-oglashat-poslanie-federalnomu-sobraniyu-do-kontsa-2026-goda-20261216-0918/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T06:15:12+00:00"
+        },
+        {
+          "title": "Акционеры «Фикс Прайса» проголосуют по дивидендам – основные события 16 декабря",
+          "description": "Также пройдут заседания советов директоров «Газпрома», «Норникеля» и «Совкомфлота»...<a href=\"https://www.finam.ru/publications/item/aktsionery-fiks-praysa-progolosuyut-po-dividendam-osnovnye-sobytiya-16-dekabrya-20261216-0900/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/aktsionery-fiks-praysa-progolosuyut-po-dividendam-osnovnye-sobytiya-16-dekabrya-20261216-0900/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T15:10:02+00:00"
+        },
+        {
+          "title": "Российский рынок утром растет, акции ЛСР повышаются на 3%",
+          "description": "Участники рынка ждут выхода данных по инфляции, которые станут последним значимым ориентиром перед заседанием ЦБ в пятницу...<a href=\"https://www.finam.ru/publications/item/rossiyskiy-rynok-utrom-rastet-aktsii-lsr-povyshayutsya-na-3-20261216-0815/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rossiyskiy-rynok-utrom-rastet-aktsii-lsr-povyshayutsya-na-3-20261216-0815/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T04:55:32+00:00"
+        },
+        {
+          "title": "Лавров подтвердил, что США отказались от танкеров с российским топливом",
+          "description": "По его словам, это произошло из-за закона времен Байдена...<a href=\"https://www.finam.ru/publications/item/lavrov-podtverdil-chto-ssha-otkazalis-ot-tankerov-s-rossiyskim-toplivom-20261215-2233/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/lavrov-podtverdil-chto-ssha-otkazalis-ot-tankerov-s-rossiyskim-toplivom-20261215-2233/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T19:33:45+00:00"
+        },
+        {
+          "title": "Дефицит бюджета по итогам 2026 года ожидается на уровне 2,7% ВВП",
+          "description": "Об этом Мишустин сообщил Путину...<a href=\"https://www.finam.ru/publications/item/defitsit-byudzheta-po-itogam-2026-goda-ozhidaetsya-na-urovne-27-vvp-20261215-2230/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/defitsit-byudzheta-po-itogam-2026-goda-ozhidaetsya-na-urovne-27-vvp-20261215-2230/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T19:30:10+00:00"
+        },
+        {
+          "title": "Рынок растерял оптимизм",
+          "description": "Перед заседанием ЦБ РФ индексы падают, а инвесторы фиксируют прибыль...<a href=\"https://www.finam.ru/publications/item/rynok-rasteryal-optimizm-20261215-2111/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rynok-rasteryal-optimizm-20261215-2111/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T18:11:51+00:00"
+        },
+        {
+          "title": "\"Сегежу\" переведут из первого уровня листинга во второй",
+          "description": "Решение Мосбиржи вступит в силу 17 декабря...<a href=\"https://www.finam.ru/publications/item/segezhu-perevedut-iz-pervogo-urovnya-listinga-vo-vtoroy-20261215-2023/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/segezhu-perevedut-iz-pervogo-urovnya-listinga-vo-vtoroy-20261215-2023/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T17:23:03+00:00"
+        },
+        {
+          "title": "ЛСР совершает последний рывок",
+          "description": "Акции растут на ожиданиях делистинга...<a href=\"https://www.finam.ru/publications/item/lsr-sovershaet-posledniy-ryvok-20261215-1905/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/lsr-sovershaet-posledniy-ryvok-20261215-1905/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T16:05:45+00:00"
+        },
+        {
+          "title": "По данным Росавиации, пассажиропоток российских авиакомпаний составил за январь-октябрь почти 88 млн человек",
+          "description": "Российские аэропорты в январе – октябре обслужили 175,63 млн пассажиров...<a href=\"https://www.finam.ru/publications/item/po-dannym-rosaviatsii-passazhiropotok-rossiyskikh-aviakompaniy-sostavil-za-yanvar-oktyabr-pochti-88-mln-chelovek-20261215-1757/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/po-dannym-rosaviatsii-passazhiropotok-rossiyskikh-aviakompaniy-sostavil-za-yanvar-oktyabr-pochti-88-mln-chelovek-20261215-1757/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T14:57:29+00:00"
+        },
+        {
+          "title": "МГКЛ допустила дефолт по выплате 22-го купонного дохода по облигациям серии 001Р-07",
+          "description": "Компания не выплатила 24,66 млн рублей...<a href=\"https://www.finam.ru/publications/item/mgkl-dopustila-defolt-po-vyplate-22-go-kuponnogo-dokhoda-po-obligatsiyam-serii-001r-07-20261215-1749/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/mgkl-dopustila-defolt-po-vyplate-22-go-kuponnogo-dokhoda-po-obligatsiyam-serii-001r-07-20261215-1749/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T14:49:21+00:00"
+        },
+        {
+          "title": "ЦБ понизил официальный курс доллара на 16 декабря до 83,3603 рубля",
+          "description": "Курс евро снижен до 89,6457 рубля...<a href=\"https://www.finam.ru/publications/item/tsb-ponizil-ofitsialnyy-kurs-dollara-na-16-dekabrya-do-833603-rublya-20261215-1724/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/tsb-ponizil-ofitsialnyy-kurs-dollara-na-16-dekabrya-do-833603-rublya-20261215-1724/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T14:24:36+00:00"
+        },
+        {
+          "title": "«Северсталь» вложила 14 млрд рублей в модернизацию выпуска трубного проката в Колпино",
+          "description": "В компании ожидают, что это позволит довести объем выпуска толстого листа с учетом сортамента и загрузки на уровень свыше 1 млн тонн в год...<a href=\"https://www.finam.ru/publications/item/severstal-vlozhila-14-mlrd-rubley-v-modernizatsiyu-vypuska-trubnogo-prokata-v-kolpino-20261215-1650/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/severstal-vlozhila-14-mlrd-rubley-v-modernizatsiyu-vypuska-trubnogo-prokata-v-kolpino-20261215-1650/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T13:50:52+00:00"
+        },
+        {
+          "title": "Профицит счета текущих операций России в январе-октябре вырос на 26,3%",
+          "description": "Показатель составил $42,2 млрд...<a href=\"https://www.finam.ru/publications/item/profitsit-scheta-tekushchikh-operatsiy-rossii-v-yanvare-oktyabre-vyros-na-263-20261215-1640/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/profitsit-scheta-tekushchikh-operatsiy-rossii-v-yanvare-oktyabre-vyros-na-263-20261215-1640/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T13:40:16+00:00"
+        },
+        {
+          "title": "НКР снизило кредитный рейтинг «Каршеринг Руссия» до BBB-.ru",
+          "description": "Прогноз по кредитному рейтингу изменен со стабильного на неопределенный...<a href=\"https://www.finam.ru/publications/item/nkr-snizilo-kreditnyy-reyting-karshering-russiya-do-bbb-ru-20261215-1549/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/nkr-snizilo-kreditnyy-reyting-karshering-russiya-do-bbb-ru-20261215-1549/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T12:42:59+00:00"
+        },
+        {
+          "title": "Российский авторынок не ждет роста в следующем году",
+          "description": "\"АвтоВАЗ\" прогнозирует сохранение продаж на уровне 1,4-1,5 млн автомобилей...<a href=\"https://www.finam.ru/publications/item/rossiyskiy-avtorynok-ne-zhdet-rosta-v-sleduyushchem-godu-20261215-1521/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rossiyskiy-avtorynok-ne-zhdet-rosta-v-sleduyushchem-godu-20261215-1521/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T12:21:23+00:00"
+        },
+        {
+          "title": "Bloomberg сообщил о возобновлении поставок российской нефти в Сирию",
+          "description": "По данным Bloomberg, с середины ноября к сирийскому порту Банияс прибыли три танкера с российской нефтью...<a href=\"https://www.finam.ru/publications/item/bloomberg-soobshchil-o-vozobnovlenii-postavok-rossiyskoy-nefti-v-siriyu-20261215-1522/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/bloomberg-soobshchil-o-vozobnovlenii-postavok-rossiyskoy-nefti-v-siriyu-20261215-1522/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T12:13:32+00:00"
+        },
+        {
+          "title": "Шансы на уход индекса МосБиржи ниже 2200 пунктов растут",
+          "description": "Текущий новостной фон предупреждает, что позитивные ожидания от саммита G20, скорее всего, не оправдаются...<a href=\"https://www.finam.ru/publications/item/shansy-na-ukhod-indeksa-mosbirzhi-nizhe-2200-punktov-rastut-20261215-1319/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/shansy-na-ukhod-indeksa-mosbirzhi-nizhe-2200-punktov-rastut-20261215-1319/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T10:19:45+00:00"
+        },
+        {
+          "title": "«Сбер» увеличил выдачи рыночной ипотеки в ноябре на 33%",
+          "description": "В ноябре объем выдач по рыночным программам в «Сбере» составил 99 млрд рублей...<a href=\"https://www.finam.ru/publications/item/sber-uvelichil-vydachi-rynochnoy-ipoteki-v-noyabre-na-33-20261215-1310/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/sber-uvelichil-vydachi-rynochnoy-ipoteki-v-noyabre-na-33-20261215-1310/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T09:55:42+00:00"
+        },
+        {
+          "title": "«Газпром нефть» начала разработку нового месторождения в Томской области",
+          "description": "В настоящий момент на месторождении создана энергетическая и транспортная инфраструктура...<a href=\"https://www.finam.ru/publications/item/gazprom-neft-nachala-razrabotku-novogo-mestorozhdeniya-v-tomskoy-oblasti-20261215-1225/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/gazprom-neft-nachala-razrabotku-novogo-mestorozhdeniya-v-tomskoy-oblasti-20261215-1225/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T09:21:27+00:00"
+        },
+        {
+          "title": "Мосбиржа изменяет даты экспирации фьючерсов на индекс RGBI",
+          "description": "Экспирация фьючерсов на RGBI, начиная с серии с исполнением в марте 2027 года и всех последующих, будет проходить на один торговый день раньше...<a href=\"https://www.finam.ru/publications/item/mosbirzha-izmenyaet-daty-ekspiratsii-fyuchersov-na-indeks-rgbi-20261215-1128/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/mosbirzha-izmenyaet-daty-ekspiratsii-fyuchersov-na-indeks-rgbi-20261215-1128/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T08:22:44+00:00"
+        },
+        {
+          "title": "«Т-Технологии» утвердили программу buyback на 2027 год в объеме до 5% акций",
+          "description": "Программа приобретения акций не влияет на регулярные дивидендные выплаты группы...<a href=\"https://www.finam.ru/publications/item/t-tekhnologii-utverdili-programmu-buyback-na-2027-god-v-obeme-do-5-aktsiy-20261215-1014/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/t-tekhnologii-utverdili-programmu-buyback-na-2027-god-v-obeme-do-5-aktsiy-20261215-1014/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T07:07:33+00:00"
+        },
+        {
+          "title": "«Альфа-банк» выделит «Самолету» допфинансирование в 9,1 млрд рублей на достройку проектов",
+          "description": "Банк заинтересован в том, чтобы девелопер своевремено выполнил обязательства перед дольщиками...<a href=\"https://www.finam.ru/publications/item/alfa-bank-vydelit-samoletu-dopfinansirovanie-v-91-mlrd-rubley-na-dostroyku-proektov-20261215-1006/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/alfa-bank-vydelit-samoletu-dopfinansirovanie-v-91-mlrd-rubley-na-dostroyku-proektov-20261215-1006/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T06:58:58+00:00"
+        },
+        {
+          "title": "Россия намерена вернуться к рыночным механизмам регулирования топливного рынка",
+          "description": "Власти планируют сохранить инструменты, которые позволяют быстро реагировать на дисбалансы спроса и предложения...<a href=\"https://www.finam.ru/publications/item/rossiya-namerena-vernutsya-k-rynochnym-mekhanizmam-regulirovaniya-toplivnogo-rynka-20261215-0948/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rossiya-namerena-vernutsya-k-rynochnym-mekhanizmam-regulirovaniya-toplivnogo-rynka-20261215-0948/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T06:45:22+00:00"
+        },
+        {
+          "title": "Новак допустил рост экономики России в 2026 году сильнее прогнозов",
+          "description": "Официальный прогноз составляет 0,6%...<a href=\"https://www.finam.ru/publications/item/novak-dopustil-rost-ekonomiki-rossii-v-2026-godu-silnee-prognozov-20261215-0945/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/novak-dopustil-rost-ekonomiki-rossii-v-2026-godu-silnee-prognozov-20261215-0945/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T06:40:15+00:00"
+        },
+        {
+          "title": "«АвтоВАЗ» рассчитывает увеличить объем производства на 10% по итогам 2026 года",
+          "description": "Глава концерна Соколов заявил о безубыточности «АвтоВАЗа» в последние 4 года...<a href=\"https://www.finam.ru/publications/item/avtovaz-rasschityvaet-uvelichit-obem-proizvodstva-na-10-po-itogam-2026-goda-20261215-0939/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/avtovaz-rasschityvaet-uvelichit-obem-proizvodstva-na-10-po-itogam-2026-goda-20261215-0939/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T06:36:24+00:00"
+        },
+        {
+          "title": "Власти России ввели временный запрет на экспорт сжиженных углеводородных газов непроизводителями",
+          "description": "Ограничение будет действовать до 30 апреля 2027 года включительно...<a href=\"https://www.finam.ru/publications/item/vlasti-rossii-vveli-vremennyy-zapret-na-eksport-szhizhennykh-uglevodorodnykh-gazov-neproizvoditelyami-20261215-0927/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/vlasti-rossii-vveli-vremennyy-zapret-na-eksport-szhizhennykh-uglevodorodnykh-gazov-neproizvoditelyami-20261215-0927/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T06:25:24+00:00"
+        },
+        {
+          "title": "Индекс МосБиржи откатился в район 2210 пунктов, рубль слегка слабеет",
+          "description": "Вчерашние лидеры рынка акции «Магнита» и «ВК» находятся в аутсайдерах на старте основной сессии вторника...<a href=\"https://www.finam.ru/publications/item/indeks-mosbirzhi-otkatilsya-v-rayon-2210-punktov-rubl-slegka-slabeet-20261215-0915/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/indeks-mosbirzhi-otkatilsya-v-rayon-2210-punktov-rubl-slegka-slabeet-20261215-0915/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T06:07:33+00:00"
+        },
+        {
+          "title": "Дивгэп в акциях «ИНАРКТИКА», инвестпрограмма «Газпром нефти»  на 2027 год – основные события 15 декабря",
+          "description": "Совет директоров «РуссНефти» 15 декабря обсудит бизнес-план на 2027 год...<a href=\"https://www.finam.ru/publications/item/divgep-v-aktsiyakh-inarktika-investprogramma-gazprom-nefti-na-2027-god-osnovnye-sobytiya-15-dekabrya-20261215-0900/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/divgep-v-aktsiyakh-inarktika-investprogramma-gazprom-nefti-na-2027-god-osnovnye-sobytiya-15-dekabrya-20261215-0900/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T15:05:44+00:00"
+        },
+        {
+          "title": "Российский рынок утром теряет 1%, акции «ВК» корректируются вниз",
+          "description": "В лидерах роста пребывают бумаги ЛСР, несмотря на приближающееся ВОСА по вопросу делистинга...<a href=\"https://www.finam.ru/publications/item/rossiyskiy-rynok-utrom-teryaet-1-aktsii-vk-korrektiruyutsya-vniz-20261215-0815/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rossiyskiy-rynok-utrom-teryaet-1-aktsii-vk-korrektiruyutsya-vniz-20261215-0815/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-15T05:00:31+00:00"
+        },
+        {
+          "title": "Достижение цели по инфляции в России в 2027 году потребует средней ставки 14,5%, оценили в «Сбере»",
+          "description": "Эффекты базы замедлят инфляцию, но не вернут ее к цели на уровне 4%...<a href=\"https://www.finam.ru/publications/item/dostizhenie-tseli-po-inflyatsii-v-rossii-v-2027-potrebuet-sredney-stavki-145-otsenili-v-sbere-20261214-2150/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/dostizhenie-tseli-po-inflyatsii-v-rossii-v-2027-potrebuet-sredney-stavki-145-otsenili-v-sbere-20261214-2150/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T18:50:13+00:00"
+        },
+        {
+          "title": "«Сбер» прогнозирует начало снижения ставки ЦБ в апреле, к концу 2027 года ждет 12,5%",
+          "description": "Центр макроэкономических исследований «Сбербанка» ожидает сохранения ставки 18 декабря, 12 февраля и 19 марта...<a href=\"https://www.finam.ru/publications/item/sber-prognoziruet-nachalo-snizheniya-stavki-tsb-v-aprele-k-kontsu-2027-goda-zhdet-125-20261214-2114/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/sber-prognoziruet-nachalo-snizheniya-stavki-tsb-v-aprele-k-kontsu-2027-goda-zhdet-125-20261214-2114/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T18:14:51+00:00"
+        },
+        {
+          "title": "Оксана Буторина назначена заместителем министра финансов России",
+          "description": "Ранее Буторина возглавляла департамент проектного финансирования и инвестиционной политики министерства...<a href=\"https://www.finam.ru/publications/item/oksana-butorina-naznachena-zamestitelem-ministra-finansov-rossii-20261214-2102/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/oksana-butorina-naznachena-zamestitelem-ministra-finansov-rossii-20261214-2102/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T18:02:52+00:00"
+        },
+        {
+          "title": "Путин заявил о необходимости двигаться к мирному разрешению кризисов и конфликтов",
+          "description": "Россия готова к работе по урегулированию с Украиной, США и Европой...<a href=\"https://www.finam.ru/publications/item/putin-zayavil-o-neobkhodimosti-dvigatsya-k-mirnomu-razresheniyu-krizisov-i-konfliktov-20261214-2054/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/putin-zayavil-o-neobkhodimosti-dvigatsya-k-mirnomu-razresheniyu-krizisov-i-konfliktov-20261214-2054/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T17:54:51+00:00"
+        },
+        {
+          "title": "Россия вошла в число наиболее устойчивых экономик мира, заявил Путин",
+          "description": "По сравнению с 2022 годом российская экономика выросла на 11,4%...<a href=\"https://www.finam.ru/publications/item/rossiya-voshla-v-chislo-naibolee-ustoychivykh-ekonomik-mira-zayavil-putin-20261214-2047/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rossiya-voshla-v-chislo-naibolee-ustoychivykh-ekonomik-mira-zayavil-putin-20261214-2047/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T17:47:38+00:00"
+        },
+        {
+          "title": "Путин заявил, что мир стоит перед фундаментальным выбором между хаосом и упорядоченным развитием",
+          "description": "Глобальная экономическая архитектура меняется под воздействием сразу нескольких основополагающих трендов...<a href=\"https://www.finam.ru/publications/item/putin-zayavil-chto-mir-stoit-pered-fundamentalnym-vyborom-mezhdu-khaosom-i-uporyadochennym-razvitiem-20261214-2044/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/putin-zayavil-chto-mir-stoit-pered-fundamentalnym-vyborom-mezhdu-khaosom-i-uporyadochennym-razvitiem-20261214-2044/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T17:44:45+00:00"
+        },
+        {
+          "title": "От провала к росту",
+          "description": "Рынок растет в ожиданиях рождественского перемирия...<a href=\"https://www.finam.ru/publications/item/ot-provala-k-rostu-20261214-2043/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/ot-provala-k-rostu-20261214-2043/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T17:35:32+00:00"
+        },
+        {
+          "title": "Правительство России утвердило бюджетный прогноз до 2042 года",
+          "description": "В базовом варианте ожидается рост доходов федерального бюджета в реальном выражении начиная с 2027 года в среднем на 2,1% в год...<a href=\"https://www.finam.ru/publications/item/pravitelstvo-rossii-utverdilo-byudzhetnyy-prognoz-do-2042-goda-20261214-2004/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/pravitelstvo-rossii-utverdilo-byudzhetnyy-prognoz-do-2042-goda-20261214-2004/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T17:04:54+00:00"
+        },
+        {
+          "title": "Рынок уверенно вырос, акции «Магнита» подскочили на 10% на фоне продажи «Магнит Альянс»",
+          "description": "Индекс МосБиржи вечером прибавляет 1,7%...<a href=\"https://www.finam.ru/publications/item/rynok-uverenno-vyros-aktsii-magnita-podskochili-na-10-na-fone-prodazhi-magnit-alyans-20261214-1951/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rynok-uverenno-vyros-aktsii-magnita-podskochili-na-10-na-fone-prodazhi-magnit-alyans-20261214-1951/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T16:51:24+00:00"
+        },
+        {
+          "title": "«Магнит» продаст компанию «Магнит Альянс», которая владеет 29,7% его акций",
+          "description": "Покупателем выступит АО «Статус капитал», он уплачивает «Магниту» около 47,7 млрд рублей до закрытия сделки и отсроченный платеж в размере около 32,2 млрд рублей...<a href=\"https://www.finam.ru/publications/item/magnit-prodast-kompaniyu-magnit-alyans-kotoraya-vladeet-297-ego-aktsiy-20261214-1937/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/magnit-prodast-kompaniyu-magnit-alyans-kotoraya-vladeet-297-ego-aktsiy-20261214-1937/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T16:37:34+00:00"
+        },
+        {
+          "title": "США разрешили до 18 июня-2027 ряд операций с российской гражданской атомной энергетикой",
+          "description": "Разрешены операции, в которых принимает участие Банк России, НКЦ, ВЭБ.РФ, «Сбер», ВТБ или один из ряда других банков...<a href=\"https://www.finam.ru/publications/item/ssha-razreshili-do-18-iyunya-2027-ryad-operatsiy-s-rossiyskoy-grazhdanskoy-atomnoy-energetikoy-20261214-1920/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/ssha-razreshili-do-18-iyunya-2027-ryad-operatsiy-s-rossiyskoy-grazhdanskoy-atomnoy-energetikoy-20261214-1920/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T16:20:56+00:00"
+        },
+        {
+          "title": "США разрешили до 18 июня 2027 года некоторые операции, связанные с проектом «Сахалин-2»",
+          "description": "Разрешена, в том числе, морская транспортировка нефти в Японию...<a href=\"https://www.finam.ru/publications/item/ssha-razreshili-do-18-iyunya--2027-nekotorye-operatsii-svyazannye-s-proektom-sakhalin-2-20261214-1916/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/ssha-razreshili-do-18-iyunya--2027-nekotorye-operatsii-svyazannye-s-proektom-sakhalin-2-20261214-1916/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T16:16:20+00:00"
+        },
+        {
+          "title": "ЦБ повысил официальный курс доллара на 15 декабря до 83,4818 рубля",
+          "description": "Курс евро увеличен до 90,3273 рубля...<a href=\"https://www.finam.ru/publications/item/tsb-povysil-ofitsialnyy-kurs-dollara-na-15-dekabrya-do-834818-rublya-20261214-1739/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/tsb-povysil-ofitsialnyy-kurs-dollara-na-15-dekabrya-do-834818-rublya-20261214-1739/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T14:37:33+00:00"
+        },
+        {
+          "title": "МГКЛ не исполнила обязательства по выплате 12-го купона облигаций серии 001PS-01",
+          "description": "Компания должна была перечислить 19,73 млн рублей купонного дохода по этому выпуску...<a href=\"https://www.finam.ru/publications/item/mgkl-ne-ispolnila-obyazatelstva-po-vyplate-12-go-kupona-obligatsiy-serii-001ps-01-20261214-1651/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/mgkl-ne-ispolnila-obyazatelstva-po-vyplate-12-go-kupona-obligatsiy-serii-001ps-01-20261214-1651/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T13:51:02+00:00"
+        },
+        {
+          "title": "КЛВЗ «Кристалл» зафиксировал техдефолт по биржевым облигациям серии 001P-04",
+          "description": "Компания должна была перечислить 14,65 млн рублей купонного дохода по этому выпуску...<a href=\"https://www.finam.ru/publications/item/klvz-kristall-zafiksiroval-tekhdefolt-po-birzhevym-obligatsiyam-serii-001p-04-20261214-1644/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/klvz-kristall-zafiksiroval-tekhdefolt-po-birzhevym-obligatsiyam-serii-001p-04-20261214-1644/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T13:44:17+00:00"
+        },
+        {
+          "title": "По оценке ОПЕК, добыча нефти в России в ноябре упала ниже 8,5 млн баррелей в день",
+          "description": "Снижение к предыдущему месяцу составило 218 тысяч баррелей в сутки...<a href=\"https://www.finam.ru/publications/item/po-otsenke-opek-dobycha-nefti-v-rossii-v-noyabre-upala-nizhe-85-mln-barreley-v-den-20261214-1640/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/po-otsenke-opek-dobycha-nefti-v-rossii-v-noyabre-upala-nizhe-85-mln-barreley-v-den-20261214-1640/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T13:40:21+00:00"
+        },
+        {
+          "title": "Мишустин поручил Новаку ежедневно отслеживать ситуацию с топливом в России",
+          "description": "Накануне президент России Владимир Путин обратил внимание на дефицит топлива...<a href=\"https://www.finam.ru/publications/item/mishustin-poruchil-novaku-ezhednevno-otslezhivat-situatsiyu-s-toplivom-v-rossii-20261214-1601/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/mishustin-poruchil-novaku-ezhednevno-otslezhivat-situatsiyu-s-toplivom-v-rossii-20261214-1601/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T12:56:59+00:00"
+        },
+        {
+          "title": "Совет директоров ТГК-1 установил цену допэмиссии в 0,01 рубля за акцию",
+          "description": "Допэмиссия пройдет в формате закрытой подписки...<a href=\"https://www.finam.ru/publications/item/sovet-direktorov-tgk-1-ustanovil-tsenu-dopemissii-v-001-rublya-za-aktsiyu-20261214-1507/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/sovet-direktorov-tgk-1-ustanovil-tsenu-dopemissii-v-001-rublya-za-aktsiyu-20261214-1507/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T12:02:47+00:00"
+        },
+        {
+          "title": "Акционеры В2В-РТС утвердили дивиденды в размере 9,8 рубля на акцию",
+          "description": "Всего на выплату дивидендов будет направлено 1,75 млрд рублей...<a href=\"https://www.finam.ru/publications/item/aktsionery-v2v-rts-utverdili-dividendy-v-razmere-98-rublya-na-aktsiyu-20261214-1505/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/aktsionery-v2v-rts-utverdili-dividendy-v-razmere-98-rublya-na-aktsiyu-20261214-1505/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T12:05:17+00:00"
+        },
+        {
+          "title": "«Яндекс» создал ИИ-инструмент для развития и восстановления речи",
+          "description": "Он предназначен для детей и взрослых, которые испытывают трудности со звукопроизношением...<a href=\"https://www.finam.ru/publications/item/yandeks-sozdal-ii-instrument-dlya-razvitiya-i-vosstanovleniya-rechi-20261214-1436/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/yandeks-sozdal-ii-instrument-dlya-razvitiya-i-vosstanovleniya-rechi-20261214-1436/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T11:36:36+00:00"
+        },
+        {
+          "title": "Главы МИД стран ЕС одобрили 22-й пакет санкций против России",
+          "description": "Ожидается, что официально санкции будут приняты позднее на этой неделе...<a href=\"https://www.finam.ru/publications/item/glavy-mid-stran-es-odobrili-22-y-paket-sanktsiy-protiv-rossii-20261214-1331/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/glavy-mid-stran-es-odobrili-22-y-paket-sanktsiy-protiv-rossii-20261214-1331/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T10:31:48+00:00"
+        },
+        {
+          "title": "\"Аэрофлот\" за 11 месяцев перевез 50,7 млн пассажиров",
+          "description": "Это на 1,2% меньше год к году...<a href=\"https://www.finam.ru/publications/item/aeroflot-za-11-mesyatsev-perevez-507-mln-passazhirov-20261214-1311/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/aeroflot-za-11-mesyatsev-perevez-507-mln-passazhirov-20261214-1311/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T10:11:59+00:00"
+        },
+        {
+          "title": "Ставка на паузе. Инвесторы ждут вердикта ЦБ",
+          "description": "Что решит регулятор? Пройдите наш опрос...<a href=\"https://www.finam.ru/publications/item/stavka-na-pauze-investory-zhdut-verdikta-tsb-20261214-1309/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/stavka-na-pauze-investory-zhdut-verdikta-tsb-20261214-1309/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T10:09:28+00:00"
+        },
+        {
+          "title": "Мосбиржа изучает возможность запуска аналога рынков прогнозов",
+          "description": "К концу 2027 года биржа может запустить на срочном рынке событийные контракты...<a href=\"https://www.finam.ru/publications/item/mosbirzha-izuchaet-vozmozhnost-zapuska-analoga-rynkov-prognozov-20261214-1256/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/mosbirzha-izuchaet-vozmozhnost-zapuska-analoga-rynkov-prognozov-20261214-1256/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T09:56:53+00:00"
+        },
+        {
+          "title": "Акционеры «Диасофта» получат промежуточные дивиденды в размере 16 рублей на акцию",
+          "description": "Закрытие дивидендного реестра - 22 декабря...<a href=\"https://www.finam.ru/publications/item/aktsionery-diasofta-poluchat-promezhutochnye-dividendy-v-razmere-16-rubley-na-aktsiyu-20261214-1251/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/aktsionery-diasofta-poluchat-promezhutochnye-dividendy-v-razmere-16-rubley-na-aktsiyu-20261214-1251/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T09:51:34+00:00"
+        },
+        {
+          "title": "Мосбиржа откажется от пауз в торгах в выходные после запуска второго торгового контура",
+          "description": "Его запуск запланирован на сентябрь 2027 года...<a href=\"https://www.finam.ru/publications/item/mosbirzha-otkazhetsya-ot-pauz-v-torgakh-v-vykhodnye-posle-zapuska-vtorogo-torgovogo-kontura-20261214-1001/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/mosbirzha-otkazhetsya-ot-pauz-v-torgakh-v-vykhodnye-posle-zapuska-vtorogo-torgovogo-kontura-20261214-1001/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T07:01:36+00:00"
+        },
+        {
+          "title": "Мосбиржа намерена в 2027 году дать возможность инвесторам забрать купленное на площадке золото",
+          "description": "Возможность получения физического золота повысит интерес к торгам драгметаллами...<a href=\"https://www.finam.ru/publications/item/mosbirzha-namerena-v-2027-godu-dat-vozmozhnost-investoram-zabrat-kuplennoe-na-ploshchadke-zoloto-20261214-0948/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/mosbirzha-namerena-v-2027-godu-dat-vozmozhnost-investoram-zabrat-kuplennoe-na-ploshchadke-zoloto-20261214-0948/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T06:48:11+00:00"
+        },
+        {
+          "title": "Акции VK в лидерах роста, бумаги «Т-Техно» в минусе после дивидендной отсечки",
+          "description": "К 09:20 мск индексы подрастают на 0,6%...<a href=\"https://www.finam.ru/publications/item/aktsii-vk-v-liderakh-rosta-bumagi-t-tekhno-v-minuse-posle-dividendnoy-otsechki-20261214-0928/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/aktsii-vk-v-liderakh-rosta-bumagi-t-tekhno-v-minuse-posle-dividendnoy-otsechki-20261214-0928/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T06:28:54+00:00"
+        },
+        {
+          "title": "За 11 месяцев 2026 года объем торгов на Мосбирже превысил 2 квадриллиона рублей",
+          "description": "Впервые в истории объем вложений в ценные бумаги превысил прирост депозитов...<a href=\"https://www.finam.ru/publications/item/za-11-mesyatsev-2026-goda-obem-torgov-na-mosbirzhe-prevysil-2-kvadrilliona-rubley-20261214-0909/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/za-11-mesyatsev-2026-goda-obem-torgov-na-mosbirzhe-prevysil-2-kvadrilliona-rubley-20261214-0909/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T06:09:35+00:00"
+        },
+        {
+          "title": "Закрытие дивидендного реестра «Т-Технологий», отчет «Аэрофлота» - основные события 14 декабря",
+          "description": "Акции «ИНАРКТИКА» последний день торгуются с дивидендами...<a href=\"https://www.finam.ru/publications/item/zakrytie-dividendnogo-reestra-t-tekhnologiy-osnovnye-sobytiya-14-dekabrya-20261214-0900/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/zakrytie-dividendnogo-reestra-t-tekhnologiy-osnovnye-sobytiya-14-dekabrya-20261214-0900/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-11T15:37:11+00:00"
+        },
+        {
+          "title": "Рынок России отскакивает вместе с нефтью",
+          "description": "Впрочем, этот отскок выглядит как техническая коррекция и закрытие коротких позиций...<a href=\"https://www.finam.ru/publications/item/rynok-rossii-otskakivaet-vmeste-s-neftyu-20261214-0819/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rynok-rossii-otskakivaet-vmeste-s-neftyu-20261214-0819/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-14T05:19:20+00:00"
+        },
+        {
+          "title": "Воскресная сессия завершилась на мажорной ноте во главе с ВУШ",
+          "description": "Индекс МосБиржи закрылся на уровне 2217,69 пункта...<a href=\"https://www.finam.ru/publications/item/voskresnaya-sessiya-zavershilas-na-mazhornoy-note-vo-glave-s-vush-20261213-1933/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/voskresnaya-sessiya-zavershilas-na-mazhornoy-note-vo-glave-s-vush-20261213-1933/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-13T16:33:39+00:00"
+        },
+        {
+          "title": "Акции «Россетей» дорожают в воскресную сессию, а бумаги ЛСР падают",
+          "description": "К текущему времени индексы повышаются на 0,54%...<a href=\"https://www.finam.ru/publications/item/aktsii-rossetey-dorozhayut-v-voskresnuyu-sessiyu-a-bumagi-lsr-padayut-20261213-1023/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/aktsii-rossetey-dorozhayut-v-voskresnuyu-sessiyu-a-bumagi-lsr-padayut-20261213-1023/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-13T07:23:18+00:00"
+        },
+        {
+          "title": "В схему территориального планирования России внесено расширение газопровода «Сила Сибири»",
+          "description": "Проектный объем транспортировки природного газа - до 44 млрд кубометров в год....<a href=\"https://www.finam.ru/publications/item/v-skhemu-territorialnogo-planirovaniya-rossii-vneseno-rasshirenie-gazoprovoda-sila-sibiri-20261213-0929/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/v-skhemu-territorialnogo-planirovaniya-rossii-vneseno-rasshirenie-gazoprovoda-sila-sibiri-20261213-0929/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-13T06:29:33+00:00"
+        },
+        {
+          "title": "Закрытие дивидендных реестров «ФосАгро» и «Займера» - основные события 13 декабря",
+          "description": "Дивиденды «ФосАгро» были одобрены в размере 309 рублей на акцию, «Займера» - 7,14 рубля на акцию...<a href=\"https://www.finam.ru/publications/item/zakrytie-dividendnykh-reestrov-fosagro-i-zaymera-osnovnye-sobytiya-13-dekabrya-20261213-0900/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/zakrytie-dividendnykh-reestrov-fosagro-i-zaymera-osnovnye-sobytiya-13-dekabrya-20261213-0900/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-11T15:31:16+00:00"
+        },
+        {
+          "title": "Повышение оптовых цен на газ в России с 1 июля 2027 года планируется на 10,4%",
+          "description": "Правительство выпустило постановление об индексации цен...<a href=\"https://www.finam.ru/publications/item/povyshenie-optovykh-tsen-na-gaz-v-rossii-s-1-iyulya-2027-goda-planiruetsya-na-104-20261212-2009/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/povyshenie-optovykh-tsen-na-gaz-v-rossii-s-1-iyulya-2027-goda-planiruetsya-na-104-20261212-2009/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-12T17:09:34+00:00"
+        },
+        {
+          "title": "Рынок по итогам субботы удержался в плюсе, акции ЛСР резко сменили динамику",
+          "description": "Акции ЛСР утром были в лидерах роста, а вечером, напротив, ушли в аутсайдеры, потеряв 1,99%...<a href=\"https://www.finam.ru/publications/item/rynok-po-itogam-subboty-uderzhalsya-v-plyuse-aktsii-lsr-rezko-smenili-dinamiku-20261212-1925/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rynok-po-itogam-subboty-uderzhalsya-v-plyuse-aktsii-lsr-rezko-smenili-dinamiku-20261212-1925/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-12T16:25:41+00:00"
+        },
+        {
+          "title": "Российские власти направили 31 млрд рублей на поддержку льготного кредитования аграриев",
+          "description": "Средства выделены из резервного фонда правительства...<a href=\"https://www.finam.ru/publications/item/rossiyskie-vlasti-napravili-31-mlrd-rubley-na-podderzhku-lgotnogo-kreditovaniya-agrariev-20261212-1407/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rossiyskie-vlasti-napravili-31-mlrd-rubley-na-podderzhku-lgotnogo-kreditovaniya-agrariev-20261212-1407/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-12T11:07:42+00:00"
+        },
+        {
+          "title": "Что будет с акциями, облигациями и рублем после 18 декабря",
+          "description": "В случае ужесточения прогноза ЦБ возможен негатив для акций...<a href=\"https://www.finam.ru/publications/item/chto-budet-s-aktsiyami-obligatsiyami-i-rublem-posle-18-dekabrya-20261212-1330/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/chto-budet-s-aktsiyami-obligatsiyami-i-rublem-posle-18-dekabrya-20261212-1330/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-10T15:10:27+00:00"
+        },
+        {
+          "title": "Проект ЦБ пояснил, как будет рассчитываться налог по вкладам в 2027 году",
+          "description": "Налог на доход, полученный на вкладах в 2027 году, будет начисляться в несколько этапов...<a href=\"https://www.finam.ru/publications/item/proekt-tsb-poyasnil-kak-budet-rasschityvatsya-nalog-po-vkladam-v-2027-godu-20261212-1047/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/proekt-tsb-poyasnil-kak-budet-rasschityvatsya-nalog-po-vkladam-v-2027-godu-20261212-1047/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-12T07:47:20+00:00"
+        },
+        {
+          "title": "Рынок в субботу в «зеленой зоне», акции «Т-Техно» теряют более 1% на дивотсечке",
+          "description": "Настроения на рынке несколько улучшились после телефонного разговора Путина и Трампа...<a href=\"https://www.finam.ru/publications/item/rynok-v-subbotu-v-zelenoy-zone-aktsii-t-tekhno-teryayut-bolee-1-na-divotsechke-20261212-1035/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rynok-v-subbotu-v-zelenoy-zone-aktsii-t-tekhno-teryayut-bolee-1-na-divotsechke-20261212-1035/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-12T07:35:53+00:00"
+        },
+        {
+          "title": "Послы стран ЕС согласовали 22-й пакет антироссийских санкций",
+          "description": "Пакет мер еще должен быть одобрен министрами иностранных дел ЕС на встрече в понедельник...<a href=\"https://www.finam.ru/publications/item/posly-stran-es-soglasovali-22-y-paket-antirossiyskikh-sanktsiy-20261211-2129/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/posly-stran-es-soglasovali-22-y-paket-antirossiyskikh-sanktsiy-20261211-2129/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-11T18:22:07+00:00"
+        },
+        {
+          "title": "Индекс МосБиржи отступил к 2200 пунктам на дешевеющей нефти и рисках распродажи бумаг BNY",
+          "description": "На динамику индекса также влияют геополитическая неопределенность, фактор пятницы и дивидендные отсечки...<a href=\"https://www.finam.ru/publications/item/indeks-mosbirzhi-otstupil-k-2200-punktam-na-desheveyushchey-nefti-i-riskakh-rasprodazhi-bumag-bny-20261211-2100/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/indeks-mosbirzhi-otstupil-k-2200-punktam-na-desheveyushchey-nefti-i-riskakh-rasprodazhi-bumag-bny-20261211-2100/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-11T17:21:53+00:00"
+        },
+        {
+          "title": "Рынок отскочил от минимумов дня на новости о двух перемириях в новогодние праздники",
+          "description": "Об этом стало известно по итогам телефонного разговора Владимира Путина и Дональда Трампа...<a href=\"https://www.finam.ru/publications/item/rynok-otskochil-ot-minimumov-dnya-na-novosti-o-peremirii-v-novogodnie-prazdniki-20261211-2031/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rynok-otskochil-ot-minimumov-dnya-na-novosti-o-peremirii-v-novogodnie-prazdniki-20261211-2031/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-11T17:28:33+00:00"
+        },
+        {
+          "title": "Неопределенность в геополитике, падающая нефть и дивотсечки не оставили «быкам» шансов",
+          "description": "Индекс МосБиржи ненадолго сдал отметку 2200 пунктов...<a href=\"https://www.finam.ru/publications/item/neopredelennost-v-geopolitike-padayushchaya-neft-i-divotsechki-ne-ostavili-bykam-shansov-20261211-1933/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/neopredelennost-v-geopolitike-padayushchaya-neft-i-divotsechki-ne-ostavili-bykam-shansov-20261211-1933/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-11T16:29:01+00:00"
+        },
+        {
+          "title": "ВВП России в 3 квартале вырос на 1% в годовом выражении, за 9 месяцев – на 0,8%",
+          "description": "Росстат подтвердил свою предварительную оценку...<a href=\"https://www.finam.ru/publications/item/vvp-rossii-v-3-kvartale-vyros-na-1-v-godovom-vyrazhenii-za-9-mesyatsev-na-08-20261211-1902/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/vvp-rossii-v-3-kvartale-vyros-na-1-v-godovom-vyrazhenii-za-9-mesyatsev-na-08-20261211-1902/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-11T16:02:48+00:00"
+        },
+        {
+          "title": "Индекс МосБиржи упал ниже 2200 пунктов впервые с 3 сентября",
+          "description": "Индикатор продолжает борьбу за этот уровень...<a href=\"https://www.finam.ru/publications/item/indeks-mosbirzhi-upal-nizhe-2200-punktov-vpervye-s-3-sentyabrya-20261211-1802/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/indeks-mosbirzhi-upal-nizhe-2200-punktov-vpervye-s-3-sentyabrya-20261211-1802/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-11T14:57:36+00:00"
+        },
+        {
+          "title": "ЦБ повысил официальный курс доллара на 12 декабря до 82,7937 рубля",
+          "description": "Курс евро снижен до 89,8726 рубля...<a href=\"https://www.finam.ru/publications/item/tsb-povysil-ofitsialnyy-kurs-dollara-na-12-dekabrya-do-827937-rublya-20261211-1734/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/tsb-povysil-ofitsialnyy-kurs-dollara-na-12-dekabrya-do-827937-rublya-20261211-1734/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-11T14:34:36+00:00"
+        },
+        {
+          "title": "Группа «Черкизово» завершила сделку по приобретению «Останкино»",
+          "description": "Сделка позволит значительно укрепить позиции «Черкизово» на рынке...<a href=\"https://www.finam.ru/publications/item/gruppa-cherkizovo-zavershila-sdelku-po-priobreteniyu-ostankino-20261211-1708/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/gruppa-cherkizovo-zavershila-sdelku-po-priobreteniyu-ostankino-20261211-1708/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-11T14:08:34+00:00"
+        },
+        {
+          "title": "Профицит внешней торговли России товарами снизился в октябре на 7%",
+          "description": "Показатель составил $10,396 млрд...<a href=\"https://www.finam.ru/publications/item/profitsit-vneshney-torgovli-rossii-tovarami-snizilsya-v-oktyabre-na-7-20261211-1703/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/profitsit-vneshney-torgovli-rossii-tovarami-snizilsya-v-oktyabre-na-7-20261211-1703/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-11T14:03:47+00:00"
+        }
+      ],
+      "count": 100
     },
     "smartlab": {
       "ok": false,
       "items": [],
       "count": 0,
-      "error": "Ожидает первого обновления GitHub Actions"
+      "error": "HTTP Error 404: Not Found",
+      "stale": false
     }
   }
 }

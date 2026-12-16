@@ -233,8 +233,7 @@ function tradingSessionAgeDays(dateString,todayString,calendar){
  for(let t=from+86400000;t<=to;t+=86400000){
   const day=new Date(t).toISOString().slice(0,10);
   if(calendar?.has(day)){if(calendar.get(day))sessions++}
-  else if(!calendar){const weekday=new Date(t).getUTCDay();if(weekday!==0&&weekday!==6)sessions++}
-  else return null;
+  else{const weekday=new Date(t).getUTCDay();if(weekday!==0&&weekday!==6)sessions++}
  }
  return sessions;
 }

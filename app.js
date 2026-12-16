@@ -328,6 +328,8 @@ async function scan(){
  const pool=ranked.slice(0,60).map(x=>({x,f:quoteFreshness(x)}));
  if(!pool.length){$('signalsBody').innerHTML='<div class="freshness-empty"><b>Не удалось сформировать выборку акций</b><p>MOEX не вернула список TQBR с доступными ценами. Проверьте соединение и повторите запрос.</p><button class="primary-btn" id="retryFreshScan">Повторить</button></div>';$('retryFreshScan').onclick=scan;if(runButton){runButton.disabled=false;runButton.textContent='↻ Обновить и сканировать'}return}
  const latestStamp=pool.map(z=>z.f?.time).filter(Boolean).sort().at(-1)||'—';
+ // Load MOEX's trading calendar before candle checks. Previously stockCalendar was referenced below but never declared, so every ticker was silently discarded by the per-ticker catch block.
+ const stockCalendar=await loadStockTradingCalendar(moscowDate());
  const started=Date.now();let processed=0,failed=0,staleHistory=0;
  const elapsed=()=>{const n=Math.floor((Date.now()-started)/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
  const status=()=>'<div class="scan-progress"><div class="scan-progress-head"><b>Анализ до 60 самых оборотных акций TQBR</b><strong>'+processed+' / '+pool.length+'</strong><span>'+elapsed()+'</span></div><div class="progress-track"><span style="width:'+Math.max(4,processed/pool.length*100)+'%;animation:none"></span></div><small>Весь список акций TQBR · топ-60 по обороту · '+failed+' ошибок · '+staleHistory+' устаревших историй исключено</small></div>';

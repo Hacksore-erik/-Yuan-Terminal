@@ -166,3 +166,62 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .index-main span{font-size:10px}
  .price-chart-svg .chart-axis-label{font-size:14px}
 }
+/* v15: rebuilt idea scanner and readable OHLC chart */
+.scanner-intro{align-items:center}
+.scanner-intro b{font-size:12px}
+.scanner-intro p{font-size:11px;max-width:760px}
+.signal-legend .signal{font-size:10px;padding:7px 9px}
+.ideas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:12px}
+.idea-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:13px 15px;border:1px solid #e4eaf2;border-radius:10px;background:#f8faff}
+.idea-summary b{font-size:12px;color:#2d3b50}
+.idea-summary span{font:10px 'DM Mono',monospace;color:#61728a}
+.idea-summary p{flex-basis:100%;margin:0;color:#7e8b9b;font-size:10px;line-height:1.55}
+.idea-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 5px 18px #17243808;cursor:pointer;transition:border-color .15s,transform .15s}
+.idea-card:hover{border-color:#b9c9ed;transform:translateY(-1px)}
+.idea-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.idea-card-head b{font-size:14px;color:#27364a}
+.idea-card-head small{display:block;margin-top:4px;color:#8390a1;font-size:10px}
+.idea-status{flex:none;padding:6px 9px;border-radius:6px;font-size:10px;font-weight:800}
+.idea-status.buy{background:#e8f6f0;color:#138b68}
+.idea-status.sell{background:#fff0f0;color:#c6535a}
+.idea-status.neutral{background:#f0f3f7;color:#718096}
+.idea-score-row{display:flex;align-items:center;gap:12px;margin:15px 0 12px}
+.idea-score{font:700 25px 'DM Mono',monospace;color:#26364b}
+.idea-score small{font-size:11px;color:#9aa5b2}
+.idea-score-copy{min-width:0;flex:1}
+.idea-score-copy b,.idea-score-copy small{display:block}
+.idea-score-copy b{font-size:10px;color:#4a5a70}
+.idea-score-copy small{font-size:9px;color:#929eac;margin-top:4px}
+.idea-score-track{width:76px;height:6px;flex:none;border-radius:9px;background:#edf1f5;overflow:hidden}
+.idea-score-track i{display:block;height:100%;border-radius:9px;background:#15956e}
+.idea-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.idea-metrics>div{min-width:0;padding:9px;background:#f8fafc;border-radius:7px}
+.idea-metrics small{display:block;color:#8794a5;font-size:8px;line-height:1.4}
+.idea-metrics b{display:block;margin-top:5px;color:#35465c;font:700 11px 'DM Mono',monospace;overflow-wrap:anywhere}
+.idea-reasons{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.idea-reason{padding:5px 7px;border-radius:5px;background:#f3f5f8;color:#738196;font-size:8px;line-height:1.35}
+.positive-reason{background:#edf7f2;color:#218363}
+.risk-reason{background:#fff4ed;color:#ad7040}
+.idea-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px;padding-top:11px;border-top:1px solid #edf0f4}
+.idea-levels>div{min-width:0}
+.idea-levels small,.idea-levels b{display:block}
+.idea-levels small{font-size:8px;color:#8794a5}
+.idea-levels b{margin-top:5px;font:700 11px 'DM Mono',monospace;color:#35465c;overflow-wrap:anywhere}
+.idea-card-foot{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:9px;border-top:1px solid #f0f2f5;color:#8b98a8;font-size:9px}
+.chart-area{overflow:hidden}
+.detail-chart{height:clamp(340px,34vw,500px)}
+.price-chart-svg.candle-chart-svg{display:block;width:100%;height:100%;max-width:100%;overflow:hidden}
+.candle-chart-svg .chart-axis-label{fill:#63738a;font:13px Manrope,-apple-system,sans-serif}
+.candle-chart-svg .chart-pane-label{fill:#8391a3;font:700 12px Manrope,-apple-system,sans-serif;letter-spacing:1px}
+.chart-legend{flex-wrap:wrap;justify-content:flex-start;gap:9px 18px;margin:8px 4px 2px 0;padding-left:8px;font-size:10px}
+.chart-legend b{margin-left:auto;font-size:13px}
+@media(max-width:1050px){.ideas-grid{grid-template-columns:1fr}}
+@media(max-width:620px){
+ .ideas-grid{grid-template-columns:1fr}
+ .idea-card{padding:12px}
+ .idea-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .idea-card-foot{font-size:8px}
+ .detail-chart{height:300px}
+ .candle-chart-svg .chart-axis-label{font-size:14px}
+ .chart-legend{gap:7px 11px}
+}

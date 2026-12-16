@@ -134,26 +134,51 @@ function setView(v){state.view=v;document.querySelectorAll('.nav-item').forEach(
 function sma(a,n){return a.length>=n?a.slice(-n).reduce((s,x)=>s+x,0)/n:null}
 function ema(a,n){if(a.length<n)return null;let k=2/(n+1),v=a.slice(0,n).reduce((s,x)=>s+x,0)/n;for(let i=n;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
 function rsi(a,n=14){if(a.length<n+1)return null;let gains=0,loss=0;for(let i=a.length-n;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)gains+=d;else loss-=d}if(!loss)return 100;let rs=(gains/n)/(loss/n);return 100-100/(1+rs)}
-function calcSignal(closes){let last=closes.at(-1),s20=sma(closes,20),s50=sma(closes,50),rv=rsi(closes),m=ema(closes,12)-ema(closes,26);let score=0;if(s20&&last>s20)score++;if(s50&&last>s50)score++;if(rv!==null&&rv>50&&rv<70)score++;if(m>0)score++;let status=score>=3?'buy':score<=1?'sell':'neutral';return{last,s20,s50,rsi:rv,macd:m,score,status}}
+
+function calcSignal(candles){
+ const rows=candles.filter(x=>Number.isFinite(Number(x.close))).map(x=>({open:Number(x.open),high:Number(x.high),low:Number(x.low),close:Number(x.close),volume:Number(x.volume)||0,begin:String(x.begin||'')}));
+ const closes=rows.map(x=>x.close),last=closes.at(-1),s20=sma(closes,20),s50=sma(closes,50),s50prev=closes.length>=60?sma(closes.slice(0,-10),50):null,rv=rsi(closes),m=ema(closes,12)-ema(closes,26);
+ const macdValues=[];for(let i=25;i<closes.length;i++)macdValues.push(ema(closes.slice(0,i+1),12)-ema(closes.slice(0,i+1),26));
+ const signalLine=ema(macdValues,9),volatility=atr(rows,14),atrPct=volatility&&last?volatility/last*100:null;
+ const avgVol=rows.slice(-21,-1).reduce((s,x)=>s+x.volume,0)/Math.max(1,rows.slice(-21,-1).length),volRatio=avgVol>0?rows.at(-1).volume/avgVol:null;
+ const rising50=s50!==null&&s50prev!==null&&s50>s50prev,macdHist=m!==null&&signalLine!==null?m-signalLine:null;
+ let score=0,reasons=[],risks=[];
+ if(s20!==null&&last>s20){score++;reasons.push('Цена выше SMA 20')}else if(s20!==null){score--;risks.push('Цена ниже SMA 20')}
+ if(s20!==null&&s50!==null&&s20>s50){score++;reasons.push('SMA 20 выше SMA 50')}else if(s20!==null&&s50!==null){score--;risks.push('SMA 20 ниже SMA 50')}
+ if(rising50){score++;reasons.push('Средняя SMA 50 растёт')}else if(s50prev!==null){risks.push('SMA 50 не подтверждает рост')}
+ if(macdHist!==null&&macdHist>0){score++;reasons.push('MACD выше сигнальной линии')}else if(macdHist!==null){score--;risks.push('MACD ниже сигнальной линии')}
+ if(rv!==null&&rv>=52&&rv<=68){score++;reasons.push('RSI в зоне положительного импульса')}else if(rv!==null&&rv>75){score-=2;risks.push('RSI указывает на перегретость')}else if(rv!==null&&rv<40){score--;risks.push('RSI слабый')}
+ if(volRatio!==null&&volRatio>=1.2&&rows.at(-1).close>=rows.at(-1).open){score++;reasons.push('Объём выше среднего на растущей свече')}
+ const status=score>=4&&rv!==null&&rv<72?'buy':score<=-2?'sell':'neutral';
+ const entry=last,stop=volatility?entry-volatility*1.5:null,target=stop!==null?entry+(entry-stop)*2:null;
+ return{last,s20,s50,rsi:rv,macd:m,macdHist,atr:volatility,atrPct,volRatio,score,status,entry,stop,target,reasons,risks,begin:rows.at(-1)?.begin};
+}
 async function scan(){
- const pool=[...state.all.shares].sort((a,b)=>(b.turnover||0)-(a.turnover||0)).slice(0,40);
+ const pool=[...state.all.shares].filter(x=>Number(x.turnover)>0).sort((a,b)=>(b.turnover||0)-(a.turnover||0)).slice(0,50);
  if(!pool.length){toast('Сначала загрузите котировки акций');return}
  const started=Date.now();let processed=0,failed=0;
  const elapsed=()=>{const n=Math.floor((Date.now()-started)/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
- const status=()=>'<div class="scan-progress"><div class="scan-progress-head"><b>Анализируем бумаги MOEX</b><strong>'+processed+' / '+pool.length+'</strong><span>'+elapsed()+'</span></div><div class="progress-track"><span style="width:'+Math.max(4,processed/pool.length*100)+'%;animation:none"></span></div><small>Проверено '+processed+' · пропущено '+failed+' · общее время обновляется автоматически</small></div>';
+ const status=()=>'<div class="scan-progress"><div class="scan-progress-head"><b>Сканирование ликвидных акций</b><strong>'+processed+' / '+pool.length+'</strong><span>'+elapsed()+'</span></div><div class="progress-track"><span style="width:'+Math.max(4,processed/pool.length*100)+'%;animation:none"></span></div><small>Проверено '+processed+' · недостаточно свечей / ошибки '+failed+' · данные MOEX ISS</small></div>';
  $('signalsBody').innerHTML=status();const ticker=setInterval(()=>{const t=$('signalsBody');if(t&&processed<pool.length)t.innerHTML=status()},1000);
  const out=[];
  try{
   for(let i=0;i<pool.length;i+=5){
    const batch=pool.slice(i,i+5);
-   const results=await Promise.all(batch.map(async x=>{try{const j=await getJSON(API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(x.SECID)+'/candles.json?interval=24&iss.meta=off&limit=100',16000);const c=tableRows(j.candles).map(z=>Number(z.close)).filter(Number.isFinite);if(c.length<30){failed++;return null}return{...x,...calcSignal(c)}}catch(e){failed++;return null}}));
+   const results=await Promise.all(batch.map(async x=>{try{const j=await getJSON(API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(x.SECID)+'/candles.json?interval=24&iss.meta=off&limit=120',16000);const candles=tableRows(j.candles);if(candles.length<60){failed++;return null}return{...x,...calcSignal(candles)}}catch(e){failed++;return null}}));
    processed=Math.min(i+batch.length,pool.length);out.push(...results.filter(Boolean));$('signalsBody').innerHTML=status();
   }
-  state.signals=out.sort((a,b)=>({buy:0,neutral:1,sell:2}[a.status]-({buy:0,neutral:1,sell:2}[b.status])));
+  state.signals=out.sort((a,b)=>b.score-a.score||(b.turnover||0)-(a.turnover||0));
   $('bullCount').textContent=out.filter(x=>x.status==='buy').length;
-  $('signalsBody').innerHTML=out.length?out.map(x=>'<div class="signal-card" data-signal="'+clean(x.SECID)+'"><div><b>'+clean(x.SECID)+' · '+clean(issuerName(x))+'</b><small>RSI '+fmt(x.rsi,1)+' · SMA20 '+fmt(x.s20,2)+' · MACD '+fmt(x.macd,3)+'</small></div><span class="signal '+x.status+'">'+(x.status==='buy'?'Восходящий импульс':x.status==='sell'?'Нисходящий импульс':'Нейтрально')+'</span></div>').join(''):'<div class="empty-state">Не удалось получить достаточно исторических данных. Проверьте соединение и повторите анализ.</div>';
+  const card=x=>{
+   const label=x.status==='buy'?'Кандидат на покупку':x.status==='sell'?'Нисходящий тренд':'Наблюдать';
+   const reasons=x.reasons.slice(0,3).map(v=>'<span class="idea-reason positive-reason">✓ '+clean(v)+'</span>').join('');
+   const risks=x.risks.slice(0,2).map(v=>'<span class="idea-reason risk-reason">! '+clean(v)+'</span>').join('');
+   const riskPct=x.stop&&x.entry?(x.entry-x.stop)/x.entry*100:null,upPct=x.target&&x.entry?(x.target/x.entry-1)*100:null;
+   return '<article class="idea-card" data-signal="'+clean(x.SECID)+'"><div class="idea-card-head"><div><b>'+clean(x.SECID)+'</b><small>'+clean(issuerName(x))+'</small></div><span class="idea-status '+x.status+'">'+label+'</span></div><div class="idea-score-row"><span class="idea-score">'+x.score+'<small>/ 6</small></span><div class="idea-score-copy"><b>Оценка технической картины</b><small>'+(x.score>=4?'Несколько факторов подтверждают импульс':x.score<=-2?'Преобладают признаки слабости':'Сигнал пока неоднозначный')+'</small></div><div class="idea-score-track"><i style="width:'+Math.max(0,Math.min(100,(x.score+2)/8*100))+'%"></i></div></div><div class="idea-metrics"><div><small>Последняя цена</small><b>'+fmt(x.last,2)+' ₽</b></div><div><small>RSI · 14</small><b>'+fmt(x.rsi,1)+'</b></div><div><small>ATR · риск</small><b>'+(x.atrPct===null?'—':fmt(x.atrPct,1)+'%')+'</b></div><div><small>Объём / средний</small><b>'+(x.volRatio===null?'—':fmt(x.volRatio,2)+'×')+'</b></div></div><div class="idea-reasons">'+(reasons||'<span class="idea-reason">Нет сильных подтверждений</span>')+risks+'</div>'+(x.status==='buy'&&x.stop&&x.target?'<div class="idea-levels"><div><small>Ориентир входа</small><b>'+fmt(x.entry,2)+' ₽</b></div><div><small>Стоп · −'+fmt(riskPct,1)+'%</small><b>'+fmt(x.stop,2)+' ₽</b></div><div><small>Цель · +'+fmt(upPct,1)+'%</small><b>'+fmt(x.target,2)+' ₽</b></div></div>':'')+'<div class="idea-card-foot"><span>Дневные свечи · '+clean(x.begin||'последний период')+'</span><span>Открыть анализ →</span></div></article>';
+  };
+  $('signalsBody').innerHTML=out.length?'<div class="idea-summary"><b>Результат сканирования</b><span>'+out.length+' бумаг · '+out.filter(x=>x.status==='buy').length+' кандидатов · '+failed+' пропущено</span><p>Оценка — фильтр технических условий, а не прогноз доходности. Уровни входа, стопа и цели расчётные; проверьте ликвидность и новости перед сделкой.</p></div><div class="ideas-grid">'+out.map(card).join('')+'</div>':'<div class="empty-state">Не удалось получить достаточно исторических данных. Проверьте соединение и повторите анализ.</div>';
   document.querySelectorAll('[data-signal]').forEach(b=>b.onclick=()=>openDetail(b.dataset.signal));
-  toast('Анализ завершён: '+out.length+' бумаг · '+elapsed());
+  toast('Сканирование завершено: '+out.length+' бумаг · '+elapsed());
  }finally{clearInterval(ticker)}
 }
 let fundamentalRequestId=0;
@@ -219,25 +244,26 @@ async function loadCandles(id){
   $('technicalStats').innerHTML='<div class="empty-state">Индикаторы недоступны без исторических свечей.</div>';
  }finally{clearInterval(elapsedTimer)}
 }
+
 function drawChart(a){
  renderTradePlan(a);renderTechnicalStats(a);
- const d=a.map(x=>({v:Number(x.close),t:String(x.begin||'')})).filter(x=>Number.isFinite(x.v));
+ const d=a.map(x=>({o:Number(x.open),h:Number(x.high),l:Number(x.low),c:Number(x.close),v:Number(x.volume)||0,t:String(x.begin||'')})).filter(x=>[x.o,x.h,x.l,x.c].every(Number.isFinite));
  if(d.length<2){$('detailChart').innerHTML='<div class="empty-state">Недостаточно данных для построения графика.</div>';return}
- const W=1000,H=360,L=82,R=24,T=22,B=48,PW=W-L-R,PH=H-T-B;
- let min=Math.min(...d.map(x=>x.v)),max=Math.max(...d.map(x=>x.v));
- const spread=max-min||Math.max(Math.abs(max)*.02,1),pad=spread*.1;
- min-=pad;max+=pad;
- const xAt=i=>L+i/(d.length-1)*PW,yAt=v=>T+(max-v)/(max-min)*PH;
- const pts=d.map((x,i)=>[xAt(i),yAt(x.v)]);
- const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' ');
- const area=path+' L'+pts.at(-1)[0].toFixed(2)+' '+(T+PH)+' L'+L+' '+(T+PH)+' Z';
- const up=d.at(-1).v>=d[0].v,color=up?'#15956e':'#cf5a61';
+ const W=1100,H=500,L=92,R=28,T=26,priceBottom=330,volumeTop=365,volumeBottom=438,PW=W-L-R,PH=priceBottom-T;
+ const min=Math.min(...d.map(x=>x.l)),max=Math.max(...d.map(x=>x.h)),span=max-min||Math.max(Math.abs(max)*.02,1),lo=min-span*.07,hi=max+span*.07;
+ const xAt=i=>L+(i+.5)/d.length*PW,yAt=v=>T+(hi-v)/(hi-lo)*PH;
+ const maxVol=Math.max(1,...d.map(x=>x.v)),step=PW/d.length,bodyW=Math.max(2,Math.min(11,step*.62));
+ const ma20=d.map((_,i)=>i>=19?sma(d.slice(0,i+1).map(x=>x.c),20):null),ma50=d.map((_,i)=>i>=49?sma(d.slice(0,i+1).map(x=>x.c),50):null);
  const fmtAxis=v=>v.toLocaleString('ru-RU',{maximumFractionDigits:v>=1000?0:2});
- const grid=Array.from({length:5},(_,i)=>{const y=T+i*PH/4,val=max-i*(max-min)/4;return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" class="chart-gridline"/><text x="'+(L-12)+'" y="'+(y+5)+'" text-anchor="end" class="chart-axis-label">'+fmtAxis(val)+'</text>'}).join('');
- const ticks=Array.from({length:Math.min(5,d.length)},(_,i)=>{const ix=Math.round(i*(d.length-1)/(Math.min(5,d.length)-1)),x=xAt(ix),raw=d[ix].t,label=raw.length>=10?raw.slice(0,10):raw;return '<line x1="'+x+'" y1="'+(T+PH)+'" x2="'+x+'" y2="'+(T+PH+5)+'" class="chart-tick"/><text x="'+x+'" y="'+(H-13)+'" text-anchor="'+(i===0?'start':i===Math.min(5,d.length)-1?'end':'middle')+'" class="chart-axis-label">'+clean(label)+'</text>'}).join('');
- const last=pts.at(-1);
- $('detailChart').innerHTML='<svg class="price-chart-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="График цены за выбранный период"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".2"/><stop offset="1" stop-color="'+color+'" stop-opacity=".015"/></linearGradient></defs>'+grid+'<line x1="'+L+'" y1="'+(T+PH)+'" x2="'+(W-R)+'" y2="'+(T+PH)+'" class="chart-axis-line"/>'+ticks+'<path d="'+area+'" fill="url(#chartFill)"/><path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><line x1="'+L+'" y1="'+last[1]+'" x2="'+(W-R)+'" y2="'+last[1]+'" stroke="'+color+'" stroke-opacity=".42" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="5" fill="'+color+'" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="chart-legend"><span><i style="background:'+color+'"></i> Цена закрытия</span><b>'+fmtAxis(d.at(-1).v)+' ₽</b></div>';
+ const grid=Array.from({length:6},(_,i)=>{const y=T+i*PH/5,val=hi-i*(hi-lo)/5;return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" class="chart-gridline"/><text x="'+(L-12)+'" y="'+(y+5)+'" text-anchor="end" class="chart-axis-label">'+fmtAxis(val)+'</text>'}).join('');
+ const candleParts=d.map((x,i)=>{const up=x.c>=x.o,color=up?'#15956e':'#d05b62',cx=xAt(i),top=yAt(Math.max(x.o,x.c)),bottom=yAt(Math.min(x.o,x.c)),bh=Math.max(2,bottom-top),vh=x.v/maxVol*(volumeBottom-volumeTop),volY=volumeBottom-vh;return '<line x1="'+cx+'" y1="'+yAt(x.h)+'" x2="'+cx+'" y2="'+yAt(x.l)+'" stroke="'+color+'" stroke-width="1.5"/><rect x="'+(cx-bodyW/2)+'" y="'+top+'" width="'+bodyW+'" height="'+bh+'" rx=".7" fill="'+color+'"/><rect x="'+(cx-bodyW/2)+'" y="'+volY+'" width="'+bodyW+'" height="'+vh+'" fill="'+color+'" opacity=".32"/>'});
+ const line=(values,color)=>{let p=values.map((v,i)=>v===null?null:[xAt(i),yAt(v)]).filter(Boolean);if(p.length<2)return'';return '<path d="'+p.map((q,i)=>(i?'L':'M')+q[0].toFixed(2)+' '+q[1].toFixed(2)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'};
+ const ticks=Array.from({length:Math.min(6,d.length)},(_,i)=>{const ix=Math.round(i*(d.length-1)/(Math.min(6,d.length)-1)),x=xAt(ix),raw=d[ix].t,label=raw.length>=10?raw.slice(0,10):raw;return '<line x1="'+x+'" y1="'+volumeBottom+'" x2="'+x+'" y2="'+(volumeBottom+5)+'" class="chart-tick"/><text x="'+x+'" y="474" text-anchor="'+(i===0?'start':i===Math.min(6,d.length)-1?'end':'middle')+'" class="chart-axis-label">'+clean(label)+'</text>'}).join('');
+ const last=d.at(-1),lastY=yAt(last.c),lastColor=last.c>=last.o?'#15956e':'#d05b62';
+ const maLegend='<div class="chart-legend"><span><i style="background:#15956e"></i> Рост</span><span><i style="background:#d05b62"></i> Снижение</span><span><i style="background:#4779d4"></i> SMA 20</span><span><i style="background:#b88735"></i> SMA 50</span><b>'+fmtAxis(last.c)+' ₽</b></div>';
+ $('detailChart').innerHTML='<svg class="price-chart-svg candle-chart-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Свечной график цены с объёмами и скользящими средними"><defs><clipPath id="priceClip"><rect x="'+L+'" y="'+T+'" width="'+PW+'" height="'+PH+'"/></clipPath><clipPath id="volumeClip"><rect x="'+L+'" y="'+volumeTop+'" width="'+PW+'" height="'+(volumeBottom-volumeTop)+'"/></clipPath></defs>'+grid+'<line x1="'+L+'" y1="'+priceBottom+'" x2="'+(W-R)+'" y2="'+priceBottom+'" class="chart-axis-line"/><line x1="'+L+'" y1="'+volumeTop+'" x2="'+(W-R)+'" y2="'+volumeTop+'" class="chart-axis-line"/><text x="'+L+'" y="'+(volumeTop-9)+'" class="chart-pane-label">ОБЪЁМ</text><g clip-path="url(#priceClip)">'+candleParts.join('')+line(ma20,'#4779d4')+line(ma50,'#b88735')+'<line x1="'+L+'" y1="'+lastY+'" x2="'+(W-R)+'" y2="'+lastY+'" stroke="'+lastColor+'" stroke-opacity=".48" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></g><g clip-path="url(#volumeClip)">'+candleParts.map(x=>x.slice(x.lastIndexOf('<rect')<0?x.length:x.lastIndexOf('<rect'))).join('')+'</g>'+ticks+'<circle cx="'+xAt(d.length-1)+'" cy="'+lastY+'" r="4.5" fill="'+lastColor+'" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'+maLegend;
 }
+
 $('showAdvancers').onclick=()=>{setView('shares');$('changeFilter').value='up';render()};$('showDecliners').onclick=()=>{setView('shares');$('changeFilter').value='down';render()};$('showTurnover').onclick=()=>{setView('shares');$('changeFilter').value='all';$('sortSelect').value='turnover';render()};$('overviewScanner').onclick=()=>setView('scanner');
 $('detailFav').onclick=()=>{if(state.selected)toggleFav(state.selected.SECID);$('detailFav').textContent=state.favorites.includes(state.selected.SECID)?'★ В избранном':'☆ В избранное'};$('backBtn').onclick=()=>{$('detailSection').classList.add('hidden');if(state.view==='scanner'){$('marketLayout').classList.add('hidden');$('scannerSection').classList.remove('hidden')}else{$('marketLayout').classList.remove('hidden');$('overviewDashboard').classList.toggle('hidden',state.view!=='overview')}};$('candlePeriod').onchange=()=>state.selected&&loadCandles(state.selected.SECID);
 $('marketTabs').onclick=e=>{let b=e.target.closest('[data-market]');if(b)setMarket(b.dataset.market)};$('searchInput').oninput=render;$('filterBtn').onclick=()=>$('filterPanel').classList.toggle('hidden');['changeFilter','sortSelect','limitSelect'].forEach(id=>$(id).onchange=()=>{state.visible=+$('limitSelect').value;render()});$('clearFilters').onclick=()=>{$('changeFilter').value='all';$('sortSelect').value='turnover';$('searchInput').value='';render()};$('loadMore').onclick=()=>{state.visible+=25;render()};$('refreshBtn').onclick=()=>{loadMarket(state.market);if(state.market==='shares')loadIndex()};$('runScanner').onclick=scan;$('goScanner').onclick=()=>setView('scanner');document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');

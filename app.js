@@ -177,14 +177,14 @@ function moscowParts(){
 }
 function moscowDate(){const p=moscowParts();return p.year+'-'+p.month+'-'+p.day}
 function quoteFreshness(x){
- const timePattern=/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/;
- const update=String(x?.UPDATETIME||'').match(timePattern);
- const trade=String(x?.TIME||'').match(timePattern);
- const sys=String(x?.SYSTIME||'').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})$/);
+ const timePattern=/^(\\d{1,2}):(\\d{2})(?::(\\d{2}))?$/;
+ const update=String(x?.UPDATETIME||x?.TIME||'').match(timePattern);
+ const trade=String(x?.TIME||x?.UPDATETIME||'').match(timePattern);
+ const sys=String(x?.SYSTIME||'').match(/^(\\d{4})-(\\d{2})-(\\d{2})[ T](\\d{2}):(\\d{2}):(\\d{2})$/);
  const tradeDate=String(x?.TRADEDATE||'');
- if(!update||!trade||!sys||!(Number(x?.price)>0))return null;
- const now=Date.now(),date=sys[1]+'-'+sys[2]+'-'+sys[3];
- const serverMinutes=Number(sys[4])*60+Number(sys[5]);
+ if(!update||!trade||!(Number(x?.price)>0))return null;
+ const now=Date.now(),parts=moscowParts(),date=sys?sys[1]+'-'+sys[2]+'-'+sys[3]:moscowDate();
+ const serverMinutes=sys?Number(sys[4])*60+Number(sys[5]):Number(parts.hour)*60+Number(parts.minute);
  const updateMinutes=Number(update[1])*60+Number(update[2]);
  let updateDate=date;
  if(updateMinutes-serverMinutes>180){
@@ -192,13 +192,13 @@ function quoteFreshness(x){
   updateDate=d.toISOString().slice(0,10);
  }
  const updateStamp=Date.parse(updateDate+'T'+update[1].padStart(2,'0')+':'+update[2]+':'+(update[3]||'00')+'+03:00');
- const actualTradeDate=/^\d{4}-\d{2}-\d{2}$/.test(tradeDate)?tradeDate:date;
+ const actualTradeDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(tradeDate)?tradeDate:date;
  const tradeStamp=Date.parse(actualTradeDate+'T'+trade[1].padStart(2,'0')+':'+trade[2]+':'+(trade[3]||'00')+'+03:00');
  if(!Number.isFinite(updateStamp)||!Number.isFinite(tradeStamp))return null;
  const updateAge=(now-updateStamp)/60000,tradeAge=(now-tradeStamp)/60000;
  if(updateAge< -3||tradeAge< -3)return null;
  const age=Math.max(0,updateAge,tradeAge);
- const parts=moscowParts(),weekday=new Date(date+'T12:00:00+03:00').getDay(),minutes=Number(parts.hour)*60+Number(parts.minute);
+ const weekday=new Date(date+'T12:00:00+03:00').getDay(),minutes=Number(parts.hour)*60+Number(parts.minute);
  const sessionActive=weekday>=1&&weekday<=5&&minutes>=590&&minutes<=1430;
  if(sessionActive&&age>30)return null;
  if(!sessionActive&&age>72*60)return null;
@@ -294,10 +294,6 @@ async function scan(){
  const pool=ranked.slice(0,60).map(x=>({x,f:quoteFreshness(x)}));
  if(!pool.length){$('signalsBody').innerHTML='<div class="freshness-empty"><b>Не удалось сформировать выборку акций</b><p>MOEX не вернула список TQBR с доступными ценами. Проверьте соединение и повторите запрос.</p><button class="primary-btn" id="retryFreshScan">Повторить</button></div>';$('retryFreshScan').onclick=scan;return}
  const latestStamp=pool.map(z=>z.f?.time).filter(Boolean).sort().at(-1)||'—';
- if(!pool.length){
-  $('signalsBody').innerHTML='<div class="freshness-empty"><span class="freshness-icon">◷</span><b>Нет актуальных котировок для сканирования</b><p>MOEX не передала цену с обновлением за последние 30 минут. Мы не будем строить LONG/SHORT-сценарии на вчерашних или устаревших данных.</p><button class="primary-btn" id="retryFreshScan">Обновить котировки</button></div>';
-  $('retryFreshScan').onclick=scan;if(runButton){runButton.disabled=false;runButton.textContent='↻ Обновить и сканировать'}return;
- }
  const started=Date.now();let processed=0,failed=0,staleHistory=0;
  const elapsed=()=>{const n=Math.floor((Date.now()-started)/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
  const status=()=>'<div class="scan-progress"><div class="scan-progress-head"><b>Анализ до 60 самых оборотных акций TQBR</b><strong>'+processed+' / '+pool.length+'</strong><span>'+elapsed()+'</span></div><div class="progress-track"><span style="width:'+Math.max(4,processed/pool.length*100)+'%;animation:none"></span></div><small>Весь список акций TQBR · топ-60 по обороту · '+failed+' ошибок · '+staleHistory+' устаревших историй исключено</small></div>';

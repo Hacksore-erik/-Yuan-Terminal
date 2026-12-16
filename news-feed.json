@@ -1,9 +1,21 @@
 {
-  "updatedAt": "2026-12-16T17:48:10.025349+00:00",
+  "updatedAt": "2026-12-16T23:35:53.888965+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Статистика огорчила инвесторов, но рост нефти поддержал рынок",
+          "description": "Brent за прошедшую торговую сессию выросла уже более чем на 3,5%...<a href=\"https://www.finam.ru/publications/item/statistika-ogorchila-investorov-no-rost-nefti-podderzhal-rynok-20261216-2116/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/statistika-ogorchila-investorov-no-rost-nefti-podderzhal-rynok-20261216-2116/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T18:16:02+00:00"
+        },
+        {
+          "title": "ФАС России предупредила, что текущие цены на куриные яйца могут стать основанием для проверок",
+          "description": "При формировании отпускных цен нужно учитывать снижение стоимости зерна...<a href=\"https://www.finam.ru/publications/item/fas-rossii-predupredila-chto-tekushchie-tseny-na-kurinye-yaytsa-mogut-stat-osnovaniem-dlya-proverok-20261216-2043/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/fas-rossii-predupredila-chto-tekushchie-tseny-na-kurinye-yaytsa-mogut-stat-osnovaniem-dlya-proverok-20261216-2043/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-16T17:43:47+00:00"
+        },
         {
           "title": "Минэнерго России прорабатывает меры поддержки строительства новых ГЭС и ГАЭС",
           "description": "Разработан проект о применении механизма договоров о предоставлении мощности для строительства ГЭС и ГАЭС...<a href=\"https://www.finam.ru/publications/item/minenergo-rossii-prorabatyvaet-mery-podderzhki-stroitelstva-novykh-ges-i-gaes-20261216-2000/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -591,18 +603,6 @@
           "description": "Курс евро снижен до 89,8726 рубля...<a href=\"https://www.finam.ru/publications/item/tsb-povysil-ofitsialnyy-kurs-dollara-na-12-dekabrya-do-827937-rublya-20261211-1734/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/tsb-povysil-ofitsialnyy-kurs-dollara-na-12-dekabrya-do-827937-rublya-20261211-1734/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-11T14:34:36+00:00"
-        },
-        {
-          "title": "Группа «Черкизово» завершила сделку по приобретению «Останкино»",
-          "description": "Сделка позволит значительно укрепить позиции «Черкизово» на рынке...<a href=\"https://www.finam.ru/publications/item/gruppa-cherkizovo-zavershila-sdelku-po-priobreteniyu-ostankino-20261211-1708/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/gruppa-cherkizovo-zavershila-sdelku-po-priobreteniyu-ostankino-20261211-1708/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-11T14:08:34+00:00"
-        },
-        {
-          "title": "Профицит внешней торговли России товарами снизился в октябре на 7%",
-          "description": "Показатель составил $10,396 млрд...<a href=\"https://www.finam.ru/publications/item/profitsit-vneshney-torgovli-rossii-tovarami-snizilsya-v-oktyabre-na-7-20261211-1703/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/profitsit-vneshney-torgovli-rossii-tovarami-snizilsya-v-oktyabre-na-7-20261211-1703/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-11T14:03:47+00:00"
         }
       ],
       "count": 100,
@@ -620,445 +620,403 @@
           "pubDate": ""
         },
         {
+          "title": "Бессент уверен, что доллар сохранит статус мировой резервной валюты еще как минимум 25 лет — Reuters",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388558.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Саммит G20 во Флориде стал худшим для Украины с начала конфликта — Путин получил трибуну, а вину возложили на Зеленского — The Washington Post",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388552.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Инкаб Холдинг ввел двух независимых директоров в СД и планирует перейти во второй котировальный список Мосбиржи в 2027 г",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388547.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Демократ Марк Уорнер намерен проверить Кушнера и Уиткоффа на предмет контрразведывательных рисков — Reuters",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388545.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Доходность десятилетних ОФЗ впервые достигла 17,47% на фоне высокой инфляции и планов заимствований — Ъ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388538.php",
+          "pubDate": ""
+        },
+        {
           "title": "Катар ищет старые СПГ-танкеры, чтобы сохранить экспорт через Ормузский пролив — Bloomberg",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388531.php",
-          "pubDate": "2026-12-16T17:41:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Минфин прогнозирует рост госдолга России в 6,8 раза — до 238,3 трлн руб. к 2042 г. в базовом сценарии",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388527.php",
-          "pubDate": "2026-12-16T17:26:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Генсек ОПЕК отверг прогнозы о глобальном профиците нефти, сославшись на отложенный спрос",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388523.php",
-          "pubDate": "2026-12-16T17:11:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Силуанов оценил долю серой экономики России примерно в 10% ВВП",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388519.php",
-          "pubDate": "2026-12-16T17:01:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Силуанов заявил, что Россия не отказывается от замороженных золотовалютных резервов и намерена добиваться их возврата",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388513.php",
-          "pubDate": "2026-12-16T16:55:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Суд принял решение о взыскании с СибАвтоТранс 135,8 млн руб. по иску представителя владельцев облигаций",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388507.php",
-          "pubDate": "2026-12-16T16:32:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Кушнер заявил, что США нашли варианты компромисса, выгодного и Украине, и России",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388504.php",
-          "pubDate": "2026-12-16T16:29:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Налогообложение биржевых долговых ЦФА приравняют к облигациям с 2030 г. — законопроект",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388496.php",
-          "pubDate": "2026-12-16T16:10:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Инфляция в РФ с 8 по 14 декабря замедлилась до 0,25 % после 0,31 % с 1 по 7 декабря. Годовая инфляция в РФ на 14 декабря ускорилась до 7,78 % — Росстат",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388490.php",
-          "pubDate": "2026-12-16T16:00:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Генсек ОПЕК опроверг планы Ирака выйти из организации",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388481.php",
-          "pubDate": "2026-12-16T15:35:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Кушнер заявил, что США приложат максимум усилий для завершения конфликта на Украине в 2027 году",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388473.php",
-          "pubDate": "2026-12-16T15:14:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Официальные курсы валют на 17 декабря: ¥ — ₽12,4212, $ — ₽83,7233, € — ₽89,8602",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388468.php",
-          "pubDate": "2026-12-16T15:04:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "ООО «ГПБ Финанс» перенесло начало размещения облигаций серии 001P-08R с 17 декабря на неопределённый срок - новая дата будет определена и раскрыта позже — Раскрытие",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388467.php",
-          "pubDate": "2026-12-16T15:01:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "В Госдуме предложили ограничить долю собственных торговых марок на полках магазинов до 20% — Ъ",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388464.php",
-          "pubDate": "2026-12-16T14:54:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Компания \"Навои Майнинг\" вкладывает $3 млрд в расширение крупнейшего в мире золотого рудника Мурунтау (Узбекистан), чтобы к 2030 году добывать более 4 млн унций золота (около $15 млрд) — Bloomberg",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388462.php",
-          "pubDate": "2026-12-16T14:48:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Нулевые пошлины на экспорт зерна из РФ планируется продлить на I квартал 2027г. — источники Интерфакса",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388455.php",
-          "pubDate": "2026-12-16T14:37:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Мировые фондовые рынки рискуют потерять весь рост года из‑за опасений вокруг ИИ, экономического роста и жёсткой политики центробанков — Bloomberg",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388451.php",
-          "pubDate": "2026-12-16T14:27:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "FESCO запустила на терминале в Батайске (Ростовская область) сервис перелива наливных грузов из автоцистерн в контейнеры с флекситанками — Компания",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388443.php",
-          "pubDate": "2026-12-16T14:14:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Кушнер заявил, что контакты по Украине продолжатся в праздники, Уиткофф допустил переговоры в Абу-Даби",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388432.php",
-          "pubDate": "2026-12-16T13:59:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Кассация 15 декабря снова отказала Норникелю в приостановлении взыскания $101,4 млн в пользу Альфа-банка по синдицированному кредиту",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388429.php",
-          "pubDate": "2026-12-16T13:54:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Пезешкиан: Америка готова к диалогу. И мы тоже верим в дипломатию, но мы никогда не поддадимся давлению США",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388421.php",
-          "pubDate": "2026-12-16T13:41:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Русгидро до конца года завершит проектную документацию Нижне-Зейской ГЭС в Амурской области и в 2027 году планирует направить её на Главгосэкспертизу — Перый заместитель гендиректора Роман Бердников",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388415.php",
-          "pubDate": "2026-12-16T13:35:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Еврокомиссия привержена полному запрету на импорт российской нефти и скоро представит соответствующее законодательство — еврокомиссар по энергетике Дан Йоргенсен",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388412.php",
-          "pubDate": "2026-12-16T13:27:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Мосбиржа усиливает кибербезопасность с помощью ИИ и обучения сотрудников: запущен рой из 600 ИИ-агентов для поиска уязвимостей, тестируется прототип системы защиты нового поколения — Площадка",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388407.php",
-          "pubDate": "2026-12-16T13:25:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "В России набирает обороты кампания по возвращению памятника \"Железному Феликсу\" - советскому чекисту, которого многие боялись — Reuters",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388400.php",
-          "pubDate": "2026-12-16T13:14:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Эксперты считают, что падение биткоина на 50% в текущем году подорвало его роль как защитного актива — Bloomberg",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388396.php",
-          "pubDate": "2026-12-16T13:08:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Chevron и иракская компания Basra Oil Company подписали основные условия соглашения по месторождению Западная Курна-2 — Reuters",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388395.php",
-          "pubDate": "2026-12-16T13:08:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "В ноябре рост цен на новостройки практически остановился: средний прирост составил +0,1% м/м (после +0,4% в октябре и +1,0% в сентябре) — Аналитика ДОМ.PФ",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388394.php",
-          "pubDate": "2026-12-16T13:06:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Пять штатов США подали в суд на американских и китайских гигантов в сфере ИИ, чтобы остановить разработку высокорискованных моделей ИИ, не проходящих независимый контроль безопасности — Reuters",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388391.php",
-          "pubDate": "2026-12-16T13:02:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Уиткофф: США надеются, что диалог, приведший к прорыву в освобождении пленных, перерастет в окончательное мирное соглашение",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388387.php",
-          "pubDate": "2026-12-16T12:57:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "СД Уралсиба 17 декабря пересмотрит Положение о дивидендной политике и утвердит Стратегию развития на 2027-2029 годы",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388386.php",
-          "pubDate": "2026-12-16T12:55:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Путин указом на два года (до конца 2028 года) продлил право компаний из сфер энергетики, машиностроения и торговли принимать решения без учёта голосов акционеров из недружественных стран",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388381.php",
-          "pubDate": "2026-12-16T12:37:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "В Госдуме поддержали поправки, обязывающие иметь не менее 20% российского вина в меню кафе и на полках магазинов",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388380.php",
-          "pubDate": "2026-12-16T12:33:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Путин указом на год продлил срок продажи доли Exxon в проекте «Сахалин‑1» - до января 2028 года (ранее срок истекал 1 января 2027 года)",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388374.php",
-          "pubDate": "2026-12-16T12:24:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Новак: К началу 2027 года планируется расширение портовой инфраструктуры и перевалочных мощностей для увеличения поставок нефтепродуктов",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388368.php",
-          "pubDate": "2026-12-16T12:18:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Рост теневой экономики положительно и значимо коррелирует с ростом реальных цен на жилье — исследование",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388365.php",
-          "pubDate": "2026-12-16T12:13:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Аналитики Goldman Sachs ожидают, что последнее повышение ставки ФРС произойдет уже в январе, а не в марте, как прогнозировалось ранее",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388364.php",
-          "pubDate": "2026-12-16T12:10:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Новак на совещании поручил проконтролировать темпы введения новых установок на нпз, чтобы оно шло по плану",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388362.php",
-          "pubDate": "2026-12-16T12:08:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Инфляционные ожидания населения в декабре выросли до 13,8% с 13,5% в ноябре — Опрос ЦБ РФ",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388355.php",
-          "pubDate": "2026-12-16T11:57:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "ЦИК начал подготовку к выборам президента России 2030 года — председатель Элла Памфилова",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388352.php",
-          "pubDate": "2026-12-16T11:53:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Поставки газа потребителям в РФ по итогам 2026 года вырастут на 1,5 млрд кубов г/г до 259,8 млрд кубов — глава \"Газпром межрегионгаза\" Сергей Густов",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388349.php",
-          "pubDate": "2026-12-16T11:51:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Комитет Госдумы по финрынку подготовил ко II чтению поправки, освобождающие с 1 января 2027 года от НДС услуги операторов ЦФА, связанные с утилитарными цифровыми правами (УЦП)",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388346.php",
-          "pubDate": "2026-12-16T11:48:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Продажи авто по итогам 2026 года снизятся на 2% г/г до 1,35 млн ед, прогноз на 2027 год - минус 5% к 2026-му — Сергей Целиков, гендиректор Автостата",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388344.php",
-          "pubDate": "2026-12-16T11:47:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "📈В акциях М.Видео с полудня необыкновенное ралли: +6% на непонятно каких новостях",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388339.php",
-          "pubDate": "2026-12-16T11:36:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "РФ в октябре заняла второе место по стоимости поставок СПГ в ЕС (доля 9,3%, €770 млн, вдвое больше г/г) и четвёртое по доле в общей стоимости импорта газа в ЕС (10,8%, €1,56 млрд) — Евростат",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388330.php",
-          "pubDate": "2026-12-16T11:19:00+00:00"
-        },
-        {
-          "title": "Синара понизила целевую цену акций Каршеринг Руссия с 64 до 26 руб. с небольшим потенциалом роста, рейтинг снижен с «Покупать» до «Держать»",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388327.php",
-          "pubDate": "2026-12-16T11:16:00+00:00"
-        },
-        {
-          "title": "Трехсторонняя встреча представителей российской, украинской и американской делегаций ожидается на белорусско-украинской границе — Вести",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388324.php",
-          "pubDate": "2026-12-16T11:12:00+00:00"
-        },
-        {
-          "title": "📉Если чуда не произойдет (а оно обязательно произойдет!) то индекс Мосбиржи 3-й год подряд закроет в минусе: 2024 год - минус 7%, 2025 год - минус 3,7%, 2026 год - пока что минус 20%",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388322.php",
-          "pubDate": "2026-12-16T11:10:00+00:00"
-        },
-        {
-          "title": "ЕС в октябре заплатил за трубопроводный газ из РФ €792 млн - максимальную сумму с января 2025 года. Общий импорт российского газа (включая СПГ) составил €1,56 млрд, из них - СПГ €770 млн — Евростат",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388319.php",
-          "pubDate": "2026-12-16T11:00:00+00:00"
-        },
-        {
-          "title": "ЕС за 10м2026 увеличил закупки газа из РФ на 16% г/г, до €13,2 млрд, несмотря на курс на отказ от российских энергоносителей. Основной вклад внёс СПГ (€7,5 млрд), трубопроводный газ - €5,7 млрд",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388311.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Как достаточно быстро пробить облигацию на дефолт",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388235.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Полезный пост про ИИС 3 типа",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388283.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Как законотворцы убивают рынок облигаций",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388068.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Вся девальвация рубля за 20 лет уместилась в три месяца. Когда покупать валюту?",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388306.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Открыл третий ИИС-3. Зачем?",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388211.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "pubDate": ""
         },
         {
-          "title": "Пять мест, где инвестор теряет деньги на налогах — и как это проверить до конца года",
+          "title": "Успеть до Нового года: 8 дел инвестору до 29 декабря",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388239.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "link": "https://smart-lab.ru/blog/1388457.php",
+          "pubDate": ""
         },
         {
           "title": "Улыбка тренда, как заработать на обвале",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388385.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "pubDate": ""
         },
         {
           "title": "Транснефть - драйверов роста прибыли уже нет",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388182.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "pubDate": ""
         },
         {
-          "title": "Акции Совкомбанка против тумбочки: итоги трёх лет",
+          "title": "Пять мест, где инвестор теряет деньги на налогах — и как это проверить до конца года",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388371.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
-        },
-        {
-          "title": "Робот для терминала QUIK, который торгует по разнице двух счётчиков направления",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388444.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
-        },
-        {
-          "title": "Как ИИшки отчасти убивают мой смартлаб-бизнес?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388321.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
-        },
-        {
-          "title": "Сегодня мне 42",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388080.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
-        },
-        {
-          "title": "Механизм ключевой ставки обесценивается",
-          "description": "",
-          "link": "https://smart-lab.ru/company/ivolga_capital/blog/1388081.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
-        },
-        {
-          "title": "Ситуация на текущий момент",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388156.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
-        },
-        {
-          "title": "Ребалансировка",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388058.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
-        },
-        {
-          "title": "Китайцы договорились о покупке 20 млн тонн американского СПГ!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388034.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
-        },
-        {
-          "title": "ИИ. Как это будет?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388089.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
-        },
-        {
-          "title": "Есть, ну хоть кто-то здесь из Форекс трейдеров,кому нравятся плечи у Финам форекс, Альфа форекс,БКС форекс ? Ау! Дилеры РФ. Услышьте что о вас говорят ваши клиенты",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388137.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
-        },
-        {
-          "title": "Зачем на Смартлабе писать посты о прошлом?🤔",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388215.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "link": "https://smart-lab.ru/blog/1388239.php",
+          "pubDate": ""
         },
         {
           "title": "Иногда получаются странные \"открытия\"",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388326.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "pubDate": ""
         },
         {
-          "title": "Тысяча рублей за доллар и тысяча прогнозов по доллару",
+          "title": "Как ИИшки отчасти убивают мой смартлаб-бизнес?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388069.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "link": "https://smart-lab.ru/blog/1388321.php",
+          "pubDate": ""
         },
         {
-          "title": "К вопросу о стратегиях принятии торговых решений.",
+          "title": "Сегодня мне 42",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388096.php",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "link": "https://smart-lab.ru/blog/1388080.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Ситуация на текущий момент",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388156.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Акции Совкомбанка против тумбочки: итоги трёх лет",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388371.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Механизм ключевой ставки обесценивается",
+          "description": "",
+          "link": "https://smart-lab.ru/company/ivolga_capital/blog/1388081.php",
+          "pubDate": ""
         },
         {
           "title": "Торговые сигналы",
           "description": "",
           "link": "https://smart-lab.ru/blog/tradesignals/",
-          "pubDate": "2026-12-16T10:51:00+00:00"
+          "pubDate": ""
         }
       ],
-      "count": 74,
+      "count": 67,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

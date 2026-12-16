@@ -38,7 +38,7 @@ def parse_date(value):
     value = (value or "").strip()
     if not value:
         return ""
-    if re.fullmatch(r"\\d{1,2}:\\d{2}", value):
+    if re.fullmatch(r"\d{1,2}:\d{2}", value):
         now = datetime.now(timezone(timedelta(hours=3)))
         hour, minute = map(int, value.split(":"))
         return now.replace(hour=hour, minute=minute, second=0, microsecond=0).astimezone(timezone.utc).isoformat()

@@ -187,8 +187,10 @@ async function loadLeaderUniverse(){
    if(!md)return null;
    const last=md.LAST===null||md.LAST===undefined||md.LAST===''?null:Number(md.LAST);
    const change=md.LASTCHANGEPRCNT===null||md.LASTCHANGEPRCNT===undefined||md.LASTCHANGEPRCNT===''?null:Number(md.LASTCHANGEPRCNT);
-   return{...sec,...md,SECTYPE:sec.SECTYPE,STATUS:sec.STATUS,BOARDID:'TQBR',price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,turnover:Number(md.VALTODAY)||0,volumeToday:Number(md.VOLTODAY)||0};
-  }).filter(x=>x&&x.change!==null&&Number.isFinite(x.change)&&x.price!==null&&x.price>0);
+   const turnover=Number(md.VALTODAY),volume=Number(md.VOLTODAY);
+   const traded=Number.isFinite(turnover)&&turnover>0&&Number.isFinite(volume)&&volume>0;
+   return{...sec,...md,SECTYPE:sec.SECTYPE,STATUS:sec.STATUS,BOARDID:'TQBR',price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,turnover:Number.isFinite(turnover)?turnover:0,volumeToday:Number.isFinite(volume)?volume:0,_sessionTraded:traded};
+  }).filter(x=>x&&x._sessionTraded&&x.change!==null&&Number.isFinite(x.change)&&x.price!==null&&x.price>0);
   state.leaderSessionDate=marketdata.find(x=>String(x.BOARDID||'').trim()==='TQBR'&&x.TRADEDATE)?.TRADEDATE||null;
   resolveNames(state.leaderRows);
   return state.leaderRows.length;

@@ -557,3 +557,44 @@ button,input,select,textarea{max-width:100%}
  .priority-price-row>div,.priority-levels>div{padding:10px}
  .priority-price-row b,.priority-levels b{font-size:13px}
 }
+
+
+/* v28 — premium equity scanner cards */
+.idea-card{overflow:hidden;padding:17px 17px 14px;border:1px solid #e7edf5;border-radius:18px;background:linear-gradient(155deg,#fff 0%,#fbfcff 100%);box-shadow:0 7px 22px rgba(27,45,73,.055)}
+.idea-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:transparent}
+.idea-card.long:before{background:#15956e}
+.idea-card.short:before{background:#d05b62}
+.idea-card.neutral:before{background:#aeb9c8}
+.idea-card-head{padding:1px 0 13px;border-bottom:1px solid #edf1f6}
+.idea-issuer .issuer-logo{width:46px;height:46px;border:1px solid #e8edf4;border-radius:14px;box-shadow:0 3px 9px rgba(30,49,78,.07)}
+.idea-issuer .issuer-logo img{padding:5px}
+.idea-issuer .issuer-logo-fallback{font-size:11px;letter-spacing:-.3px;background:linear-gradient(145deg,#f1f5fb,#e5ecf6);color:#36557f}
+.idea-card-primary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 0 12px}
+.idea-card-price{min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.idea-card-price small{width:100%;font-size:8px;font-weight:800;letter-spacing:.8px;color:#8a98aa}
+.idea-card-price>b{font:800 21px 'DM Mono',monospace;letter-spacing:-.7px;color:#243750}
+.idea-card-price>b i{font-size:12px;font-style:normal;color:#8492a4}
+.idea-card-price>span{padding:4px 7px;border-radius:7px;background:#eef7f3;font:700 10px 'DM Mono',monospace}
+.idea-card-price>span.negative{background:#fff0f0}
+.idea-card .idea-score-row{gap:9px;margin:0;padding:0}
+.idea-card .idea-score{width:46px;height:46px;border-radius:14px;background:#f0f4fa;font-size:17px}
+.idea-card .idea-score-copy{min-width:85px}
+.idea-card .idea-score-copy b{font-size:9px}
+.idea-card .idea-score-copy small{font-size:8px;white-space:nowrap}
+.idea-card .idea-score-track{width:100%;margin-top:7px}
+.idea-card .idea-metrics>div{border:1px solid #edf1f6;border-radius:10px;background:#f8fafd;padding:9px 10px}
+.idea-card .idea-metrics-extra>div{background:#fff}
+.idea-card .idea-metrics small{font-size:8px;letter-spacing:.1px}
+.idea-card .idea-metrics b{font-size:11px}
+.idea-card .idea-reasons{display:flex;flex-wrap:wrap;gap:6px}
+.idea-card .idea-reason{border:1px solid rgba(115,135,163,.10);font-size:8px}
+.idea-card .idea-card-foot{gap:8px}
+.idea-card .quote-fresh{font-size:8px}
+@media(max-width:620px){
+ .idea-card{padding:14px 12px 12px;border-radius:15px}
+ .idea-card-primary{gap:8px}
+ .idea-card-price>b{font-size:19px}
+ .idea-card .idea-score{width:42px;height:42px}
+ .idea-card .idea-score-copy{min-width:78px}
+ .idea-card .idea-score-copy small{font-size:7px}
+}

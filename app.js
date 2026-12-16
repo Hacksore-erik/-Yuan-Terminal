@@ -180,20 +180,16 @@ async function loadLeaderUniverse(){
    securities.push(...sec);marketdata.push(...md);offset+=sec.length;
    if(sec.length<limit)break;
   }
-  const eligible=securities.filter(sec=>sec.SECID&&['1','2'].includes(String(sec.SECTYPE||'').trim())&&String(sec.STATUS||'A')==='A');
-  const sessionDates=marketdata.map(x=>String(x.TRADEDATE||'').slice(0,10)).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
-  const sessionDate=sessionDates.at(-1);
-  if(!sessionDate)throw Error('MOEX не вернула дату торговой сессии');
-  const sessionMarketdata=marketdata.filter(x=>String(x.TRADEDATE||'').slice(0,10)===sessionDate);
-  const mdMap=new Map(sessionMarketdata.map(x=>[String(x.SECID)+'|'+String(x.BOARDID||''),x]));
+  const eligible=securities.filter(sec=>sec.SECID&&String(sec.BOARDID||'').trim()==='TQBR'&&['1','2'].includes(String(sec.SECTYPE||'').trim())&&String(sec.STATUS||'A')==='A');
+  const mdMap=new Map(marketdata.filter(x=>String(x.BOARDID||'').trim()==='TQBR').map(x=>[String(x.SECID),x]));
   state.leaderRows=eligible.map(sec=>{
-   const md=mdMap.get(String(sec.SECID)+'|'+String(sec.BOARDID||''));
+   const md=mdMap.get(String(sec.SECID));
    if(!md)return null;
    const last=md.LAST===null||md.LAST===undefined||md.LAST===''?null:Number(md.LAST);
    const change=md.LASTCHANGEPRCNT===null||md.LASTCHANGEPRCNT===undefined||md.LASTCHANGEPRCNT===''?null:Number(md.LASTCHANGEPRCNT);
-   return{...sec,...md,SECTYPE:sec.SECTYPE,STATUS:sec.STATUS,BOARDID:sec.BOARDID,TRADEDATE:sessionDate,price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,turnover:Number(md.VALTODAY)||0,volumeToday:Number(md.VOLTODAY)||0};
+   return{...sec,...md,SECTYPE:sec.SECTYPE,STATUS:sec.STATUS,BOARDID:'TQBR',price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,turnover:Number(md.VALTODAY)||0,volumeToday:Number(md.VOLTODAY)||0};
   }).filter(x=>x&&x.change!==null&&Number.isFinite(x.change)&&x.price!==null&&x.price>0);
-  state.leaderSessionDate=sessionDate;
+  state.leaderSessionDate=marketdata.find(x=>String(x.BOARDID||'').trim()==='TQBR'&&x.TRADEDATE)?.TRADEDATE||null;
   resolveNames(state.leaderRows);
   return state.leaderRows.length;
  }catch(e){console.error('MOEX current-session leaders:',e);state.leaderRows=[];state.leaderSessionDate=null;return 0}

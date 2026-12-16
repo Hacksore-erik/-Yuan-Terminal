@@ -262,8 +262,8 @@ async function loadIMOEXMembers(){
   const cols=block.columns.map(x=>String(x).toUpperCase());
   const key=aliases.find(alias=>cols.includes(alias));
   if(!key)continue;
-  const rows=tableRows(block);
-  members=rows.map(row=>String(row[key]??'').trim().toUpperCase()).filter(x=>/^[A-Z0-9._-]{1,24}$/.test(x));
+  const columnIndex=cols.indexOf(key);
+  members=block.data.map(row=>String(row?.[columnIndex]??'').trim().toUpperCase()).filter(x=>/^[A-Z0-9._-]{1,24}$/.test(x));
   if(members.length)break;
  }
  if(!members.length){

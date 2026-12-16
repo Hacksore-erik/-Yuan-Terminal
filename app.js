@@ -186,7 +186,7 @@ async function loadLeaderUniverse(){
    let change=md.LASTCHANGEPRCNT===null||md.LASTCHANGEPRCNT===undefined?null:Number(md.LASTCHANGEPRCNT);
    if(change===null&&last!==null&&Number(sec.PREVPRICE))change=(last/Number(sec.PREVPRICE)-1)*100;
    return{...sec,...md,price:Number.isFinite(last)?last:null,change:Number.isFinite(change)?change:null,turnover:Number(md.VALTODAY)||0,volumeToday:Number(md.VOLTODAY)||0};
-  }).filter(x=>x.SECID&&['1','2'].includes(String(x.SECTYPE||''))&&x.change!==null&&Number.isFinite(x.change));
+  }).filter(x=>x.SECID&&x.change!==null&&Number.isFinite(x.change));
   resolveNames(state.leaderRows);
   return state.leaderRows.length;
  }catch(e){console.error('MOEX leaders universe:',e);state.leaderRows=[];return 0}

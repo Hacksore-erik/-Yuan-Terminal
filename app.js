@@ -109,76 +109,43 @@ async function scan(){
 }
 let fundamentalRequestId=0;
 function normalizeFundRows(payload){
- const found=[],seen=new Set();
- const walk=node=>{
-  if(!node||typeof node!=='object')return;
-  if(Array.isArray(node)){
-   if(node.length&&node.every(v=>v&&typeof v==='object'&&!Array.isArray(v))){
-    node.forEach(v=>{if(!seen.has(v)){seen.add(v);found.push(v)}});
-   }
-   node.forEach(walk);return;
-  }
-  Object.values(node).forEach(walk);
- };
- walk(payload);
- const norm=s=>String(s||'').toLowerCase().replace(/[^a-zа-яё0-9]/gi,'');
- const aliases={
-  year:['year','periodyear','reportyear','год','периодгод'],
-  period:['period','reportperiod','date','periodname','период','отчетныйпериод'],
-  revenue:['revenue','totalrevenue','sales','выручка','netinterestincome','netinterestincome'],
-  profit:['netincome','netprofit','profitforperiod','profitloss','чистаяприбыль','прибыльубыток','netprofitloss'],
-  assets:['totalassets','assets','активы','итогоактивов'],
-  equity:['equity','totalequity','shareholdersequity','capital','капитал','собственныйкапитал'],
-  debt:['totaldebt','debt','borrowings','loansandborrowings','заемныесредства','долг'],
-  cash:['cash','cashandcashequivalents','cashandcashequivalent','денежныесредства'],
-  ebitda:['ebitda','adjustedebitda']
- };
- const get=(o,names)=>{for(const k of Object.keys(o)){if(names.includes(norm(k))){const v=o[k];if(v!==null&&v!==''&&Number.isFinite(Number(v)))return Number(v)}}return null};
- const rows=found.map(o=>{
-  const r={raw:o};Object.keys(aliases).forEach(k=>r[k]=get(o,aliases[k]));
-  if(r.year===null){const p=Object.values(o).find(v=>typeof v==='string'&&/(19|20)\d{2}/.test(v));if(p)r.year=Number(String(p).match(/(19|20)\d{2}/)?.[0])}
-  return r;
- }).filter(r=>Object.keys(aliases).some(k=>r[k]!==null));
- const unique=new Map();
- rows.forEach(r=>{const key=String(r.year??r.period??JSON.stringify(r.raw));if(!unique.has(key))unique.set(key,r)});
+ const aliases={year:['year','periodyear','reportyear','год'],period:['period','reportperiod','date','periodname','период','отчетныйпериод'],revenue:['revenue','totalrevenue','sales','выручка','netinterestincome'],profit:['netincome','netprofit','profitforperiod','profitloss','чистаяприбыль','прибыльубыток','netprofitloss'],assets:['totalassets','assets','активы','итогоактивов'],equity:['equity','totalequity','shareholdersequity','capital','капитал','собственныйкапитал'],debt:['totaldebt','debt','borrowings','loansandborrowings','заемныесредства','долг'],ebitda:['ebitda','adjustedebitda']};
+ const norm=s=>String(s??'').toLowerCase().replace(/[^a-zа-яё0-9]/gi,'');
+ const numeric=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+ const get=(o,names)=>{for(const k of Object.keys(o||{})){if(names.includes(norm(k))&&numeric(o[k]))return Number(o[k])}return null};
+ const rows=[];
+ const add=arr=>{if(!Array.isArray(arr))return;for(const item of arr){if(!item||typeof item!=='object'||Array.isArray(item))continue;const r={raw:item};for(const k of Object.keys(aliases))r[k]=get(item,aliases[k]);if(r.year===null){const v=Object.values(item).find(v=>typeof v==='string'&&/(19|20)\d{2}/.test(v));if(v)r.year=Number(String(v).match(/(19|20)\d{2}/)[0])}if(Object.keys(aliases).some(k=>r[k]!==null))rows.push(r)}};
+ if(Array.isArray(payload))add(payload);else if(payload&&typeof payload==='object'){for(const key of ['data','rows','items','fundamentals','statements','results'])if(Array.isArray(payload[key]))add(payload[key]);if(!rows.length)for(const value of Object.values(payload))if(Array.isArray(value))add(value)}
+ const unique=new Map();for(const r of rows){const key=String(r.year??r.period??JSON.stringify(r.raw));if(!unique.has(key))unique.set(key,r)}
  return [...unique.values()].sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0));
 }
 function fundNumber(v){if(v===null||v===undefined)return'—';return Number(v).toLocaleString('ru-RU',{maximumFractionDigits:1})}
 async function renderFundamental(x){
  const request=++fundamentalRequestId,key='idea-fund-'+x.SECID;
- if(state.market!=='shares'){$('fundamentalForm').innerHTML='<div class="fundamental-empty">Фундаментальная отчётность доступна для акций. Для облигаций и фьючерсов используйте параметры выпуска и контракта.</div>';return}
- const sfera='https://sfera.report/issuer/'+encodeURIComponent(x.SECID);
- const moex='https://www.moex.com/ru/issue.aspx?board=TQBR&code='+encodeURIComponent(x.SECID);
- $('fundamentalForm').innerHTML='<div class="fundamental-toolbar"><div><b>Финансовая отчётность эмитента</b><small>Показатели из раскрытой отчётности · СФЕРА</small></div><div class="fundamental-controls"><select id="fundStandard" aria-label="Стандарт отчётности"><option value="IFRS">МСФО</option><option value="RSBU">РСБУ</option></select><button class="primary-btn" id="reloadFund">Обновить</button></div></div><div class="fundamental-status" id="fundStatus"><span class="spinner"></span> Загружаем финансовые показатели…</div><div class="fundamental-results" id="fundResults"></div><div class="fundamental-footer"><a href="'+sfera+'" target="_blank" rel="noopener">Открыть отчётность и первоисточники в СФЕРЕ ↗</a><a href="'+moex+'" target="_blank" rel="noopener">Карточка эмитента MOEX ↗</a></div>';
- const cached=(()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(e){return{}}})();
- $('fundStandard').value=cached.standard||'IFRS';
+ if(state.market!=='shares'){$('fundamentalForm').innerHTML='<div class="fundamental-empty">Отчётность доступна для акций.</div>';return}
+ const issuerUrl='https://sfera.report/issuer/'+encodeURIComponent(x.SECID);
+ const moexUrl='https://www.moex.com/ru/issue.aspx?board=TQBR&code='+encodeURIComponent(x.SECID);
+ $('fundamentalForm').innerHTML='<div class="fundamental-toolbar"><div><b>Финансовая отчётность эмитента</b><small>Проверенные данные из опубликованных отчётов · СФЕРА</small></div><div class="fundamental-controls"><select id="fundStandard" aria-label="Стандарт отчётности"><option value="IFRS">МСФО</option><option value="RSBU">РСБУ</option></select><button class="primary-btn" id="reloadFund">Обновить</button></div></div><div class="fundamental-status" id="fundStatus"><span class="spinner"></span> Подключаемся к СФЕРЕ…</div><div class="fundamental-results" id="fundResults"></div><div class="fundamental-footer"><a href="'+issuerUrl+'" target="_blank" rel="noopener">Открыть отчётность эмитента в СФЕРЕ ↗</a><a href="'+moexUrl+'" target="_blank" rel="noopener">Карточка эмитента MOEX ↗</a></div>';
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+ $('fundStandard').value=saved.standard||'IFRS';
+ const status=$('fundStatus'),results=$('fundResults'),button=$('reloadFund');
  const load=async()=>{
-  const standard=$('fundStandard').value;
-  $('fundStatus').innerHTML='<span class="spinner"></span> Загружаем '+(standard==='IFRS'?'МСФО':'РСБУ')+' из СФЕРЫ…';
-  $('fundResults').innerHTML='';
+  const standard=$('fundStandard').value;status.innerHTML='<span class="spinner"></span> Запрос '+standard+' · СФЕРА';results.innerHTML='';button.disabled=true;
+  const endpoint='https://sfera.report/api/fundamentals/'+encodeURIComponent(x.SECID)+'?type='+standard;
   try{
-   const data=await getJSON('https://sfera.report/api/fundamentals/'+encodeURIComponent(x.SECID)+'?type='+standard,18000);
+   const data=await getJSON(endpoint,20000);
    if(request!==fundamentalRequestId||state.selected?.SECID!==x.SECID)return;
    const rows=normalizeFundRows(data);
-   if(!rows.length){
-    $('fundStatus').textContent='Источник ответил, но в ответе нет распознанных финансовых строк. Откройте отчётность эмитента по ссылке ниже.';
-    $('fundResults').innerHTML='<div class="fundamental-empty">Нет подтверждённых значений для автоматического отображения.</div>';
-    return;
-   }
-   const latest=rows[0],prev=rows[1];
-   const growth=latest.revenue!==null&&prev?.revenue!==null&&prev.revenue!==0?(latest.revenue/prev.revenue-1)*100:null;
-   const roe=latest.profit!==null&&latest.equity!==null&&latest.equity!==0?latest.profit/latest.equity*100:null;
-   const cards=[['Выручка',latest.revenue,'млн ₽'],['Чистая прибыль',latest.profit,'млн ₽'],['Активы',latest.assets,'млн ₽'],['Собственный капитал',latest.equity,'млн ₽'],['Долг',latest.debt,'млн ₽'],['Операционная EBITDA',latest.ebitda,'млн ₽'],['Рост выручки г/г',growth,'%'],['ROE · расчётный',roe,'%']];
-   $('fundResults').innerHTML='<div class="fund-period-line"><b>Последний доступный период: '+clean(String(latest.year??latest.period??'не указан'))+'</b><span>'+rows.length+' период(а) в ответе</span></div><div class="fundamental-metrics">'+cards.map(([label,value,unit])=>'<div class="fund-metric"><small>'+label+'</small><b>'+(value===null?'—':fundNumber(value))+'</b><span>'+(value===null?'нет данных':unit)+'</span></div>').join('')+'</div><div class="fundamental-table-wrap"><table class="fundamental-table"><thead><tr><th>Период</th><th>Выручка</th><th>Чистая прибыль</th><th>Активы</th><th>Капитал</th></tr></thead><tbody>'+rows.slice(0,6).map(r=>'<tr><td>'+clean(String(r.year??r.period??'—'))+'</td><td>'+fundNumber(r.revenue)+'</td><td>'+fundNumber(r.profit)+'</td><td>'+fundNumber(r.assets)+'</td><td>'+fundNumber(r.equity)+'</td></tr>').join('')+'</tbody></table></div><p class="fundamental-note">Финансовые суммы — в млн ₽, если так указано в источнике. ROE рассчитан как чистая прибыль / капитал за период; это упрощённая оценка. P/E и Net Debt/EBITDA не подставляются без подтверждённых данных о капитализации и долге.</p>';
-   $('fundStatus').textContent='Данные получены из СФЕРЫ · '+standard+' · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-   localStorage.setItem(key,JSON.stringify({standard,loadedAt:Date.now()}));
-  }catch(e){
-   if(request!==fundamentalRequestId)return;
-   $('fundStatus').textContent='Не удалось загрузить данные СФЕРЫ: '+(e.message||'ошибка соединения');
-   $('fundResults').innerHTML='<div class="fundamental-empty">Проверьте соединение. Если браузер блокирует запрос к API (CORS), откройте отчётность эмитента напрямую в СФЕРЕ. Значения не заменяются приблизительными цифрами.</div>';
-  }
+   if(!rows.length){status.textContent='СФЕРА ответила, но не вернула распознанные строки отчётности для '+x.SECID+'.';results.innerHTML='<div class="fundamental-empty">Нет проверенных строк в ответе API. Возможно, у эмитента нет отчётности по выбранному стандарту. Попробуйте переключить МСФО / РСБУ или открыть отчёт напрямую.</div>';return}
+   const latest=rows[0],prev=rows[1],growth=latest.revenue!==null&&prev?.revenue!==null&&prev.revenue!==0?(latest.revenue/prev.revenue-1)*100:null,roe=latest.profit!==null&&latest.equity!==null&&latest.equity!==0?latest.profit/latest.equity*100:null;
+   const cards=[['Выручка',latest.revenue,'млн ₽'],['Чистая прибыль',latest.profit,'млн ₽'],['Активы',latest.assets,'млн ₽'],['Собственный капитал',latest.equity,'млн ₽'],['Долг',latest.debt,'млн ₽'],['EBITDA',latest.ebitda,'млн ₽'],['Рост выручки г/г',growth,'%'],['ROE · расчётный',roe,'%']];
+   results.innerHTML='<div class="fund-period-line"><b>Последний доступный период: '+clean(String(latest.year??latest.period??'не указан'))+'</b><span>'+rows.length+' периодов в ответе API</span></div><div class="fundamental-metrics">'+cards.map(([label,value,unit])=>'<div class="fund-metric"><small>'+label+'</small><b>'+(value===null?'—':fundNumber(value))+'</b><span>'+(value===null?'нет данных':unit)+'</span></div>').join('')+'</div><div class="fundamental-table-wrap"><table class="fundamental-table"><thead><tr><th>Период</th><th>Выручка</th><th>Чистая прибыль</th><th>Активы</th><th>Капитал</th></tr></thead><tbody>'+rows.slice(0,8).map(r=>'<tr><td>'+clean(String(r.year??r.period??'—'))+'</td><td>'+fundNumber(r.revenue)+'</td><td>'+fundNumber(r.profit)+'</td><td>'+fundNumber(r.assets)+'</td><td>'+fundNumber(r.equity)+'</td></tr>').join('')+'</tbody></table></div><p class="fundamental-note">Суммы указаны в млн ₽ согласно формату СФЕРЫ. ROE — расчётное отношение прибыли к капиталу, не готовый показатель источника. Каждая строка должна сверяться с первичным отчётом.</p>';
+   status.textContent='Загружено из СФЕРЫ · '+standard+' · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+   try{localStorage.setItem(key,JSON.stringify({standard,loadedAt:Date.now()}))}catch(e){}
+  }catch(e){if(request!==fundamentalRequestId)return;status.textContent='API СФЕРЫ недоступен из браузера: '+(e.message||'ошибка сети');results.innerHTML='<div class="fundamental-empty">Данные не подменяем оценками. Если это ошибка CORS, встроенная загрузка требует серверного прокси. Отчёт эмитента можно открыть по ссылке ниже.</div>'}
+  finally{if(request===fundamentalRequestId)button.disabled=false}
  };
- $('fundStandard').onchange=load;$('reloadFund').onclick=load;load();
+ $('fundStandard').onchange=load;button.onclick=load;load();
 }
 function atr(c,n=14){if(c.length<n+1)return null;let tr=[];for(let i=c.length-n;i<c.length;i++){let h=Number(c[i].high),l=Number(c[i].low),pc=Number(c[i-1].close);tr.push(Math.max(h-l,Math.abs(h-pc),Math.abs(l-pc)))}return tr.reduce((a,b)=>a+b,0)/tr.length}
 function renderTradePlan(c){const closes=c.map(z=>Number(z.close)).filter(Number.isFinite),last=Number(state.selected?.price)||closes.at(-1),s20=sma(closes,20),s50=sma(closes,50),rv=rsi(closes),vol=atr(c);const bullish=closes.length>=50&&last>s20&&s20>s50&&rv!==null&&rv>=45&&rv<=68;const box=$('tradePlan');if(!box)return;if(!bullish||!vol||!last){box.innerHTML='<div class="plan-empty"><b>Пока нет подтверждённого сценария на покупку</b><span>Для входа ждём согласования тренда, SMA20/SMA50 и RSI. Не открывайте сделку только по одному индикатору.</span></div>';return}const risk=Math.max(vol*1.5,last*.025),entry=last,stop=entry-risk,target=entry+risk*2,ret=(target/entry-1)*100,stopPct=(stop/entry-1)*100,days=Math.max(5,Math.min(20,Math.round((entry/vol)*.35)));box.innerHTML='<div class="plan-grid"><div><small>ВОЗМОЖНЫЙ ВХОД</small><b>'+fmt(entry,2)+' ₽</b></div><div><small>ЦЕЛЬ ВЫХОДА</small><b class="positive">'+fmt(target,2)+' ₽</b></div><div><small>ЗАЩИТНЫЙ СТОП</small><b class="negative">'+fmt(stop,2)+' ₽</b></div><div><small>ГОРИЗОНТ</small><b>'+days+'–'+(days+5)+' сессий</b></div><div><small>ПОТЕНЦИАЛ ДО ЦЕЛИ</small><b class="positive">+'+fmt(ret,2)+'%</b></div><div><small>РИСК ДО СТОПА</small><b class="negative">'+fmt(stopPct,2)+'%</b></div></div><div class="position-calc"><b>Калькулятор позиции</b><div class="position-inputs"><label>Капитал, ₽<input id="positionCapital" type="number" min="0" value="100000"></label><label>Риск на сделку, %<input id="positionRisk" type="number" min=".1" max="5" step=".1" value="1"></label></div><div id="positionResult" class="position-result"></div></div><p class="plan-foot">Расчётный сценарий по дневным свечам: ATR(14), SMA20/50 и RSI(14). Вход — ориентир по последней цене, цель — 2R. Комиссии, гэпы и проскальзывание не учтены. Это не прогноз и не гарантия доходности.</p>';const calc=()=>{const capital=Math.max(0,Number($('positionCapital').value)||0),riskPct=Math.max(.1,Math.min(5,Number($('positionRisk').value)||1)),riskCash=capital*riskPct/100,qty=Math.min(Math.floor(capital/entry),Math.floor(riskCash/(entry-stop))),cost=qty*entry;$('positionResult').innerHTML='Количество: <b>'+qty.toLocaleString('ru-RU')+' шт.</b> · Объём позиции: <b>'+fmt(cost,0)+' ₽</b> · Риск до стопа: <b>'+fmt(qty*(entry-stop),0)+' ₽</b>'};$('positionCapital').oninput=calc;$('positionRisk').oninput=calc;calc()}

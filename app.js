@@ -85,26 +85,47 @@ function setIndexQuote(value,change){
  if(changeEl){changeEl.textContent=changeText;changeEl.className=Number.isFinite(c)?(c>=0?'positive':'negative'):'muted'}
  if(overviewChange){overviewChange.textContent=changeText;overviewChange.className=Number.isFinite(c)?(c>=0?'positive':'negative'):'muted'}
 }
+let indexRequestId=0;
 async function loadIndex(){
- let quote=null;
- try{
-  const j=await getJSON(API+'/engines/stock/markets/index/securities/IMOEX.json?iss.meta=off&iss.only=marketdata,securities&marketdata.columns=SECID,LAST,LASTVALUE,LASTCHANGEPRCNT,VALUE,CURRENTVALUE&securities.columns=SECID,SHORTNAME');
-  const rows=tableRows(j.marketdata),row=rows.find(x=>x.SECID==='IMOEX')||rows[0]||{};
-  const value=[row.LAST,row.LASTVALUE,row.CURRENTVALUE,row.VALUE].map(Number).find(n=>Number.isFinite(n)&&n>0);
-  const change=Number(row.LASTCHANGEPRCNT);
-  if(value)quote={value,change:Number.isFinite(change)?change:null};
-  if(quote)setIndexQuote(quote.value,quote.change);
- }catch(e){console.warn('IMOEX quote request failed',e)}
+ const request=++indexRequestId;
+ let quote=null,errors=[];
+ const columns='SECID,CURRENTVALUE,CHANGE,VALUE,UPDATETIME';
+ const endpoints=[
+  API+'/engines/stock/markets/index/securities/IMOEX.json?iss.meta=off&iss.only=marketdata&marketdata.columns='+columns,
+  API+'/engines/stock/markets/index/securities.json?iss.meta=off&iss.only=marketdata&marketdata.columns='+columns
+ ];
+ for(const url of endpoints){
+  try{
+   const j=await getJSON(url,12000),rows=tableRows(j.marketdata),row=rows.find(x=>String(x.SECID).toUpperCase()==='IMOEX')||rows[0];
+   if(!row)throw Error('MOEX ISS не вернул строку IMOEX');
+   const value=[row.CURRENTVALUE,row.LAST,row.LASTVALUE,row.VALUE].map(Number).find(n=>Number.isFinite(n)&&n>0);
+   const rawChange=[row.CHANGE,row.LASTCHANGEPRCNT,row.CHANGEPRCNT].map(Number).find(n=>Number.isFinite(n));
+   if(value){quote={value,change:rawChange??null,updated:row.UPDATETIME||null};break}
+   throw Error('В ответе MOEX нет текущего значения индекса');
+  }catch(e){errors.push(e.message||'ошибка запроса')}
+ }
+ if(request!==indexRequestId)return;
+ if(quote){
+  setIndexQuote(quote.value,quote.change);
+  const stamp=$('imoexChange'),overviewStamp=$('overviewIndexChange');
+  const label=quote.updated?'MOEX · '+quote.updated:'MOEX · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  if(stamp)stamp.title=label;if(overviewStamp)overviewStamp.title=label;
+ }
  await loadIndexHistory();
+ if(request!==indexRequestId)return;
  if(!quote){
   const last=state.indexCandles.at(-1),prev=state.indexCandles.at(-2);
   const close=Number(last?.close),previous=Number(prev?.close);
   if(Number.isFinite(close)&&close>0){
    const change=Number.isFinite(previous)&&previous>0?(close/previous-1)*100:null;
    setIndexQuote(close,change);
+   const label='Резерв: последняя дневная свеча MOEX · '+(last.begin||'дата не указана');
+   if($('imoexChange'))$('imoexChange').title=label;
+   if($('overviewIndexChange'))$('overviewIndexChange').title=label;
   }else{
    setIndexQuote(null,null);
-   if($('imoexChange'))$('imoexChange').textContent='Индекс временно недоступен';
+   if($('imoexChange')){$('imoexChange').textContent='Индекс временно недоступен';$('imoexChange').title=errors.join(' · ')}
+   if($('overviewIndexChange'))$('overviewIndexChange').title=errors.join(' · ');
   }
  }
 }

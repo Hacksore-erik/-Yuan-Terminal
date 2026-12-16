@@ -2,8 +2,7 @@
 (()=> {
 const $=id=>document.getElementById(id);
 const feeds=[
- {id:'MOEX ISS',type:'moex',url:'https://iss.moex.com/iss/sitenews.json?iss.meta=off&iss.only=sitenews&limit=100'},
- {id:'Финам · Новости компаний',type:'rss',urls:['https://www.finam.ru/analysis/conews/rsspoint','https://www.finam.ru/analysis/conews/rsspoint/']},
+ {id:'Финам · Новости компаний',type:'rss',urls:['https://www.finam.ru/analysis/conews/rsspoint/','https://www.finam.ru/analysis/conews/rsspoint']},
  {id:'Smart-Lab · Новости',type:'rss',urls:['https://smart-lab.ru/allnews/rss/','https://smart-lab.ru/news/rss']}
 ];
 const issuers=[
@@ -14,22 +13,32 @@ let items=[],visible=30,filter='all',sourceStatus={};
 const aiConfig=window.YUAN_AI_CONFIG||{mode:'test',workerUrl:''};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function identify(text){const t=String(text||'').toLocaleLowerCase('ru-RU');const found=[];for(const a of aliases){if(a.needle.length<3)continue;const re=new RegExp('(^|[^a-zа-яё0-9])'+a.needle.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-zа-яё0-9]|$)','i');if(re.test(t)&&!found.some(x=>x.ticker===a.ticker))found.push({ticker:a.ticker,name:a.name})}return found}
-function dateVal(v){const d=new Date(v);return Number.isNaN(+d)?null:d}
-function normalizeMOEX(json){const b=json.sitenews||{},cols=b.columns||[],rows=b.data||[];return rows.map(r=>{const x=Object.fromEntries(cols.map((c,i)=>[c,r[i]]));const title=x.title||x.name||x.text||'Новость Московской биржи';return {id:'moex-'+(x.id||title),title,description:x.body||x.text||'',date:dateVal(x.published_at||x.date||x.created_at),source:'MOEX ISS',url:x.url&&/^https?:/.test(x.url)?x.url:'https://www.moex.com/ru/news/',companies:identify(title+' '+(x.body||'')),kind:'market'}})}
+function dateVal(v){
+ if(!v)return null;
+ const raw=String(v).trim();
+ const d=new Date(raw);
+ if(!Number.isNaN(+d))return d;
+ const ru=raw.match(/^(\\d{1,2})[.\\-/](\\d{1,2})[.\\-/](\\d{4})(?:\\s+(\\d{1,2}):(\\d{2})(?::(\\d{2}))?)?/);
+ if(ru)return new Date(+ru[3],+ru[2]-1,+ru[1],+(ru[4]||0),+(ru[5]||0),+(ru[6]||0));
+ return null;
+}
 function parseRSS(xml,source){
  const doc=new DOMParser().parseFromString(xml,'application/xml');
  if(doc.querySelector('parsererror'))throw Error('Источник вернул некорректный XML/RSS');
- const items=[...doc.querySelectorAll('item')],entries=[...doc.querySelectorAll('entry')],nodes=items.length?items:entries;
+ const nodes=[...doc.getElementsByTagName('item')];
+ const entries=[...doc.getElementsByTagName('entry')];
+ const records=nodes.length?nodes:entries;
  const read=(node,names)=>{for(const name of names){const el=node.getElementsByTagName(name)[0]||node.getElementsByTagNameNS('*',name)[0];if(el?.textContent?.trim())return el.textContent.trim()}return ''};
- return nodes.map((node,i)=>{
+ return records.map((node,i)=>{
   const title=read(node,['title'])||'Без заголовка';
   const description=read(node,['description','encoded','summary','content']);
-  const linkNode=node.getElementsByTagName('link')[0];
-  const link=linkNode?.getAttribute('href')||read(node,['link','guid']);
-  const date=read(node,['pubDate','published','updated','date']);
-  const clean=description.replace(/<!\[CDATA\[|\]\]>/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').trim().slice(0,500);
+  const links=[...node.getElementsByTagName('link')];
+  const linkNode=links.find(el=>!el.getAttribute('rel')||el.getAttribute('rel')==='alternate')||links[0];
+  const link=linkNode?.getAttribute('href')||linkNode?.textContent?.trim()||read(node,['guid','id']);
+  const date=read(node,['pubDate','published','updated','dc:date','date']);
+  const clean=description.replace(/<!\\[CDATA\\[|\\]\\]>/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\\s+/g,' ').trim().slice(0,700);
   const fallback=source.includes('Smart-Lab')?'https://smart-lab.ru/news/':'https://www.finam.ru/analysis/conews/';
-  return {id:source+'-'+(link||i),title,description:clean,date:dateVal(date),source,url:/^https?:\/\//i.test(link)?link:fallback,companies:identify(title+' '+clean),kind:'company'};
+  return {id:source+'-'+(link||title||i),title,description:clean,date:dateVal(date),source,url:/^https?:\\/\\//i.test(link)?link:fallback,companies:identify(title+' '+clean),kind:'company'};
  });
 }
 const PROXIES=[
@@ -38,31 +47,30 @@ const PROXIES=[
  url=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)
 ];
 async function requestText(urls){
- const errors=[];
  const variants=(Array.isArray(urls)?urls:[urls]).filter(Boolean);
- const targets=variants.flatMap((url,index)=>[url,...PROXIES.map(make=>make(url))].map((target,i)=>({target,variant:index,proxy:i})));
- for(const attempt of targets){
-  const {target,variant,proxy}=attempt,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);
+ const attempts=variants.flatMap((url,index)=>[url,...PROXIES.map(make=>make(url))].map((target,i)=>({target,variant:index,proxy:i})));
+ const errors=[];
+ const controllers=[];
+ const jobs=attempts.map(async attempt=>{
+  const controller=new AbortController();controllers.push(controller);
+  const timer=setTimeout(()=>controller.abort(),8500);
   try{
-   const r=await fetch(target,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'follow',signal:controller.signal,headers:{'Accept':'application/rss+xml, application/atom+xml, application/xml, text/xml, application/json, */*'}});
+   const r=await fetch(attempt.target,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'follow',signal:controller.signal,headers:{'Accept':'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'}});
    if(!r.ok)throw Error('HTTP '+r.status);
    const body=await r.text();
    if(!body.trim())throw Error('Пустой ответ');
-   if(/^\s*<!doctype html|^\s*<html/i.test(body))throw Error('Вместо RSS получена HTML-страница');
-   return {body,via:(variant?'альтернативный URL · ':'')+(proxy===0?'напрямую':'прокси '+proxy)};
-  }catch(e){errors.push((e.name==='AbortError'?'тайм-аут':e.message||'ошибка сети'))}
+   if(/^\\s*<!doctype html|^\\s*<html/i.test(body))throw Error('Вместо RSS получена HTML-страница');
+   if(!/<(?:rss|feed|rdf:RDF|item|entry)(?:\\s|>)/i.test(body))throw Error('Ответ не похож на RSS/Atom');
+   return {body,via:(attempt.variant?'альтернативный URL · ':'')+(attempt.proxy===0?'напрямую':'прокси '+attempt.proxy)};
+  }catch(e){errors.push(e.name==='AbortError'?'тайм-аут':e.message||'ошибка сети');throw e}
   finally{clearTimeout(timer)}
- }
- throw Error([...new Set(errors)].join(' → '));
+ });
+ try{return await Promise.any(jobs)}
+ catch{throw Error([...new Set(errors)].slice(0,8).join(' → ')||'Все варианты подключения недоступны')}
+ finally{controllers.forEach(x=>x.abort())}
 }
 async function fetchFeed(feed){
  const result=await requestText(feed.urls||feed.url);
- if(feed.type==='moex'){
-  let json;try{json=JSON.parse(result.body)}catch{throw Error('Некорректный JSON MOEX ('+result.via+')')}
-  const rows=normalizeMOEX(json);
-  if(!rows.length)throw Error('MOEX ответила, но список новостей пуст ('+result.via+')');
-  return {items:rows,via:result.via};
- }
  const rows=parseRSS(result.body,feed.id);
  if(!rows.length)throw Error('RSS доступен, но не содержит item/entry ('+result.via+')');
  return {items:rows,via:result.via};
@@ -106,11 +114,11 @@ function updateSourceList(){
  $('newsConnection').textContent=ok?'ИСТОЧНИКИ: '+ok+'/'+feeds.length:'ИСТОЧНИКИ НЕДОСТУПНЫ';
 }
 function moscowYesterdayStart(){const now=new Date(Date.now()+3*60*60*1000);return Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()-1)-3*60*60*1000}
-function merge(list){const seen=new Set(),from=moscowYesterdayStart();return list.filter(x=>{if(!x.date||x.date.getTime()<from)return false;const key=(x.url||x.title).toLowerCase().replace(/\\?.*$/,'');if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>b.date-a.date)}
+function merge(list){const seen=new Set(),from=moscowYesterdayStart();return list.filter(x=>{if(x.date&&x.date.getTime()<from)return false;const key=(x.url||x.title).toLowerCase().replace(/[?#].*$/,'').replace(/\\/$/,'');if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>(b.date?.getTime()||0)-(a.date?.getTime()||0))}
 function render(){const q=$('newsSearch').value.trim().toLocaleLowerCase('ru-RU'),sort=$('newsSort').value;let list=items.filter(x=>filter==='company'?x.companies.length>0:filter==='market'?x.companies.length===0:true);if(q)list=list.filter(x=>(x.title+' '+x.description+' '+x.companies.map(c=>c.ticker+' '+c.name).join(' ')).toLocaleLowerCase('ru-RU').includes(q));list.sort((a,b)=>sort==='old'?(a.date||0)-(b.date||0):sort==='importance'?analyzeHeadline(b).importance-analyzeHeadline(a).importance:(b.date||0)-(a.date||0));$('newsFeedCount').textContent=list.length+' публикаций';$('newsTotal').textContent=items.length;$('newsCompanies').textContent=new Set(items.flatMap(x=>x.companies.map(c=>c.ticker))).size;$('newsLoadMore').hidden=list.length<=visible;
  if(!list.length){$('newsFeed').innerHTML='<div class="news-empty">По выбранным условиям публикаций не найдено.<br>Попробуйте другой фильтр или обновите ленту.</div>';return}
  $('newsFeed').innerHTML=list.slice(0,visible).map(x=>{const a=x.analysis||analyzeHeadline(x);return '<article class="news-item"><div class="news-item-meta"><span>'+timeText(x.date)+'</span><span>·</span><span class="news-source-tag">'+esc(x.source)+'</span>'+(x.companies.length?x.companies.slice(0,3).map(c=>'<span class="news-company-tag">'+esc(c.ticker)+' · '+esc(c.name)+'</span>').join(''):'')+'</div><h3>'+esc(x.title)+'</h3>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+analysisMarkup(a)+'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a></article>'}).join('')}
-async function refresh(){ $('newsFeed').innerHTML='<div class="news-loading"><span class="news-spinner"></span> Загружаем новости с 00:00 вчерашнего дня по Москве…</div>';$('newsRefresh').textContent='…';sourceStatus={};const results=await Promise.allSettled(feeds.map(fetchFeed));let merged=[];results.forEach((r,i)=>{sourceStatus[feeds[i].id]=r.status==='fulfilled'?{ok:true,error:'Получено через '+r.value.via+' · '+r.value.items.length+' в ленте'}:{ok:false,error:r.reason?.message||'Ошибка загрузки'};if(r.status==='fulfilled')merged.push(...r.value.items)});items=merge(merged);visible=60;updateSourceList();$('newsUpdated').textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('newsRefresh').textContent='↻';$('newsRange')?.replaceChildren(document.createTextNode('Период: с '+new Date(moscowYesterdayStart()).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'})+' МСК · '+items.length+' новостей'));if(!items.length){$('newsFeed').innerHTML='<div class="news-empty news-error">За вчера и сегодня публикаций с корректной датой не получено. RSS-ленты могут отдавать ограниченное число последних записей; проверьте доступность источников и повторите загрузку.<br><a href="https://www.finam.ru/publications/section/companies/" target="_blank" rel="noopener">Новости компаний Финам ↗</a> · <a href="https://smart-lab.ru/news/" target="_blank" rel="noopener">Новости Smart-Lab ↗</a></div>';}else render()}
+let refreshing=false;\nasync function refresh(){if(refreshing)return;refreshing=true;$('newsRefresh').disabled=true; $('newsFeed').innerHTML='<div class="news-loading"><span class="news-spinner"></span> Загружаем новости Финам и Smart-Lab с 00:00 вчерашнего дня по Москве…</div>';$('newsRefresh').textContent='…';sourceStatus={};const results=await Promise.allSettled(feeds.map(fetchFeed));let merged=[];results.forEach((r,i)=>{sourceStatus[feeds[i].id]=r.status==='fulfilled'?{ok:true,error:'Получено через '+r.value.via+' · '+r.value.items.length+' в ленте'}:{ok:false,error:r.reason?.message||'Ошибка загрузки'};if(r.status==='fulfilled')merged.push(...r.value.items)});items=merge(merged);visible=60;updateSourceList();$('newsUpdated').textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('newsRefresh').textContent='↻';$('newsRefresh').disabled=false;refreshing=false;$('newsRange')?.replaceChildren(document.createTextNode('Период: с '+new Date(moscowYesterdayStart()).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'})+' МСК · '+items.length+' новостей'));if(!items.length){$('newsFeed').innerHTML='<div class="news-empty news-error">За выбранный период не получено публикаций с датой. Проверьте ошибки источников справа и повторите загрузку.<br><a href="https://www.finam.ru/publications/section/companies/" target="_blank" rel="noopener">Новости компаний Финам ↗</a> · <a href="https://smart-lab.ru/news/" target="_blank" rel="noopener">Новости Smart-Lab ↗</a></div>';}else render()}
 $('newsRefresh').addEventListener('click',refresh);$('newsSearch').addEventListener('input',()=>{visible=30;render()});$('newsSort').addEventListener('change',render);$('newsFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;visible=30;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});$('newsLoadMore').addEventListener('click',()=>{visible+=30;render()});
 const aiButton=$('newsAiTest');
 if(aiButton)aiButton.addEventListener('click',runAiTest);

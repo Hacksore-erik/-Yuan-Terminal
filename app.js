@@ -189,10 +189,9 @@ function moscowParts(){
 }
 function moscowDate(){const p=moscowParts();return p.year+'-'+p.month+'-'+p.day}
 function quoteFreshness(x,calendar){
- const price=Number(x?.price),tradeDate=String(x?.TRADEDATE||'').slice(0,10),today=moscowDate(),parts=moscowParts();
+ const price=Number(x?.price),tradeDate=String(x?.TRADEDATE||'').slice(0,10),today=moscowDate(),parts=moscowParts(),rawTime=String(x?.TIME||x?.UPDATETIME||'').trim();
  if(!Number.isFinite(price)||price<=0)return{stale:true,age:null,time:'н/д',reason:'MOEX не вернула корректную цену'};
  if(!/^\d{4}-\d{2}-\d{2}$/.test(tradeDate))return{stale:true,age:null,time:'н/д',reason:'Нет TRADEDATE ни в индивидуальной котировке, ни в общем снимке рынка; время сделки: '+(rawTime||'отсутствует')};
- const rawTime=String(x?.TIME||x?.UPDATETIME||'').trim();
  const m=rawTime.match(/(?:^|\s)(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
  const time=m?m[1].padStart(2,'0')+':'+m[2]+(m[3]?':'+m[3]:''):'н/д';
  const ageSessions=tradingSessionAgeDays(tradeDate,today,calendar);
@@ -356,7 +355,7 @@ async function scan(){
   while(state.loadingMarkets.shares)await new Promise(resolve=>setTimeout(resolve,120));
   const loaded=await loadMarket('shares');
   if(!loaded){recordError('E0001','Список инструментов','MOEX не обновила список акций');throw Error('E0001 · MOEX не обновила список акций')}
-  const universe=(state.all.shares||[]).filter(x=>x.SECID&&!isFundInstrument(x));
+  const universe=(state.all.shares||[]).filter(x=>x.SECID&&!/^RU[0-9A-Z]{10}$/.test(String(x.SECID))&&!isFundInstrument(x));
   const ranked=universe.slice().sort((a,b)=>(Number(b.turnover)||0)-(Number(a.turnover)||0));
   const pool=ranked.slice(0,scannerSettings.universe);
   if(!pool.length){recordError('E0002','Список инструментов','MOEX не вернула акции TQBR');throw Error('E0002 · MOEX не вернула акции TQBR')}
@@ -371,7 +370,7 @@ async function scan(){
    const results=await Promise.all(batch.map(async base=>{
     const [q,c]=await Promise.allSettled([
      loadScannerQuote(base),
-     getJSON(API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(base.SECID)+'/candles.json?from='+encodeURIComponent(new Date(Date.now()-90*86400000).toISOString().slice(0,10))+'&till='+encodeURIComponent(moscowDate())+'&interval=24&iss.meta=off&limit=500',18000)
+     getJSON(API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(base.SECID)+'/candles.json?from='+encodeURIComponent(new Date(Date.now()-180*86400000).toISOString().slice(0,10))+'&till='+encodeURIComponent(moscowDate())+'&interval=24&iss.meta=off&limit=500',18000)
     ]);
     if(q.status!=='fulfilled'){quoteErrors++;recordError('E1001','Котировка',q.reason?.message||'Не удалось получить индивидуальную котировку',base.SECID);return null}
     if(c.status!=='fulfilled'){failed++;recordError('E2001','Свечная история',c.reason?.message||'Не удалось загрузить свечи MOEX',base.SECID);return null}

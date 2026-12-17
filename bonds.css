@@ -250,3 +250,81 @@ html.bonds-page .bond-extra-metric b{
 }
 
 html.bonds-page .bond-sort-control{display:grid;gap:5px;min-width:170px;color:#718197;font-size:10px;font-weight:650}html.bonds-page .bond-sort-control select{height:36px;min-width:170px;padding:0 30px 0 10px;border:1px solid #e2e8ef;border-radius:8px;background:#fff;color:#344a61;font:11px system-ui;cursor:pointer}html.bonds-page .bond-sort-control select:focus{outline:none;border-color:#9bb7d5;box-shadow:0 0 0 3px #739bc21a}@media(max-width:520px){html.bonds-page .bond-sort-control,html.bonds-page .bond-sort-control select{width:100%;min-width:0}}
+
+/* v20: СканОблиг — обновлённый фирменный баннер */
+html.bonds-page .bond-hero-banner{
+ min-height:202px;
+ padding:30px 34px;
+ border:1px solid #244c70;
+ border-radius:22px;
+ background:
+  radial-gradient(ellipse at 78% 12%,#7eb5df26 0,transparent 34%),
+  radial-gradient(ellipse at 94% 100%,#7f9dcb24 0,transparent 38%),
+  linear-gradient(116deg,#10243b 0%,#183b5b 48%,#254f70 100%);
+ box-shadow:0 16px 38px #132f4d20,inset 0 1px 0 #ffffff12;
+}
+html.bonds-page .bond-hero-banner:before{
+ content:"";
+ position:absolute;z-index:0;inset:0;pointer-events:none;opacity:.22;
+ background-image:linear-gradient(#c4d9ea12 1px,transparent 1px),linear-gradient(90deg,#c4d9ea12 1px,transparent 1px);
+ background-size:34px 34px;
+ mask-image:linear-gradient(90deg,transparent 25%,#000 100%);
+}
+html.bonds-page .bond-hero-banner:after{
+ background:radial-gradient(circle at 76% 48%,#9dc8e52b 0,transparent 27%),linear-gradient(90deg,transparent 48%,#ffffff08);
+}
+html.bonds-page .bond-hero-banner .bond-page-intro{max-width:640px}
+html.bonds-page .bond-hero-banner .bond-eyebrow{
+ display:inline-flex;gap:10px;align-items:center;padding:7px 10px;
+ border:1px solid #d5e7f326;border-radius:30px;background:#ffffff0b;
+ color:#c0d5e7;font-size:9px;letter-spacing:1.35px;
+}
+html.bonds-page .bond-hero-banner .bond-page-intro h1{
+ margin:15px 0 9px;font-size:clamp(34px,4vw,48px);
+ letter-spacing:-2px;line-height:1.04;
+}
+html.bonds-page .bond-hero-banner .bond-page-intro h1 span{color:#8fc0e7}
+html.bonds-page .bond-hero-banner .bond-page-intro p{
+ max-width:540px;color:#c5d5e3;font-size:13px;line-height:1.7;
+}
+html.bonds-page .bond-hero-banner .bond-page-actions{
+ align-self:center;gap:9px;padding:0;
+}
+html.bonds-page .bond-hero-banner .bond-source-pill{
+ padding:9px 12px;border-color:#ffffff20;background:#ffffff0d;
+ color:#e4eff8;font-size:10px;
+}
+html.bonds-page .bond-hero-banner .bond-update-label{
+ color:#c0d1df;font-size:10px;
+}
+html.bonds-page .bond-hero-banner .bond-refresh-button{
+ height:38px;padding:0 14px;border:1px solid #a9c8e34d;
+ border-radius:10px;background:#e8f3fb;color:#183b59;
+ font-size:11px;font-weight:750;box-shadow:0 4px 12px #081b2c25;
+ transition:transform .18s ease,background .18s ease;
+}
+html.bonds-page .bond-hero-banner .bond-refresh-button:hover{
+ transform:translateY(-1px);background:#fff;
+}
+html.bonds-page .bond-hero-art{right:25%;opacity:.9}
+html.bonds-page .bond-hero-coin{
+ width:92px;height:92px;border-color:#d6e8f65c;
+ background:linear-gradient(145deg,#d9ebf52b,#ffffff08);
+ box-shadow:inset 0 1px 16px #ffffff20,0 14px 40px #071a2c55;
+ color:#f0f7fc;font-size:39px;
+}
+html.bonds-page .bond-orbit-one{border-color:#c5dced40}
+html.bonds-page .bond-orbit-two{border-color:#c5dced30}
+@media(max-width:800px){
+ html.bonds-page .bond-hero-banner{padding:24px 22px;gap:18px}
+ html.bonds-page .bond-hero-banner .bond-page-actions{align-self:flex-start}
+ html.bonds-page .bond-hero-art{right:5%;opacity:.45}
+}
+@media(max-width:520px){
+ html.bonds-page .bond-hero-banner{padding:21px 17px;gap:15px}
+ html.bonds-page .bond-hero-banner .bond-page-intro h1{font-size:36px}
+ html.bonds-page .bond-hero-banner .bond-page-intro p{max-width:330px;font-size:12px}
+ html.bonds-page .bond-hero-art{right:-55px;top:38%;opacity:.22}
+ html.bonds-page .bond-hero-banner .bond-page-actions{display:flex;align-items:center;flex-wrap:wrap}
+ html.bonds-page .bond-hero-banner .bond-source-pill{padding:7px 9px}
+}

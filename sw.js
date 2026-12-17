@@ -1,4 +1,4 @@
-const CACHE='idea-scanner-bonds-39';
+const CACHE='idea-scanner-bonds-40';
 const CORE=['./','./index.html','./confirmation.html','./shares.html','./bonds.html','./futures.html','./scanner.html','./journal.html','./watchlist.html','./styles.css','./auth.css','./bonds.css','./js/bonds.js','./js/auth.js','./js/core.js','./js/market.js','./js/journal.js','./js/scanner.js','./js/detail.js','./js/bootstrap.js','./js/sidebar.js','./news.html','./news.css','./news.js','./news-feed.json','./ai-config.js','./manifest.json','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

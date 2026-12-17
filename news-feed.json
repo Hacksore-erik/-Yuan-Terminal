@@ -1,9 +1,21 @@
 {
-  "updatedAt": "2026-12-17T16:57:32.467206+00:00",
+  "updatedAt": "2026-12-17T21:05:41.562316+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Инфляция и новые санкции продавили индекс МосБиржи под уровень 2200",
+          "description": "А завтра инвесторам предстоит оценить решение ЦБ по ключевой ставке...<a href=\"https://www.finam.ru/publications/item/inflyatsiya-i-novye-sanktsii-prodavili-indeks-mosbirzhi-pod-uroven-2200-20261217-2100/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/inflyatsiya-i-novye-sanktsii-prodavili-indeks-mosbirzhi-pod-uroven-2200-20261217-2100/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-17T16:51:34+00:00"
+        },
+        {
+          "title": "Полномочия Владимира Колмогорова на посту гендиректора «Эн+ Груп» продлены до 31 декабря 2027 года",
+          "description": "Колмогоров возглавляет «Эн+ Груп» с мая 2024 года...<a href=\"https://www.finam.ru/publications/item/polnomochiya-vladimira-kolmogorova-na-postu-gendirektora-en-grup-prodleny-do-31-dekabrya-2027-goda-20261217-2022/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/polnomochiya-vladimira-kolmogorova-na-postu-gendirektora-en-grup-prodleny-do-31-dekabrya-2027-goda-20261217-2022/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-17T17:17:34+00:00"
+        },
         {
           "title": "Сбор зерна в России в 2026 году вырос до 145 млн тонн",
           "description": "Аграрии собрали порядка 96 млн тонн пшеницы...<a href=\"https://www.finam.ru/publications/item/sbor-zerna-v-rossii-v-2026-godu-vyros-do-145-mln-tonn-20261217-1941/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -591,18 +603,6 @@
           "description": "К концу 2027 года биржа может запустить на срочном рынке событийные контракты...<a href=\"https://www.finam.ru/publications/item/mosbirzha-izuchaet-vozmozhnost-zapuska-analoga-rynkov-prognozov-20261214-1256/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/mosbirzha-izuchaet-vozmozhnost-zapuska-analoga-rynkov-prognozov-20261214-1256/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-14T09:56:53+00:00"
-        },
-        {
-          "title": "Акционеры «Диасофта» получат промежуточные дивиденды в размере 16 рублей на акцию",
-          "description": "Закрытие дивидендного реестра - 22 декабря...<a href=\"https://www.finam.ru/publications/item/aktsionery-diasofta-poluchat-promezhutochnye-dividendy-v-razmere-16-rubley-na-aktsiyu-20261214-1251/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/aktsionery-diasofta-poluchat-promezhutochnye-dividendy-v-razmere-16-rubley-na-aktsiyu-20261214-1251/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-14T09:51:34+00:00"
-        },
-        {
-          "title": "Мосбиржа откажется от пауз в торгах в выходные после запуска второго торгового контура",
-          "description": "Его запуск запланирован на сентябрь 2027 года...<a href=\"https://www.finam.ru/publications/item/mosbirzha-otkazhetsya-ot-pauz-v-torgakh-v-vykhodnye-posle-zapuska-vtorogo-torgovogo-kontura-20261214-1001/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/mosbirzha-otkazhetsya-ot-pauz-v-torgakh-v-vykhodnye-posle-zapuska-vtorogo-torgovogo-kontura-20261214-1001/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-14T07:01:36+00:00"
         }
       ],
       "count": 100,
@@ -617,6 +617,48 @@
           "title": "🔥 по комментам",
           "description": "",
           "link": "https://smart-lab.ru/news/list/order_by_comment/desc/",
+          "pubDate": ""
+        },
+        {
+          "title": "Глава МИД Ирана: обмен сообщениями с США есть, но серьезных переговоров сейчас не ведется",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389101.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Трамп о Кевине Уорше: Пока я разочарован, но посмотрим, что будет дальше",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389099.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Арахамия оценил вероятность завершения конфликта на Украине в 2027 г. в 25%",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389090.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Сенат США также проголосовал за публикацию файлов Эпштейна",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389079.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Казахстанская группа рассматривала покупку российского бизнеса Райффайзенбанка — Reuters",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389064.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Хакеры похитили криптовалюту на рекордные $10 млрд за 2026 г. — Chainalysis",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389056.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Палата представителей США проголосовала за преодоление вето Трампа на публикацию файлов Эпштейна",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389043.php",
           "pubDate": ""
         },
         {
@@ -878,57 +920,9 @@
           "pubDate": ""
         },
         {
-          "title": "Аксаков: Мой прогноз на завтра - ставка останется на уровне 14%. Хотя инфляция, к сожалению, в последнее время демонстрировала рост",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388854.php",
-          "pubDate": ""
-        },
-        {
-          "title": "СД ТМК сегодня рассматривает цену выкупа акций Общества",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388851.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Минвостокразвития: Отгрузка нефти с проекта «Восток ойл» на Таймыре в 2027 году составит 30 млн тонн. Ресурсная база проекта - 7 млрд тонн нефти",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388849.php",
-          "pubDate": ""
-        },
-        {
-          "title": "📉📈Индекс Мосбиржи отказался снижаться после принятия 22-го пакета санкций ЕС, ожидая заседание ЦБ, где регулятор может повысить ставку до 21%, понизить до 7% или оставить неизменной - 14%",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388846.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Глава Якутии Айсен Николаев предложил временно снижать НДПИ для угольщиков при существенном падении мировых цен на уголь",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388843.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Устойчивая инфляция остается повышенной в недельных данных за счет узкой группы продовольственных товаров — Виктор Тунёв",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388842.php",
-          "pubDate": ""
-        },
-        {
-          "title": "📈Акции Эл5-Энерго средь бела дня растут на 5% по неизвестным причинам",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388839.php",
-          "pubDate": ""
-        },
-        {
           "title": "Капекс в энергетике: провода вместо роста. Кто платит и почему Россия становится дорогой страной",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388567.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Почему «социальное государство» не побеждает бедность, а консервирует её: взгляд австрийской школы экономики",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388555.php",
           "pubDate": ""
         },
         {
@@ -944,9 +938,15 @@
           "pubDate": ""
         },
         {
-          "title": "Россети ЦП отчитались за 9 м. 2026 г. — компания сдержала рост инвестиций и операционных расходов, финансовые показатели продолжаю улучшаться.",
+          "title": "Текущая ситуация на бирже",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388515.php",
+          "link": "https://smart-lab.ru/blog/1388648.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Итоги недели. Миф о гении Набиуллиной, курс доллара и нефть",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389093.php",
           "pubDate": ""
         },
         {
@@ -956,9 +956,9 @@
           "pubDate": ""
         },
         {
-          "title": "Лучший портфель под пассивный доход от Cбера: новый ТОП дивидендных акций! Сколько совпало с моим портфелем?",
+          "title": "Акции на 20 лет — без риска? Я проверил 156 лет: убыток в 1 окне из 1 631, но итог — от ×1,4 до ×9,3",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388493.php",
+          "link": "https://smart-lab.ru/blog/1388730.php",
           "pubDate": ""
         },
         {
@@ -968,15 +968,15 @@
           "pubDate": ""
         },
         {
-          "title": "Ставка по юаню за день выросла почти вчетверо. Что это значит для рубля?",
+          "title": "Почему стоит открыть ПДС до конца 2026 года и сколько можно получить от государства",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388535.php",
+          "link": "https://smart-lab.ru/company/t_invest/blog/1388750.php",
           "pubDate": ""
         },
         {
-          "title": "М-да, цифры указывают на ставку 14%, но я ставлю на 13.75%",
+          "title": "Когда пополнять счёт: в шторм или по календарю?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388532.php",
+          "link": "https://smart-lab.ru/blog/1388676.php",
           "pubDate": ""
         },
         {
@@ -1004,9 +1004,21 @@
           "pubDate": ""
         },
         {
-          "title": "Инфляционные ожидания снова растут🔥 Акции и инвестиции",
+          "title": "Новые санкции ЕС🔥 Акции и инвестиции",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388491.php",
+          "link": "https://smart-lab.ru/blog/1389013.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Итоги года от Гуру Хренова",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389016.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Аналитики ждут снижения ключевой ставки на 0,0 п.п до 14%",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388911.php",
           "pubDate": ""
         },
         {
@@ -1016,9 +1028,21 @@
           "pubDate": ""
         },
         {
+          "title": "🧲На что копит Магнит?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389075.php",
+          "pubDate": ""
+        },
+        {
           "title": "Соцсети: импортозамещение провалилось",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388626.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Моё предположение по ставке на завтра",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389044.php",
           "pubDate": ""
         },
         {
@@ -1028,15 +1052,9 @@
           "pubDate": ""
         },
         {
-          "title": "Ошибка Монте-Карло",
+          "title": "На чем многострадальный IMOEX падает на этот раз",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388778.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как поднять рынок",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388718.php",
+          "link": "https://smart-lab.ru/blog/1389003.php",
           "pubDate": ""
         },
         {
@@ -1046,7 +1064,7 @@
           "pubDate": ""
         }
       ],
-      "count": 72,
+      "count": 75,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

@@ -3,7 +3,6 @@
   const SUPABASE_URL = 'https://uncaqoyabwdugjvsioiw.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_yKQNsgo2jyZWTl_eubZXRg_8TBRUU3s';
   const KEYS = { trades: 'yuan-terminal-trades', favorites: 'idea-scanner-favs', settings: 'idea-scanner-settings' };
-  document.documentElement.classList.add('auth-pending');
   let client, currentUser = null, hydratedUser = null, saveTimer = null, saving = Promise.resolve();
   const activationLocks = new Map();
 
@@ -59,7 +58,7 @@
       submit.disabled = true; msg.textContent = 'Подключаем аккаунт…'; msg.className = 'auth-error';
       try {
         const result = mode === 'signup'
-          ? await client.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } })
+          ? await client.auth.signUp({ email, password, options: { emailRedirectTo: 'https://hacksore-erik.github.io/-Yuan-Terminal/confirmation.html' } })
           : await client.auth.signInWithPassword({ email, password });
         if (result.error) throw result.error;
         if (mode === 'signup' && !result.data.session) {
@@ -171,7 +170,6 @@
   }
   window.addEventListener('storage', e => { if ([KEYS.trades,KEYS.favorites,KEYS.settings].includes(e.key)) scheduleSave(); });
   document.addEventListener('DOMContentLoaded', async () => {
-    mountGate();
     try {
       if (!window.supabase || !window.supabase.createClient) throw new Error('Не удалось загрузить библиотеку авторизации. Проверь подключение к интернету.');
       client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
@@ -179,6 +177,7 @@
       const { data, error } = await client.auth.getSession();
       if (error) throw error;
       if (data.session) await activate(data.session.user);
+      else mountGate();
       client.auth.onAuthStateChange((event, session) => {
         if (event === 'SIGNED_IN' && session?.user && hydratedUser !== session.user.id) setTimeout(() => activate(session.user).catch(()=>{}), 0);
         if (event === 'SIGNED_OUT') { currentUser=null; hydratedUser=null; document.documentElement.classList.add('auth-pending'); mountGate(); }

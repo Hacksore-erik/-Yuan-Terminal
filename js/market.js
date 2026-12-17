@@ -141,7 +141,7 @@ function renderIndexHistory(){
  el.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Индекс МосБиржи за последние 7 торговых сессий"><defs><linearGradient id="imoexFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".2"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.8" vector-effect="non-scaling-stroke"/><polygon points="0,100 '+pts+' 100,100" fill="url(#imoexFill)"/></svg>';
  const range=$('indexHistoryRange');if(range){const first=String(rows[0].begin||'').slice(0,10),last=String(rows.at(-1).begin||'').slice(0,10);range.textContent=first+' — '+last+' · '+rows.length+' сессий'}
 }
-function loadLeaderUniverse(){
+async function loadLeaderUniverse(){
  try{
   const securities=[],marketdata=[];
   let offset=0,pageSize=1000;

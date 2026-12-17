@@ -38,7 +38,7 @@ async function monitorOpenTrades(){
     const snapshot=(state.all?.shares||[]).find(x=>x.SECID===id);
     let tradeDate=String(row.TRADEDATE||snapshot?.TRADEDATE||'').slice(0,10);
     const timeValue=String(row.TIME||row.UPDATETIME||row.SYSTIME||'').trim();
-    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(tradeDate)){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(tradeDate)){
      const from=new Date(Date.now()-10*86400000).toISOString().slice(0,10);
      const cj=await getJSON(API+'/engines/stock/markets/shares/boards/TQBR/securities/'+encodeURIComponent(id)+'/candles.json?from='+from+'&till='+localDateValue()+'&interval=24&iss.meta=off&limit=30',12000);
      const candles=tableRows(cj.candles).sort((a,b)=>String(a.begin||'').localeCompare(String(b.begin||'')));

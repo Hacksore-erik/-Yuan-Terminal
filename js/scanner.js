@@ -227,12 +227,19 @@ async function scan(){
     ]);
     if(q.status!=='fulfilled'){quoteErrors++;recordError('E1001','Котировка',q.reason?.message||'Не удалось получить индивидуальную котировку',base.SECID);return null}
     if(c.status!=='fulfilled'){failed++;recordError('E2001','Свечная история',c.reason?.message||'Не удалось загрузить свечи MOEX',base.SECID);return null}
-    const quote=q.value,freshness=quoteFreshness(quote,calendar);
-    if(freshness.stale){staleQuotes++;recordError('E1002','Актуальность котировки',freshness.reason||'Котировка устарела',base.SECID);return null}
-    freshQuotes++;
+    const quote=q.value;
     const candles=tableRows(c.value.candles).filter(x=>[x.open,x.high,x.low,x.close].every(v=>Number.isFinite(Number(v))&&Number(v)>0)).sort((a,b)=>String(a.begin||'').localeCompare(String(b.begin||'')));
     if(candles.length<Math.max(50,scannerSettings.minCandles)){failed++;recordError('E2002','Количество свечей','Получено '+candles.length+', требуется минимум '+Math.max(50,scannerSettings.minCandles),base.SECID);return null}
-    const candleDate=String(candles.at(-1)?.begin||'').slice(0,10),age=tradingSessionAgeDays(candleDate,moscowDate(),calendar);
+    const candleDate=String(candles.at(-1)?.begin||'').slice(0,10);
+    // Some TQBR responses omit TRADEDATE. Outside the live session, the latest
+    // completed daily candle is the reliable date anchor for the last quote.
+    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(quote.TRADEDATE||''))&&/^\\d{4}-\\d{2}-\\d{2}$/.test(candleDate)){
+     quote.TRADEDATE=candleDate;quote.tradeDateSource='latest-daily-candle';
+    }
+    const freshness=quoteFreshness(quote,calendar);
+    if(freshness.stale){staleQuotes++;recordError('E1002','Актуальность котировки',freshness.reason||'Котировка устарела',base.SECID);return null}
+    freshQuotes++;
+    const age=tradingSessionAgeDays(candleDate,moscowDate(),calendar);
     if(age===null||age>scannerSettings.maxHistoryAge){staleHistory++;recordError('E2003','Свежесть истории','Последняя свеча '+(candleDate||'без даты')+'; возраст '+(age===null?'не определён':age+' торговых сессий')+', максимум '+scannerSettings.maxHistoryAge,base.SECID);return null}
     const liveCandles=withLiveQuote(candles,quote,calendar);if(!liveCandles){staleHistory++;recordError('E2004','Сопоставление котировки и свечей','Дата котировки '+String(quote.TRADEDATE||'н/д')+' не совпадает с последней свечой '+(candleDate||'н/д')+'; объединение данных отменено',base.SECID);return null}
     let analysis;try{analysis=calcSignal(liveCandles)}catch(e){failed++;recordError('E3001','Расчёт индикаторов',e?.message||'Не удалось рассчитать технические индикаторы',base.SECID);return null}

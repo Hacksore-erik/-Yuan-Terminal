@@ -1,172 +1,85 @@
-/* Dedicated fixed-income terminal */
-.bond-sovereign-mark{width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #cbd9ec;border-radius:11px;background:linear-gradient(145deg,#eaf2fc,#dce8f7);color:#244d7c;font:800 9px 'DM Mono',monospace;letter-spacing:-.4px}.bond-issuer-fallback{width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #e1e8f0;border-radius:11px;background:linear-gradient(145deg,#f3f7fb,#e8eef5);color:#55718f;font-size:12px;font-weight:800}.bond-instrument .issuer-logo{width:34px;height:34px;flex:0 0 34px;border-radius:11px}.bond-instrument .issuer-logo img{width:100%;height:100%;object-fit:contain;padding:5px;border-radius:11px;background:#fff}.bond-instrument .issuer-logo-fallback{font-size:10px}
-
-.bond-terminal{display:none;margin:0 0 28px;color:var(--text,#172334)}
-html.bonds-page .bond-terminal{display:block}
-html.bonds-page .stats-grid,html.bonds-page .overview-dashboard,html.bonds-page .toolbar,html.bonds-page .filter-panel,html.bonds-page .market-layout,html.bonds-page .scanner-section,html.bonds-page .journal-section,html.bonds-page .detail-section{display:none!important}
-html.bonds-page .welcome{margin-bottom:20px}
-.bond-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:27px 30px;border:1px solid #dfe7ef;border-radius:22px;background:radial-gradient(circle at 90% 10%,#dce9f7 0,transparent 35%),linear-gradient(120deg,#f9fbfe,#edf3fa)}
-.bond-kicker,.bond-filter-head>div>span,.bond-results-head>div>span{display:block;color:#8192a6;font:700 9px 'DM Mono',monospace;letter-spacing:1.6px}
-.bond-hero h2{margin:9px 0 7px;font-size:30px;letter-spacing:-1.1px;color:#172b43}.bond-hero h2 em{font-style:normal;color:#e05f79}
-.bond-hero p{margin:0;max-width:620px;color:#75869a;font-size:12px;line-height:1.6}
-.bond-hero-side{display:grid;justify-items:end;gap:9px;white-space:nowrap}.bond-hero-side>b{font:10px 'DM Mono',monospace;color:#8796a7}
-.bond-live{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #cfe7dc;border-radius:20px;background:#f1faf5;color:#32805a;font-size:10px;font-weight:750}.bond-live i{width:6px;height:6px;border-radius:50%;background:#32aa70;box-shadow:0 0 0 4px #32aa701c}
-.bond-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:14px 0}
-.bond-summary article{padding:16px 18px;border:1px solid #e5ebf1;border-radius:15px;background:#fff;box-shadow:0 3px 12px #243a5008}
-.bond-summary small{display:block;color:#8b9aac;font:700 8px 'DM Mono',monospace;letter-spacing:1px}.bond-summary b{display:block;margin:9px 0 4px;color:#1c3149;font-size:23px;letter-spacing:-.6px;font-variant-numeric:tabular-nums}.bond-summary span{color:#93a0ae;font-size:10px}
-.bond-filter-card{padding:19px 20px;border:1px solid #e3eaf1;border-radius:17px;background:#fff}
-.bond-filter-head,.bond-results-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
-.bond-filter-head b{display:block;margin-top:5px;color:#263b53;font-size:14px}
-.bond-filter-head button,.bond-results-head button{padding:8px 11px;border:1px solid #e0e7ef;border-radius:9px;background:#f8fafc;color:#64758a;font-size:10px;font-weight:700}
-.bond-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.bond-filter-grid label{display:grid;gap:6px;color:#728196;font-size:10px;font-weight:700}
-.bond-filter-grid input,.bond-filter-grid select{width:100%;height:39px;padding:0 10px;border:1px solid #e1e8ef;border-radius:9px;background:#fbfcfe;color:#26394f;font:12px inherit;font-size:11px;outline:none}
-.bond-filter-grid input:focus,.bond-filter-grid select:focus{border-color:#9bb6d5;box-shadow:0 0 0 3px #739bc21a}
-.bond-filter-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;padding-top:12px;border-top:1px solid #eff2f5;color:#91a0b0;font-size:10px}
-.bond-fav-only{display:flex;align-items:center;gap:7px;color:#65768a}.bond-fav-only input{accent-color:#e05f79}
-.bond-results-head{margin:24px 2px 12px}.bond-results-head h3{margin:5px 0 0;color:#243950;font-size:17px}
-.bond-table-wrap{overflow:auto;border:1px solid #e3eaf1;border-radius:16px;background:#fff}
-.bond-table{width:100%;min-width:800px;border-collapse:collapse;text-align:left}
-.bond-table th{padding:13px 12px;background:#f7f9fc;color:#92a0b0;font:700 8px 'DM Mono',monospace;letter-spacing:.8px;white-space:nowrap}
-.bond-table td{padding:13px 12px;border-top:1px solid #eff2f5;color:#53657a;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bond-table tbody tr:hover{background:#fbfcfe}
-.bond-instrument{display:flex;align-items:center;gap:10px;min-width:200px}
-.bond-instrument>span:last-child{display:grid;gap:4px}.bond-instrument b{max-width:240px;overflow:hidden;text-overflow:ellipsis;color:#253a51;font-size:11px}.bond-instrument small{color:#98a5b3;font-size:9px}
-.bond-icon{width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #e1e8f0;border-radius:11px;background:linear-gradient(145deg,#f3f7fb,#e8eef5);color:#55718f;font-size:16px}
-.bond-icon.government{background:#edf5ff;border-color:#d8e6f7}.bond-icon.municipal{background:#f3f0fb;border-color:#e7e0f3}.bond-icon.exchange{background:#eff8f4;border-color:#dcefe5}.bond-yield{color:#16845d;font-weight:800}.bond-star{width:29px;height:29px;border:1px solid #e7ebf0;border-radius:8px;background:#fff;color:#9aa7b5;font-size:16px}.bond-star.active{border-color:#f5d5a2;background:#fff8e9;color:#d99427}
-.bond-results-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 3px;color:#94a1af;font-size:10px}.bond-results-foot button{padding:8px 12px;border:1px solid #e0e7ef;border-radius:9px;background:#fff;color:#50657d;font-size:10px;font-weight:700}.bond-results-foot button[hidden]{display:none}
-.bond-loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:30px;color:#8796a7}.bond-loading span{width:15px;height:15px;border:2px solid #dbe5ef;border-top-color:#567fa9;border-radius:50%;animation:bondspin .8s linear infinite}@keyframes bondspin{to{transform:rotate(360deg)}}
-.bond-error,.bond-empty{text-align:center;padding:30px;color:#8796a7;line-height:1.7}.bond-error button{margin-top:10px;padding:8px 12px;border:0;border-radius:8px;background:#1d3854;color:#fff}
-.bond-disclaimer{margin:12px 3px;color:#9aa6b3;font-size:9px;line-height:1.6}
-@media(max-width:900px){.bond-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bond-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.bond-hero{padding:20px 17px;align-items:flex-start;flex-direction:column}.bond-hero h2{font-size:25px}.bond-hero-side{display:flex;align-items:center;justify-content:space-between;width:100%}.bond-summary{gap:8px}.bond-summary article{padding:13px}.bond-summary b{font-size:19px}.bond-filter-card{padding:15px 13px}.bond-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bond-filter-grid label:first-child{grid-column:1/-1}.bond-filter-head{margin-bottom:13px}.bond-results-head{margin-top:20px}.bond-table{min-width:760px}}
-
-/* Shared OFZ emblem and guaranteed issuer image fallback */
-.bond-ofz-logo{width:38px;height:42px;display:grid;justify-items:center;align-content:center;gap:0;flex:0 0 38px}.bond-ofz-logo svg{display:block;width:34px;height:34px}.bond-ofz-logo b{margin-top:-2px;color:#315d91;font:800 7px 'DM Mono',monospace;letter-spacing:.7px}.bond-generated-logo{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border:1px solid #d5e0ed;border-radius:11px;background:linear-gradient(145deg,#f0f5fb,#dfe9f5);color:#365879;font-size:11px;font-weight:850;letter-spacing:-.4px}.bond-instrument .issuer-logo{overflow:hidden}
-
-/* Bond risk and cash-flow columns */
-.bond-table{min-width:1040px}.bond-table td small{display:block;margin-top:3px;color:#91a0b0;font-size:9px}.bond-table th:nth-child(7),.bond-table td:nth-child(7){min-width:90px}.bond-table th:nth-child(8),.bond-table td:nth-child(8){min-width:85px}.bond-table th:nth-child(9),.bond-table td:nth-child(9){min-width:110px}
-
-.bond-filter-grid input[type=number]{font-variant-numeric:tabular-nums}.bond-filter-grid label{min-width:0}.bond-filter-grid label:focus-within{color:#405f80}
-
-.bond-filter-grid select:disabled,.bond-filter-grid input:disabled{opacity:.48;cursor:not-allowed;background:#f1f3f6}.bond-data-coverage{margin:10px 2px 0;color:#8493a4;font-size:10px;line-height:1.55}.bond-filter-grid label:has(:disabled){opacity:.72}
-
-.bond-table{min-width:1580px}.bond-table td small{display:block;margin-top:3px;color:#91a0b0;font-size:9px}
-
-.bond-primary-filters{grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}.bond-advanced-filters{margin-top:13px;border:1px solid #e8edf3;border-radius:12px;background:#fbfcfe}.bond-advanced-filters>summary{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none;color:#344a62;font-size:11px;font-weight:750}.bond-advanced-filters>summary::-webkit-details-marker{display:none}.bond-advanced-filters>summary:before{content:"＋";display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#edf2f8;color:#5d7692;font-size:14px}.bond-advanced-filters[open]>summary:before{content:"−"}.bond-advanced-filters>summary small{margin-left:auto;color:#91a0b0;font-size:9px;font-weight:500}.bond-secondary-filters{padding:0 13px 14px;grid-template-columns:repeat(4,minmax(0,1fr))}.bond-primary-filters label:first-child{grid-column:span 2}.bond-primary-filters input,.bond-primary-filters select{height:42px}@media(max-width:900px){.bond-primary-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.bond-secondary-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.bond-primary-filters label:first-child{grid-column:span 2}}@media(max-width:520px){.bond-primary-filters,.bond-secondary-filters{grid-template-columns:1fr}.bond-primary-filters label:first-child{grid-column:auto}.bond-advanced-filters>summary{flex-wrap:wrap}.bond-advanced-filters>summary small{width:100%;margin-left:34px}}
-
-/* Compact issuer picker and responsive bond table */
-.bond-issuer-picker{position:relative;display:grid;gap:6px;min-width:0;color:#728196;font-size:10px;font-weight:700}
-.bond-issuer-control{display:flex;min-width:0;height:42px;border:1px solid #e1e8ef;border-radius:9px;background:#fbfcfe;overflow:hidden}
-.bond-issuer-control input{height:40px!important;min-width:0;border:0!important;box-shadow:none!important;background:transparent!important;flex:1}
-.bond-issuer-control button{width:38px;flex:0 0 38px;border:0;border-left:1px solid #e7edf3;background:#f4f7fa;color:#61758c;font-size:17px}
-.bond-issuer-dropdown{position:absolute;z-index:30;top:100%;left:0;right:0;max-height:260px;overflow:auto;margin-top:5px;padding:5px;border:1px solid #dfe7ef;border-radius:11px;background:#fff;box-shadow:0 12px 30px #1c31491c}
-.bond-issuer-dropdown[hidden]{display:none}
-.bond-issuer-option{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:#fff;text-align:left;color:#40566e;font:11px inherit;font-size:11px;cursor:pointer}
-.bond-issuer-option:hover,.bond-issuer-option.selected{background:#f0f5fa;color:#244b72}
-.bond-issuer-empty{display:block;padding:12px;color:#91a0b0;font-size:11px}
-.bond-table{width:100%;min-width:0;table-layout:auto}
-.bond-table th,.bond-table td{padding:10px 8px;font-size:10px}
-.bond-table th{font-size:7px;letter-spacing:.35px}
-.bond-table th:nth-child(6),.bond-table td:nth-child(6),
-.bond-table th:nth-child(7),.bond-table td:nth-child(7),
-.bond-table th:nth-child(8),.bond-table td:nth-child(8),
-.bond-table th:nth-child(n+10):nth-child(-n+19),.bond-table td:nth-child(n+10):nth-child(-n+19){display:none}
-.bond-instrument{min-width:155px;gap:7px}
-.bond-instrument b{max-width:180px;font-size:10px}
-.bond-instrument .issuer-logo,.bond-generated-logo{width:29px;height:29px;flex-basis:29px}
-.bond-ofz-logo{transform:scale(.82);transform-origin:left center;margin-right:-5px}
-@media(max-width:700px){
- .bond-table th,.bond-table td{padding:9px 6px;font-size:9px}
- .bond-table th:nth-child(4),.bond-table td:nth-child(4){display:none}
- .bond-instrument{min-width:125px;max-width:155px}
- .bond-instrument b{max-width:112px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
- .bond-instrument small{font-size:8px}
- .bond-table-wrap{border-radius:12px}
-}
-
-/* v103: force page-scoped table layout after shared design-system styles */
-html.bonds-page #bondTerminal .bond-table-wrap{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;contain:inline-size}
-html.bonds-page #bondTerminal table.bond-table{display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse}
-html.bonds-page #bondTerminal .bond-table th,html.bonds-page #bondTerminal .bond-table td{box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
-html.bonds-page #bondTerminal .bond-table th:nth-child(6),html.bonds-page #bondTerminal .bond-table td:nth-child(6),
-html.bonds-page #bondTerminal .bond-table th:nth-child(7),html.bonds-page #bondTerminal .bond-table td:nth-child(7),
-html.bonds-page #bondTerminal .bond-table th:nth-child(8),html.bonds-page #bondTerminal .bond-table td:nth-child(8),
-html.bonds-page #bondTerminal .bond-table th:nth-child(n+10):nth-child(-n+19),html.bonds-page #bondTerminal .bond-table td:nth-child(n+10):nth-child(-n+19){display:none!important}
-html.bonds-page #bondTerminal .bond-table th:nth-child(1),html.bonds-page #bondTerminal .bond-table td:nth-child(1){width:34%}
-html.bonds-page #bondTerminal .bond-table th:nth-child(2),html.bonds-page #bondTerminal .bond-table td:nth-child(2){width:11%}
-html.bonds-page #bondTerminal .bond-table th:nth-child(3),html.bonds-page #bondTerminal .bond-table td:nth-child(3){width:14%}
-html.bonds-page #bondTerminal .bond-table th:nth-child(4),html.bonds-page #bondTerminal .bond-table td:nth-child(4){width:13%}
-html.bonds-page #bondTerminal .bond-table th:nth-child(5),html.bonds-page #bondTerminal .bond-table td:nth-child(5){width:16%}
-html.bonds-page #bondTerminal .bond-table th:nth-child(9),html.bonds-page #bondTerminal .bond-table td:nth-child(9){width:16%}
-html.bonds-page #bondTerminal .bond-table th:nth-child(20),html.bonds-page #bondTerminal .bond-table td:nth-child(20){width:38px}
-html.bonds-page #bondTerminal .bond-instrument{min-width:0;max-width:100%;overflow:hidden}
-html.bonds-page #bondTerminal .bond-instrument b{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.bonds-page #bondTerminal .bond-issuer-dropdown{z-index:1000}
-@media(max-width:700px){
- html.bonds-page #bondTerminal .bond-table th:nth-child(4),html.bonds-page #bondTerminal .bond-table td:nth-child(4){display:none!important}
- html.bonds-page #bondTerminal .bond-table th:nth-child(1),html.bonds-page #bondTerminal .bond-table td:nth-child(1){width:42%}
- html.bonds-page #bondTerminal .bond-table th:nth-child(2),html.bonds-page #bondTerminal .bond-table td:nth-child(2){width:16%}
- html.bonds-page #bondTerminal .bond-table th:nth-child(3),html.bonds-page #bondTerminal .bond-table td:nth-child(3){width:18%}
- html.bonds-page #bondTerminal .bond-table th:nth-child(5),html.bonds-page #bondTerminal .bond-table td:nth-child(5){width:18%}
- html.bonds-page #bondTerminal .bond-table th:nth-child(9),html.bonds-page #bondTerminal .bond-table td:nth-child(9){width:18%}
-}
-
-/* v104: physical 7-column table, not a 20-column table hidden by CSS */
-html.bonds-page #bondTerminal .bond-table-wrap{width:100%;max-width:100%;overflow-x:hidden!important;overflow-y:visible;contain:none}
-html.bonds-page #bondTerminal table.bond-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;display:table!important}
-html.bonds-page #bondTerminal .bond-table th,html.bonds-page #bondTerminal .bond-table td{display:table-cell!important;box-sizing:border-box;padding:10px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.bonds-page #bondTerminal .bond-table th:nth-child(1),html.bonds-page #bondTerminal .bond-table td:nth-child(1){width:34%;text-align:left}
-html.bonds-page #bondTerminal .bond-table th:nth-child(2),html.bonds-page #bondTerminal .bond-table td:nth-child(2){width:11%}
-html.bonds-page #bondTerminal .bond-table th:nth-child(3),html.bonds-page #bondTerminal .bond-table td:nth-child(3){width:14%}
-html.bonds-page #bondTerminal .bond-table th:nth-child(4),html.bonds-page #bondTerminal .bond-table td:nth-child(4){width:12%}
-html.bonds-page #bondTerminal .bond-table th:nth-child(5),html.bonds-page #bondTerminal .bond-table td:nth-child(5){width:15%}
-html.bonds-page #bondTerminal .bond-table th:nth-child(6),html.bonds-page #bondTerminal .bond-table td:nth-child(6){width:16%}
-html.bonds-page #bondTerminal .bond-table th:nth-child(7),html.bonds-page #bondTerminal .bond-table td:nth-child(7){width:38px;text-align:center}
-html.bonds-page #bondTerminal .bond-instrument{min-width:0;width:100%;max-width:100%}
-html.bonds-page #bondTerminal .bond-instrument b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:700px){html.bonds-page #bondTerminal .bond-table th,html.bonds-page #bondTerminal .bond-table td{padding:8px 5px;font-size:9px}html.bonds-page #bondTerminal .bond-table th:nth-child(4),html.bonds-page #bondTerminal .bond-table td:nth-child(4){display:none!important}html.bonds-page #bondTerminal .bond-table th:nth-child(1),html.bonds-page #bondTerminal .bond-table td:nth-child(1){width:43%}html.bonds-page #bondTerminal .bond-table th:nth-child(2),html.bonds-page #bondTerminal .bond-table td:nth-child(2){width:17%}html.bonds-page #bondTerminal .bond-table th:nth-child(3),html.bonds-page #bondTerminal .bond-table td:nth-child(3){width:18%}html.bonds-page #bondTerminal .bond-table th:nth-child(5),html.bonds-page #bondTerminal .bond-table td:nth-child(5){width:19%}}
-
-/* v105: rebuilt bond results as responsive instrument rows; no HTML table */
-html.bonds-page #bondTerminal .bond-list{display:grid;gap:0;width:100%;max-width:100%;min-width:0;overflow:hidden;border:1px solid #e3eaf1;border-radius:15px;background:#fff}
-html.bonds-page #bondTerminal .bond-row{display:block;min-width:0;margin:0;padding:0 16px;border-bottom:1px solid #edf1f5;background:#fff}
-html.bonds-page #bondTerminal .bond-row:last-child{border-bottom:0}
-html.bonds-page #bondTerminal .bond-row:hover{background:#fbfcfe}
-html.bonds-page #bondTerminal .bond-row-main{display:grid;grid-template-columns:minmax(210px,2.4fr) repeat(5,minmax(75px,1fr)) 34px;align-items:center;gap:12px;min-width:0;min-height:70px}
-html.bonds-page #bondTerminal .bond-row-issuer{display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden}
-html.bonds-page #bondTerminal .bond-row-issuer>span:last-child{display:grid;gap:4px;min-width:0}
-html.bonds-page #bondTerminal .bond-row-issuer b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#263b53;font-size:12px;font-weight:700}
-html.bonds-page #bondTerminal .bond-row-issuer small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#98a5b3;font-size:9px}
-html.bonds-page #bondTerminal .bond-metric{display:grid;gap:5px;min-width:0}
-html.bonds-page #bondTerminal .bond-metric small{color:#91a0b0;font-size:8px;font-weight:700;letter-spacing:.35px;text-transform:uppercase}
-html.bonds-page #bondTerminal .bond-metric b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#40546a;font-size:11px;font-variant-numeric:tabular-nums}
-html.bonds-page #bondTerminal .bond-metric .bond-yield{color:#16845d;font-weight:800}
-html.bonds-page #bondTerminal .bond-star{width:30px;height:30px;justify-self:end}
-html.bonds-page #bondTerminal .bond-row-extra{display:flex;flex-wrap:wrap;gap:7px 18px;padding:0 0 10px 49px;color:#8b9aaa;font-size:9px}
-html.bonds-page #bondTerminal .bond-row-extra:empty{display:none}
-html.bonds-page #bondTerminal .bond-list-state{padding:30px;text-align:center;color:#8796a7;font-size:11px}
-html.bonds-page #bondTerminal .bond-spinner{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:middle;border:2px solid #dbe5ef;border-top-color:#567fa9;border-radius:50%;animation:bondspin .8s linear infinite}
-html.bonds-page #bondTerminal .bond-empty{padding:18px}
-@media(max-width:1050px){
- html.bonds-page #bondTerminal .bond-row{padding:0 12px}
- html.bonds-page #bondTerminal .bond-row-main{grid-template-columns:minmax(170px,2fr) repeat(5,minmax(62px,1fr)) 30px;gap:8px}
- html.bonds-page #bondTerminal .bond-row-issuer b{font-size:10px}
- html.bonds-page #bondTerminal .bond-metric b{font-size:10px}
-}
-@media(max-width:700px){
- html.bonds-page #bondTerminal .bond-list{border-radius:12px}
- html.bonds-page #bondTerminal .bond-row{padding:12px}
- html.bonds-page #bondTerminal .bond-row-main{grid-template-columns:minmax(0,1fr) 32px;gap:10px;min-height:0}
- html.bonds-page #bondTerminal .bond-row-issuer{grid-column:1;grid-row:1;min-height:42px}
- html.bonds-page #bondTerminal .bond-row-main>.bond-metric{grid-row:2}
- html.bonds-page #bondTerminal .bond-row-main>.bond-metric:nth-of-type(1){grid-column:1}
- html.bonds-page #bondTerminal .bond-row-main>.bond-metric:nth-of-type(2){grid-column:2}
- html.bonds-page #bondTerminal .bond-row-main>.bond-metric:nth-of-type(3){grid-column:1}
- html.bonds-page #bondTerminal .bond-row-main>.bond-metric:nth-of-type(4){grid-column:2}
- html.bonds-page #bondTerminal .bond-row-main>.bond-metric:nth-of-type(5){grid-column:1/-1}
- html.bonds-page #bondTerminal .bond-star{grid-column:2;grid-row:1}
- html.bonds-page #bondTerminal .bond-metric{padding:8px 9px;border:1px solid #edf1f5;border-radius:9px;background:#fbfcfe}
- html.bonds-page #bondTerminal .bond-metric small{font-size:8px}
- html.bonds-page #bondTerminal .bond-metric b{font-size:11px}
- html.bonds-page #bondTerminal .bond-row-extra{padding:10px 0 0;gap:6px 12px}
-}
+/* Yuan Terminal · Bonds page v107 — rebuilt visual system */
+html.bonds-page{background:#f5f7fb}html.bonds-page body{background:#f5f7fb}html.bonds-page .content{max-width:1600px;margin:0 auto;padding:26px clamp(16px,2.4vw,36px) 48px}
+html.bonds-page .welcome,html.bonds-page #statsGrid,html.bonds-page .overview-dashboard,html.bonds-page .toolbar,html.bonds-page .filter-panel,html.bonds-page .market-layout,html.bonds-page .scanner-section,html.bonds-page .journal-section,html.bonds-page .detail-section{display:none!important}
+html.bonds-page .bond-terminal{display:block;width:100%;max-width:1500px;margin:0 auto;color:#17283d}
+html.bonds-page .bond-page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:4px 0 24px}
+html.bonds-page .bond-eyebrow{display:flex;align-items:center;gap:9px;color:#8291a4;font:700 9px 'DM Mono',monospace;letter-spacing:1.5px}
+html.bonds-page .bond-eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#35a879;box-shadow:0 0 0 4px #35a8791a}
+html.bonds-page .bond-eyebrow-sep{color:#c1cad4}
+html.bonds-page .bond-page-intro h1{margin:12px 0 7px;color:#182b42;font-size:clamp(28px,3vw,38px);font-weight:780;letter-spacing:-1.6px}
+html.bonds-page .bond-page-intro h1 span{color:#e36c86}
+html.bonds-page .bond-page-intro p{max-width:660px;margin:0;color:#7c8b9d;font-size:12px;line-height:1.65}
+html.bonds-page .bond-page-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+html.bonds-page .bond-source-pill{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #dfe9e4;border-radius:30px;background:#f2faf6;color:#47866a;font-size:10px;font-weight:700}
+html.bonds-page .bond-source-pill i{width:6px;height:6px;border-radius:50%;background:#38a878}
+html.bonds-page .bond-update-label{color:#91a0b0;font:10px 'DM Mono',monospace}
+html.bonds-page .bond-refresh-button{height:36px;padding:0 13px;border:1px solid #dfe6ee;border-radius:9px;background:#fff;color:#40566e;font-size:10px;font-weight:700}
+html.bonds-page .bond-refresh-button span{margin-right:5px;font-size:15px}
+html.bonds-page .bond-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+html.bonds-page .bond-kpi{position:relative;min-width:0;padding:17px 18px;border:1px solid #e6ebf1;border-radius:14px;background:#fff;box-shadow:0 3px 12px #20344c06}
+html.bonds-page .bond-kpi-label{color:#8796a8;font-size:9px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+html.bonds-page .bond-kpi>b{display:block;margin:10px 0 5px;color:#1c3149;font-size:25px;font-weight:760;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+html.bonds-page .bond-kpi>span{display:block;color:#9aa7b5;font-size:9px}
+html.bonds-page .bond-kpi-mark{position:absolute;top:15px;right:17px;color:#d4deea;font-size:18px;font-style:normal}
+html.bonds-page .bond-workspace{padding:20px;border:1px solid #e5eaf0;border-radius:16px;background:#fff;box-shadow:0 4px 18px #20344c05}
+html.bonds-page .bond-section-heading,html.bonds-page .bond-results-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+html.bonds-page .bond-section-overline{display:block;color:#8b9aab;font:700 8px 'DM Mono',monospace;letter-spacing:1.4px}
+html.bonds-page .bond-section-heading h2,html.bonds-page .bond-results-toolbar h2{margin:5px 0;color:#263b53;font-size:17px;letter-spacing:-.3px}
+html.bonds-page .bond-section-heading p,html.bonds-page .bond-results-toolbar p{margin:0;color:#94a1af;font-size:10px}
+html.bonds-page .bond-reset-button{padding:8px 11px;border:1px solid #e3e9ef;border-radius:8px;background:#fbfcfe;color:#6b7b8e;font-size:10px;font-weight:650}
+html.bonds-page .bond-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:18px}
+html.bonds-page .bond-filter-grid label{display:grid;gap:6px;min-width:0;color:#718197;font-size:10px;font-weight:650}
+html.bonds-page .bond-filter-grid input,html.bonds-page .bond-filter-grid select{width:100%;min-width:0;height:40px;padding:0 11px;border:1px solid #e2e8ef;border-radius:8px;background:#fbfcfe;color:#344a61;font:11px system-ui;outline:none}
+html.bonds-page .bond-filter-grid input:focus,html.bonds-page .bond-filter-grid select:focus{border-color:#9bb7d5;box-shadow:0 0 0 3px #739bc21a}
+html.bonds-page .bond-primary-filters{grid-template-columns:1.45fr 1.25fr 1fr .8fr .8fr}
+html.bonds-page .bond-primary-filters label:first-child{grid-column:auto}
+html.bonds-page .bond-issuer-picker{position:relative;display:grid;gap:6px;min-width:0}
+html.bonds-page .bond-issuer-control{display:flex;height:40px;min-width:0;overflow:hidden;border:1px solid #e2e8ef;border-radius:8px;background:#fbfcfe}
+html.bonds-page .bond-issuer-control input{height:38px;border:0!important;background:transparent!important;box-shadow:none!important;flex:1}
+html.bonds-page .bond-issuer-control button{width:38px;flex:0 0 38px;border:0;border-left:1px solid #e8edf2;background:#f5f7fa;color:#667b91}
+html.bonds-page .bond-issuer-dropdown{position:absolute;z-index:1000;top:100%;left:0;right:0;max-height:250px;overflow:auto;margin-top:5px;padding:5px;border:1px solid #e0e7ef;border-radius:10px;background:#fff;box-shadow:0 14px 32px #1e32451c}
+html.bonds-page .bond-issuer-dropdown[hidden]{display:none}
+html.bonds-page .bond-issuer-option{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:#fff;text-align:left;color:#40566e;font-size:11px;cursor:pointer}
+html.bonds-page .bond-issuer-option:hover,html.bonds-page .bond-issuer-option.selected{background:#f0f5fa}
+html.bonds-page .bond-issuer-empty{display:block;padding:12px;color:#94a1af;font-size:11px}
+html.bonds-page .bond-advanced-filters{margin-top:14px;border:1px solid #edf0f4;border-radius:10px;background:#fcfdff}
+html.bonds-page .bond-advanced-filters>summary{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;list-style:none;color:#52677e;font-size:10px;font-weight:750}
+html.bonds-page .bond-advanced-filters>summary::-webkit-details-marker{display:none}
+html.bonds-page .bond-advanced-filters>summary:before{content:'＋';display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#edf2f7;color:#627d98;font-size:13px}
+html.bonds-page .bond-advanced-filters[open]>summary:before{content:'−'}
+html.bonds-page .bond-advanced-filters>summary small{margin-left:auto;color:#9aa7b5;font-size:9px;font-weight:450}
+html.bonds-page .bond-secondary-filters{grid-template-columns:repeat(4,minmax(0,1fr));padding:0 12px 14px;margin-top:0}
+html.bonds-page .bond-filter-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #eef1f4;color:#8493a4;font-size:10px}
+html.bonds-page .bond-fav-only{display:flex;align-items:center;gap:7px;color:#65768a;font-size:10px}
+html.bonds-page .bond-fav-only input{accent-color:#e36c86}
+html.bonds-page .bond-data-coverage{margin:10px 0 0;color:#9aa7b5;font-size:9px;line-height:1.55}
+html.bonds-page .bond-results-section{margin-top:24px}
+html.bonds-page .bond-results-toolbar{align-items:flex-end;margin:0 2px 12px}
+html.bonds-page .bond-sort-hint{padding:7px 10px;border:1px solid #e7edf3;border-radius:7px;background:#fff;color:#8190a1;font-size:9px}
+html.bonds-page .bond-list{display:grid;width:100%;min-width:0;overflow:hidden;border:1px solid #e4eaf0;border-radius:14px;background:#fff}
+html.bonds-page .bond-row{display:block;min-width:0;margin:0;padding:0 16px;border-bottom:1px solid #edf1f5;background:#fff}
+html.bonds-page .bond-row:last-child{border-bottom:0}
+html.bonds-page .bond-row:hover{background:#fbfcfe}
+html.bonds-page .bond-row-main{display:grid;grid-template-columns:minmax(210px,2.2fr) repeat(5,minmax(75px,1fr)) 34px;align-items:center;gap:12px;min-width:0;min-height:70px}
+html.bonds-page .bond-row-issuer{display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden}
+html.bonds-page .bond-row-issuer>span:last-child{display:grid;gap:4px;min-width:0}
+html.bonds-page .bond-row-issuer b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#263b53;font-size:11px;font-weight:750}
+html.bonds-page .bond-row-issuer small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#98a5b3;font-size:9px}
+html.bonds-page .bond-metric{display:grid;gap:5px;min-width:0}
+html.bonds-page .bond-metric small{color:#91a0b0;font-size:8px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+html.bonds-page .bond-metric b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#40546a;font-size:10px;font-variant-numeric:tabular-nums}
+html.bonds-page .bond-metric .bond-yield{color:#16845d;font-weight:800}
+html.bonds-page .bond-star{width:30px;height:30px;justify-self:end;border:1px solid #e7ebf0;border-radius:8px;background:#fff;color:#9aa7b5;font-size:16px}
+html.bonds-page .bond-star.active{border-color:#f5d5a2;background:#fff8e9;color:#d99427}
+html.bonds-page .bond-row-extra{display:flex;flex-wrap:wrap;gap:7px 18px;padding:0 0 10px 49px;color:#8b9aaa;font-size:9px}
+html.bonds-page .bond-list-state{padding:30px;text-align:center;color:#8796a7;font-size:11px}
+html.bonds-page .bond-more-wrap{display:flex;justify-content:center;padding:15px}
+html.bonds-page #bondMore{padding:9px 16px;border:1px solid #e0e7ef;border-radius:8px;background:#fff;color:#536981;font-size:10px;font-weight:700}
+html.bonds-page #bondMore[hidden]{display:none}
+html.bonds-page .bond-disclaimer{margin:14px 2px;color:#9aa6b3;font-size:9px;line-height:1.6}
+html.bonds-page .bond-error button{margin-top:10px;padding:8px 12px;border:0;border-radius:8px;background:#1d3854;color:#fff}
+html.bonds-page .bond-spinner{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:middle;border:2px solid #dbe5ef;border-top-color:#567fa9;border-radius:50%;animation:bondspin .8s linear infinite}
+@keyframes bondspin{to{transform:rotate(360deg)}}
+@media(max-width:1100px){html.bonds-page .bond-primary-filters{grid-template-columns:repeat(3,minmax(0,1fr))}html.bonds-page .bond-row-main{grid-template-columns:minmax(180px,2fr) repeat(5,minmax(62px,1fr)) 30px;gap:8px}}
+@media(max-width:800px){html.bonds-page .bond-page-head{align-items:flex-start;flex-direction:column}html.bonds-page .bond-page-actions{justify-content:flex-start}html.bonds-page .bond-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html.bonds-page .bond-primary-filters,html.bonds-page .bond-secondary-filters{grid-template-columns:repeat(2,minmax(0,1fr))}html.bonds-page .bond-row{padding:12px}html.bonds-page .bond-row-main{grid-template-columns:minmax(0,1fr) 34px;gap:9px;min-height:0}html.bonds-page .bond-row-issuer{grid-column:1;grid-row:1;min-height:42px}html.bonds-page .bond-row-main>.bond-metric{grid-row:2}html.bonds-page .bond-row-main>.bond-metric:nth-of-type(1){grid-column:1}html.bonds-page .bond-row-main>.bond-metric:nth-of-type(2){grid-column:2}html.bonds-page .bond-row-main>.bond-metric:nth-of-type(3){grid-column:1}html.bonds-page .bond-row-main>.bond-metric:nth-of-type(4){grid-column:2}html.bonds-page .bond-row-main>.bond-metric:nth-of-type(5){grid-column:1/-1}html.bonds-page .bond-star{grid-column:2;grid-row:1}html.bonds-page .bond-metric{padding:8px 9px;border:1px solid #edf1f5;border-radius:8px;background:#fbfcfe}html.bonds-page .bond-row-extra{padding:10px 0 0;gap:6px 12px}}
+@media(max-width:520px){html.bonds-page .content{padding:18px 12px 34px}html.bonds-page .bond-kpi{padding:13px}html.bonds-page .bond-kpi>b{font-size:21px}html.bonds-page .bond-workspace{padding:14px}html.bonds-page .bond-primary-filters,html.bonds-page .bond-secondary-filters{grid-template-columns:1fr}html.bonds-page .bond-advanced-filters>summary{flex-wrap:wrap}html.bonds-page .bond-advanced-filters>summary small{width:100%;margin-left:30px}html.bonds-page .bond-section-heading{align-items:flex-start}html.bonds-page .bond-results-toolbar{align-items:flex-start;flex-direction:column}html.bonds-page .bond-row-main>.bond-metric{min-width:0}}

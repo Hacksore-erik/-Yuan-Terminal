@@ -423,7 +423,7 @@
         {
           "value": "ruAA",
           "agency": "Эксперт РА",
-          "date": "14.12.2026",
+          "date": "2026-12-14",
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -440,7 +440,7 @@
         {
           "value": "ruAAA",
           "agency": "Эксперт РА",
-          "date": "07.12.2026",
+          "date": "2026-12-07",
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -457,7 +457,7 @@
         {
           "value": "ruBBB-",
           "agency": "Эксперт РА",
-          "date": "04.12.2026",
+          "date": "2026-12-04",
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -473,7 +473,7 @@
         {
           "value": "ruAA-",
           "agency": "Эксперт РА",
-          "date": "04.12.2026",
+          "date": "2026-12-04",
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -489,7 +489,7 @@
         {
           "value": "ruAAA",
           "agency": "Эксперт РА",
-          "date": "03.12.2026",
+          "date": "2026-12-03",
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -506,7 +506,7 @@
         {
           "value": "ruBB",
           "agency": "Эксперт РА",
-          "date": "02.12.2026",
+          "date": "2026-12-02",
           "outlook": "Негативный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -523,7 +523,7 @@
         {
           "value": "ruAAA",
           "agency": "Эксперт РА",
-          "date": "30.11.2026",
+          "date": "2026-11-30",
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -540,7 +540,7 @@
         {
           "value": "ruAAA",
           "agency": "Эксперт РА",
-          "date": "30.11.2026",
+          "date": "2026-11-30",
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -556,7 +556,7 @@
         {
           "value": "ruA-",
           "agency": "Эксперт РА",
-          "date": "15.12.2026",
+          "date": "2026-12-15",
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -573,7 +573,7 @@
         {
           "value": "ruA-",
           "agency": "Эксперт РА",
-          "date": "16.12.2026",
+          "date": "2026-12-16",
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -589,7 +589,7 @@
         {
           "value": "ruA",
           "agency": "Эксперт РА",
-          "date": "15.12.2026",
+          "date": "2026-12-15",
           "outlook": "Негативный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -605,7 +605,7 @@
         {
           "value": "ruAA",
           "agency": "Эксперт РА",
-          "date": "15.12.2026",
+          "date": "2026-12-15",
           "outlook": "Негативный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -622,7 +622,7 @@
         {
           "value": "ruA",
           "agency": "Эксперт РА",
-          "date": "14.12.2026",
+          "date": "2026-12-14",
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
@@ -878,8 +878,7 @@
     {
       "name": "ЕВА",
       "aliases": [
-        "ооо ева",
-        "ева"
+        "ооо ева"
       ],
       "ratings": [
         {
@@ -1025,8 +1024,7 @@
     {
       "name": "Прогресс",
       "aliases": [
-        "зао прогресс",
-        "прогресс"
+        "зао прогресс"
       ],
       "ratings": [
         {
@@ -1042,7 +1040,7 @@
     {
       "name": "Легенда",
       "aliases": [
-        "легенда"
+        "ооо легенда"
       ],
       "ratings": [
         {
@@ -1634,6 +1632,7 @@
     {
       "name": "Т1",
       "aliases": [
+        "группа т1",
         "т1"
       ],
       "ratings": [
@@ -1718,7 +1717,7 @@
     {
       "name": "НПК",
       "aliases": [
-        "нпк"
+        "национальная перестраховочная компания"
       ],
       "ratings": [
         {
@@ -1832,9 +1831,8 @@
     {
       "name": "ИВА",
       "aliases": [
-        "ива технологии",
         "пao ива",
-        "ива"
+        "ива технологии"
       ],
       "ratings": [
         {

@@ -197,3 +197,7 @@ function renderMovers(){let a=[...(state.all.shares||[])].filter(x=>['1','2'].in
 function toggleFav(id){state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];try{localStorage.setItem('idea-scanner-favs',JSON.stringify(state.favorites))}catch(e){}render();toast(state.favorites.includes(id)?id+' добавлен в избранное':id+' удалён из избранного')}
 // Explicitly expose the market renderer for bootstrap and callbacks.
 window.render=render;
+
+// Public API used by bootstrap and other app modules.
+window.loadMarket=loadMarket;
+window.loadIndex=loadIndex;

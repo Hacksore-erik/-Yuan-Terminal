@@ -99,43 +99,44 @@ html.auth-pending .app-shell{visibility:hidden!important}
 @media(prefers-reduced-motion:reduce){.auth-gate:before,.auth-gate:after,.auth-showcase-copy,.auth-visual,.auth-panel-inner{animation:none!important}.auth-submit,.auth-submit b,.auth-form input{transition:none!important}}
 
 
-/* Live market chart: progressive draw, gentle upward drift and pulsing endpoint */
+/* Live market chart: draw once, then reveal and pulse the endpoint */
 .auth-visual svg>path:nth-of-type(1){
- opacity:.55;
- transform-origin:center;
- animation:authChartArea 5.8s ease-in-out infinite;
+ opacity:0;
+ animation:authChartAreaIn 4.2s ease-out .0s forwards;
 }
 .auth-visual svg>path:nth-of-type(2){
  stroke-dasharray:1000;
  stroke-dashoffset:1000;
- animation:authChartDraw 5.8s cubic-bezier(.45,0,.2,1) infinite;
+ animation:authChartDrawOnce 4.2s cubic-bezier(.45,0,.2,1) .0s forwards;
 }
 .auth-visual svg>circle:first-of-type{
+ opacity:0;
  transform-box:fill-box;
  transform-origin:center;
- animation:authChartPulse 1.65s ease-in-out infinite;
+ animation:authChartDotPulse 1.65s ease-in-out 4.2s infinite;
 }
 .auth-visual svg>circle:last-of-type{
+ opacity:0;
  transform-box:fill-box;
  transform-origin:center;
- animation:authChartHalo 1.65s ease-in-out infinite;
+ animation:authChartHaloPulse 1.65s ease-in-out 4.2s infinite;
 }
-@keyframes authChartDraw{
- 0%{stroke-dashoffset:1000;opacity:.65}
- 72%,100%{stroke-dashoffset:0;opacity:1}
+@keyframes authChartDrawOnce{
+ from{stroke-dashoffset:1000;opacity:.65}
+ to{stroke-dashoffset:0;opacity:1}
 }
-@keyframes authChartArea{
- 0%{opacity:.08;transform:translateY(7px)}
- 72%,100%{opacity:.55;transform:translateY(-2px)}
+@keyframes authChartAreaIn{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:.55;transform:translateY(-2px)}
 }
-@keyframes authChartPulse{
+@keyframes authChartDotPulse{
  0%,100%{opacity:1;transform:scale(1)}
- 50%{opacity:.45;transform:scale(.72)}
+ 50%{opacity:.55;transform:scale(.78)}
 }
-@keyframes authChartHalo{
+@keyframes authChartHaloPulse{
  0%,100%{opacity:.16;transform:scale(.8)}
- 50%{opacity:.34;transform:scale(1.35)}
+ 50%{opacity:.38;transform:scale(1.35)}
 }
 @media(prefers-reduced-motion:reduce){
- .auth-visual svg>path,.auth-visual svg>circle{animation:none!important;stroke-dashoffset:0!important}
+ .auth-visual svg>path,.auth-visual svg>circle{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}
 }

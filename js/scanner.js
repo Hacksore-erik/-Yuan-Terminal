@@ -17,7 +17,7 @@ function quoteFreshness(x,calendar){
  const ageSessions=tradingSessionAgeDays(tradeDate,today,calendar);
  if(ageSessions===null)return{stale:true,age:null,time,reason:'Не удалось определить возраст торговой даты'};
  const mins=Number(parts.hour)*60+Number(parts.minute),weekday=new Date(today+'T12:00:00+03:00').getDay();
- const workday=calendar?.has(today)?calendar.get(today):(weekday>=1&&weekday<=5),sessionActive=workday&&mins>=600&&mins<=1430;
+ const workday=calendar?.has(today)?calendar.get(today):(weekday>=1&&weekday<=5),sessionActive=workday&&mins>=410&&mins<=1430;
  if(sessionActive){
   if(tradeDate!==today)return{stale:true,age:null,time,reason:'В активную сессию нет сделки за текущую дату'};
   if(!m)return{stale:true,age:null,time,reason:'MOEX не передала время последней сделки'};
@@ -42,7 +42,7 @@ async function loadScannerQuote(base){
  const timeMatch=timeValue.match(/(?:^|\s)(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
  const parts=moscowParts(),minutes=Number(parts.hour)*60+Number(parts.minute),today=moscowDate(),weekday=new Date(today+'T12:00:00+03:00').getDay();
  const workday=state.stockCalendar?.has(today)?state.stockCalendar.get(today):(weekday>=1&&weekday<=5);
- const inferredSessionDate=!hasRowDate&&!hasBaseDate&&workday&&minutes>=600&&minutes<=1430&&!!timeMatch;
+ const inferredSessionDate=!hasRowDate&&!hasBaseDate&&workday&&minutes>=410&&minutes<=1430&&!!timeMatch;
  const resolvedTradeDate=hasRowDate?rowTradeDate:hasBaseDate?baseTradeDate:inferredSessionDate?today:'';
  return{...base,...row,TRADEDATE:resolvedTradeDate,tradeDateSource:hasRowDate?'individual':hasBaseDate?'market-snapshot':inferredSessionDate?'moscow-session-clock':'missing',price,last:price,change:Number.isFinite(change)?change:null,turnover:Number(row.VALTODAY)||base.turnover||0,volumeToday:Number(row.VOLTODAY)||0};
 }

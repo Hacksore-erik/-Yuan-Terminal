@@ -871,3 +871,11 @@ button,input,select,textarea{max-width:100%}
  .sidebar.open .side-bottom{margin-top:auto}
  .mobile-menu{display:grid;place-items:center;width:37px;height:37px;border:1px solid #e5eaf1;border-radius:11px;background:#fff;color:#40536d;font-size:18px;box-shadow:0 3px 10px rgba(22,39,62,.05);touch-action:manipulation}
 }
+
+/* Indicator status chips in scanner idea cards */
+.idea-reasons{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.idea-indicator{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid transparent;border-radius:7px;font-size:9px;line-height:1.35}
+.idea-indicator i{font-style:normal;font-weight:800}
+.idea-indicator.is-positive{background:#edf7f2;border-color:#dcefe6;color:#218363}
+.idea-indicator.is-neutral{background:#f1f3f6;border-color:#e7ebf0;color:#7e8998}
+.idea-indicator.is-negative{background:#fff0f0;border-color:#f5dddd;color:#c05259}

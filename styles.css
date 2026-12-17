@@ -1112,3 +1112,6 @@ button,input,select,textarea{max-width:100%}
 .profile-chevron{color:#d2deea}
 .profile-panel{top:calc(100% + 13px);border-color:#dfe6ee;box-shadow:0 22px 65px rgba(8,24,42,.24)}
 @media(max-width:620px){.topbar{height:58px;padding:0 10px}.topbar .top-actions{gap:7px}.profile-trigger{min-height:38px;padding:4px 9px 4px 5px}.profile-trigger-label{display:inline!important;font-size:11px}.profile-chevron{display:none}.account-control{margin-left:0!important}.topbar .icon-btn{width:32px;height:32px}.crumb{max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* v90: remove manual refresh control from terminal header */
+.topbar #refreshBtn{display:none!important}

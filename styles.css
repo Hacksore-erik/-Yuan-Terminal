@@ -925,3 +925,18 @@ button,input,select,textarea{max-width:100%}
  .idea-indicator{font-size:8px;padding:5px 6px}
  .idea-indicator-head>span{font-size:8px}
 }
+
+/* CNY/RUB market pulse and currency radar */
+.cny-pulse{min-width:0}
+.cny-radar-widget{margin:12px 0 15px;padding:13px 15px;border:1px solid #e5ebf3;border-radius:13px;background:linear-gradient(145deg,#fff,#f8fafd)}
+.cny-radar-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cny-radar-title b{font-size:12px;color:#304158}
+.cny-radar-title span{font-size:9px;color:#8a96a6}
+.cny-radar-main{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cny-radar-main>div:first-child{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.cny-radar-main small{flex-basis:100%;font-size:8px;color:#8b98a9;letter-spacing:.06em}
+.cny-radar-main b{font:700 22px 'DM Mono',monospace;color:#2e4058}
+.cny-radar-main>div:first-child>span{font-size:12px;font-weight:700}
+.cny-radar-trend{font-size:10px;color:#68788d;background:#f0f3f7;padding:7px 9px;border-radius:7px}
+.cny-radar-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid #edf1f5;color:#98a3b1;font-size:8px}
+@media(max-width:620px){.cny-radar-widget{padding:11px}.cny-radar-main b{font-size:19px}.cny-radar-trend{font-size:9px}}

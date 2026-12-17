@@ -1,6 +1,6 @@
 'use strict';
 
-function saveTrades(){try{localStorage.setItem('yuan-terminal-trades',JSON.stringify(state.trades));return true}catch(e){toast('Не удалось сохранить журнал: хранилище браузера недоступно');return false}}
+function saveTrades(){try{localStorage.setItem('yuan-terminal-trades',JSON.stringify(state.trades));window.persistWorkspace?.();return true}catch(e){toast('Не удалось сохранить журнал: хранилище браузера недоступно');return false}}
 function localDateValue(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function tradeDateLabel(v){if(!v)return'—';const p=String(v).slice(0,10).split('-');return p.length===3?p.reverse().join('.'):v}
 function tradePnl(t){if(!Number.isFinite(Number(t.exit))||!Number.isFinite(Number(t.entry))||Number(t.entry)<=0)return null;return (Number(t.exit)-Number(t.entry))/Number(t.entry)*100*(t.direction==='short'?-1:1)}

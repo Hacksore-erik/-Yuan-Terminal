@@ -204,8 +204,8 @@ function renderSessionLeaders(){
 }
 async function loadCnyRadar(){
  const endpoints=[
-  API+'/engines/currency/markets/selt/boards/CETS/securities/CNYRUB_TOM.json?iss.meta=off&iss.only=marketdata,securities&marketdata.columns=SECID,LAST,OPEN,LASTCHANGEPRCNT,LASTTOPREVPRICE,UPDATETIME,TIME,TRADEDATE,VALTODAY&securities.columns=SECID,SHORTNAME,PREVPRICE',
-  API+'/engines/currency/markets/selt/securities/CNYRUB_TOM.json?iss.meta=off&iss.only=marketdata,securities&marketdata.columns=SECID,LAST,OPEN,LASTCHANGEPRCNT,LASTTOPREVPRICE,UPDATETIME,TIME,TRADEDATE,VALTODAY&securities.columns=SECID,SHORTNAME,PREVPRICE'
+  API+'/engines/currency/markets/selt/boards/CETS/securities/CNYRUB_TOM.json?iss.meta=off&iss.only=marketdata,securities&marketdata.columns=SECID,LAST,OPEN,LASTTOPREVPRICE,UPDATETIME,TIME,TRADEDATE,VALTODAY&securities.columns=SECID,SHORTNAME,PREVPRICE',
+  API+'/engines/currency/markets/selt/securities/CNYRUB_TOM.json?iss.meta=off&iss.only=marketdata,securities&marketdata.columns=SECID,LAST,OPEN,LASTTOPREVPRICE,UPDATETIME,TIME,TRADEDATE,VALTODAY&securities.columns=SECID,SHORTNAME,PREVPRICE'
  ];
  let quote=null,lastError=null;
  for(const url of endpoints){

@@ -1097,3 +1097,18 @@ button,input,select,textarea{max-width:100%}
  .journal-trade-model{font-size:8px;line-height:1.35}
  .journal-card-actions button{font-size:9px;padding:9px 4px}
 }
+
+/* Yuan Terminal v89 — refined market header and visible profile control */
+.topbar{height:68px;padding:0 28px;background:linear-gradient(110deg,#14263b 0%,#1b324c 58%,#223d59 100%);border:0;box-shadow:0 8px 26px rgba(13,31,51,.13);color:#fff}
+.topbar .crumb{color:#9eafc2}.topbar .crumb span{color:#61758c}.topbar .crumb b{color:#fff;font-weight:650}
+.topbar .top-actions{gap:12px;min-width:0}.topbar .market-status{color:#c1cedb}.topbar .market-status .pulse{background:#58d6a0;box-shadow:0 0 0 4px #58d6a01c}
+.topbar .icon-btn,.topbar .mobile-menu{width:36px;height:36px;border:1px solid #ffffff24;border-radius:11px;background:#ffffff10;color:#fff}
+.topbar .icon-btn:hover,.topbar .mobile-menu:hover{background:#ffffff20;border-color:#ffffff45;color:#fff}
+.topbar .avatar{display:none}
+.account-control{margin-left:0!important}
+.profile-trigger{min-height:42px;padding:5px 13px 5px 6px;border:1px solid #ffffff35;border-radius:13px;background:rgba(255,255,255,.12);color:#fff;box-shadow:none;font-size:12px;letter-spacing:.01em}
+.profile-trigger:hover{background:rgba(255,255,255,.2);border-color:#ffffff60}
+.profile-avatar{background:linear-gradient(145deg,#f36c86,#c34f75);box-shadow:0 2px 9px #0b1c2d35}
+.profile-chevron{color:#d2deea}
+.profile-panel{top:calc(100% + 13px);border-color:#dfe6ee;box-shadow:0 22px 65px rgba(8,24,42,.24)}
+@media(max-width:620px){.topbar{height:58px;padding:0 10px}.topbar .top-actions{gap:7px}.profile-trigger{min-height:38px;padding:4px 9px 4px 5px}.profile-trigger-label{display:inline!important;font-size:11px}.profile-chevron{display:none}.account-control{margin-left:0!important}.topbar .icon-btn{width:32px;height:32px}.crumb{max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}

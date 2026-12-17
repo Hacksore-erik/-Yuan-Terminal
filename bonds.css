@@ -43,3 +43,6 @@ html.bonds-page .welcome{margin-bottom:20px}
 
 /* Shared OFZ emblem and guaranteed issuer image fallback */
 .bond-ofz-logo{width:38px;height:42px;display:grid;justify-items:center;align-content:center;gap:0;flex:0 0 38px}.bond-ofz-logo svg{display:block;width:34px;height:34px}.bond-ofz-logo b{margin-top:-2px;color:#315d91;font:800 7px 'DM Mono',monospace;letter-spacing:.7px}.bond-generated-logo{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border:1px solid #d5e0ed;border-radius:11px;background:linear-gradient(145deg,#f0f5fb,#dfe9f5);color:#365879;font-size:11px;font-weight:850;letter-spacing:-.4px}.bond-instrument .issuer-logo{overflow:hidden}
+
+/* Bond risk and cash-flow columns */
+.bond-table{min-width:1040px}.bond-table td small{display:block;margin-top:3px;color:#91a0b0;font-size:9px}.bond-table th:nth-child(7),.bond-table td:nth-child(7){min-width:90px}.bond-table th:nth-child(8),.bond-table td:nth-child(8){min-width:85px}.bond-table th:nth-child(9),.bond-table td:nth-child(9){min-width:110px}

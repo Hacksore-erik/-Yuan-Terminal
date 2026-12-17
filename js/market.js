@@ -86,7 +86,7 @@ async function loadIndex(){
   const label=quote.updated?'MOEX · '+quote.updated:'MOEX · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
   if(stamp)stamp.title=label;if(overviewStamp)overviewStamp.title=label;
  }
- await loadIndexHistory();
+ await loadIndexHistory(quote);
  if(request!==indexRequestId)return;
  if(!quote){
   const last=state.indexCandles.at(-1),prev=state.indexCandles.at(-2);
@@ -104,11 +104,27 @@ async function loadIndex(){
   }
  }
 }
-async function loadIndexHistory(){
+function moscowDateISO(date=new Date()){
+ return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
+}
+function dateOffsetISO(days){
+ const d=new Date();d.setDate(d.getDate()-days);
+ return moscowDateISO(d);
+}
+async function loadIndexHistory(currentQuote=null){
  try{
-  const j=await getJSON(API+'/engines/stock/markets/index/securities/IMOEX/candles.json?interval=24&iss.meta=off&limit=90');
-  const rows=tableRows(j.candles).filter(x=>Number.isFinite(Number(x.close))&&Number(x.close)>0);
-  state.indexCandles=rows;
+  const today=moscowDateISO(),from=dateOffsetISO(20);
+  const url=API+'/engines/stock/markets/index/securities/IMOEX/candles.json?interval=24&from='+encodeURIComponent(from)+'&till='+encodeURIComponent(today)+'&iss.meta=off&limit=30';
+  const j=await getJSON(url);
+  let rows=tableRows(j.candles).filter(x=>Number.isFinite(Number(x.close))&&Number(x.close)>0);
+  rows.sort((a,b)=>String(a.begin||'').localeCompare(String(b.begin||'')));
+  // If MOEX has not published today's daily candle yet, use the live index quote
+  // as today's point; do not fabricate any earlier session values.
+  const hasToday=rows.some(x=>String(x.begin||'').slice(0,10)===today);
+  if(!hasToday&&currentQuote&&Number.isFinite(Number(currentQuote.value))&&Number(currentQuote.value)>0){
+   rows.push({begin:today+' 00:00:00',close:Number(currentQuote.value),_live:true});
+  }
+  state.indexCandles=rows.slice(-7);
   renderIndexHistory();
  }catch(e){
   console.warn('IMOEX history request failed',e);
@@ -117,15 +133,15 @@ async function loadIndexHistory(){
 }
 function renderIndexHistory(){
  const el=$('indexMiniChart');if(!el)return;
- const rows=state.indexCandles;
+ const rows=(state.indexCandles||[]).slice(-7);
  if(rows.length<2){el.innerHTML='<span>Недостаточно исторических данных для графика.</span>';return}
  const vals=rows.map(x=>Number(x.close)),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
  const pts=vals.map((v,i)=>(i/(vals.length-1)*100).toFixed(2)+','+(94-(v-min)/span*84).toFixed(2)).join(' ');
  const up=vals.at(-1)>=vals[0],color=up?'#15956e':'#d05b62';
- el.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="График индекса МосБиржи"><defs><linearGradient id="imoexFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".2"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.8" vector-effect="non-scaling-stroke"/><polygon points="0,100 '+pts+' 100,100" fill="url(#imoexFill)"/></svg>';
- const range=$('indexHistoryRange');if(range)range.textContent=(rows[0].begin||'')+' — '+(rows.at(-1).begin||'');
+ el.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Индекс МосБиржи за последние 7 торговых сессий"><defs><linearGradient id="imoexFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".2"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.8" vector-effect="non-scaling-stroke"/><polygon points="0,100 '+pts+' 100,100" fill="url(#imoexFill)"/></svg>';
+ const range=$('indexHistoryRange');if(range){const first=String(rows[0].begin||'').slice(0,10),last=String(rows.at(-1).begin||'').slice(0,10);range.textContent=first+' — '+last+' · '+rows.length+' сессий'}
 }
-async function loadLeaderUniverse(){
+function loadLeaderUniverse(){
  try{
   const securities=[],marketdata=[];
   let offset=0,pageSize=1000;

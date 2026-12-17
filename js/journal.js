@@ -22,7 +22,7 @@ function openTradeModal(mode,trade){
 let tradeMonitorBusy=false;
 async function monitorOpenTrades(){
  if(tradeMonitorBusy||document.hidden)return;
- const open=state.trades.filter(t=>t.status==='open'&&Number(t.entry)>0&&Number(t.stop)>0&&Number(t.target)>0);
+ const open=state.trades.filter(t=>t.status==='open'&&Number(t.entry)>0&&(Number(t.stop)>0||Number(t.target)>0));
  if(!open.length)return;
  tradeMonitorBusy=true;let changed=false;
  try{
@@ -37,20 +37,21 @@ async function monitorOpenTrades(){
     if(!Number.isFinite(price)||price<=0)throw Error('Нет корректной цены '+id);
     const freshness=quoteFreshness({...row,price},null);
     if(freshness.stale)throw Error('Котировка '+id+' не прошла проверку свежести: '+freshness.reason);
-    return{id,price};
+    return{id,price,tradeDate:row.TRADEDATE||null,quoteTime:row.UPDATETIME||row.TIME||null};
    }));
    for(const result of results){
     if(result.status!=='fulfilled')continue;
-    const {id,price}=result.value;
+    const {id,price,tradeDate,quoteTime}=result.value;
     for(const t of open.filter(x=>x.ticker===id&&x.status==='open')){
-     const stopHit=t.direction==='short'?price>=Number(t.stop):price<=Number(t.stop);
-     const targetHit=t.direction==='short'?price<=Number(t.target):price>=Number(t.target);
+     t.lastPrice=price;t.lastPriceAt=new Date().toISOString();t.lastTradeDate=tradeDate;t.lastQuoteTime=quoteTime;
+     const stopHit=Number(t.stop)>0&&(t.direction==='short'?price>=Number(t.stop):price<=Number(t.stop));
+     const targetHit=Number(t.target)>0&&(t.direction==='short'?price<=Number(t.target):price>=Number(t.target));
      if(!stopHit&&!targetHit)continue;
      t.status='closed';t.exit=price;t.exitDate=moscowDate();t.closedAt=new Date().toISOString();t.closeReason=stopHit?'stop':'target';t.closeSource='MOEX auto';changed=true;
     }
    }
   }
-  if(changed){saveTrades();renderTrades();const recent=state.trades.filter(t=>t.status==='closed'&&t.closeSource==='MOEX auto'&&Date.now()-Date.parse(t.closedAt||0)<15000);recent.forEach(t=>toast(t.ticker+' автоматически закрыта: '+(t.closeReason==='stop'?'стоп-лосс':'тейк-профит')))}
+  if(changed||open.some(t=>t.status==='open'&&t.lastPriceAt)){saveTrades();renderTrades()}if(changed){const recent=state.trades.filter(t=>t.status==='closed'&&t.closeSource==='MOEX auto'&&Date.now()-Date.parse(t.closedAt||0)<15000);recent.forEach(t=>toast(t.ticker+' автоматически закрыта: '+(t.closeReason==='stop'?'стоп-лосс':'тейк-профит')))}
  }catch(e){console.warn('Trade monitor:',e)}
  finally{tradeMonitorBusy=false}
 }
@@ -97,8 +98,8 @@ function renderTrades(){
  let list=state.trades.filter(x=>(filter==='all'||x.status===filter)&&(direction==='all'||x.direction===direction)&&(!query||String(x.ticker+' '+(x.name||'')).toLowerCase().includes(query)));
  list.sort((a,b)=>sort==='result'?(tradePnl(b)??-Infinity)-(tradePnl(a)??-Infinity):sort==='ticker'?String(a.ticker).localeCompare(String(b.ticker),'ru'):String(b.entryDate||b.createdAt||'').localeCompare(String(a.entryDate||a.createdAt||'')));
  $('journalList').innerHTML=list.length?list.map(t=>{
-  const p=tradePnl(t),r=tradePnlRub(t),rm=tradeRMultiple(t),isOpen=t.status==='open',dir=t.direction==='short'?'SHORT':'LONG',sign=p>0?'+':'';
-  return '<article class="journal-trade '+(isOpen?'is-open':'is-closed')+'"><div class="journal-trade-main"><div class="journal-trade-title"><b>'+clean(t.ticker)+'</b><span class="trade-direction '+t.direction+'">'+dir+'</span><span class="trade-state '+(isOpen?'open':'closed')+'">'+(isOpen?'Открыта':'Закрыта')+'</span></div><small>'+clean(t.name||'')+' · Вход '+tradeDateLabel(t.entryDate)+' · '+(t.quantity?Number(t.quantity).toLocaleString('ru-RU')+' шт.':'количество не задано')+'</small><div class="journal-trade-prices"><span>Вход <b>'+fmt(t.entry,2)+' ₽</b></span>'+(isOpen?'<span>Стоп <b>'+fmt(t.stop,2)+' ₽</b></span><span>Цель <b>'+fmt(t.target,2)+' ₽</b></span>':'<span>Выход <b>'+fmt(t.exit,2)+' ₽</b></span><span>Результат <b class="'+(p>0?'positive':p<0?'negative':'')+'">'+sign+p.toFixed(2).replace('.',',')+'%'+(r!==null?' · '+(r>0?'+':'')+r.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽':'')+'</b></span>'+(rm!==null?'<span>R-множитель <b class="'+(rm>0?'positive':rm<0?'negative':'')+'">'+(rm>0?'+':'')+rm.toFixed(2).replace('.',',')+'R</b></span>':''))+'</div>'+(t.closeReason?'<div class="journal-trade-model">Автозакрытие: '+(t.closeReason==='stop'?'стоп-лосс':'тейк-профит')+'</div>':'')+(t.modelLabel?'<div class="journal-trade-model">'+clean(t.modelLabel)+(t.qualityScore?' · рейтинг '+t.qualityScore+'/100':'')+'</div>':'')+'</div><div class="journal-trade-actions">'+(isOpen?'<button class="primary-btn" data-close-trade="'+clean(t.id)+'">Закрыть</button>':'<button class="secondary-btn" data-delete-trade="'+clean(t.id)+'">Удалить</button>')+'</div></article>';
+  const p=tradePnl(t),r=tradePnlRub(t),rm=tradeRMultiple(t),isOpen=t.status==='open',dir=t.direction==='short'?'SHORT':'LONG',sign=p>0?'+':'',livePrice=isOpen&&Number(t.lastPrice)>0?Number(t.lastPrice):null,livePct=livePrice!==null?(livePrice-Number(t.entry))/Number(t.entry)*100*(t.direction==='short'?-1:1):null,liveRub=livePrice!==null&&Number(t.quantity)>0?(livePrice-Number(t.entry))*Number(t.quantity)*(t.direction==='short'?-1:1):null,stopDistance=livePrice!==null&&Number(t.stop)>0?(livePrice-Number(t.stop))*(t.direction==='short'?-1:1):null;
+  return '<article class="journal-trade '+(isOpen?'is-open':'is-closed')+'"><div class="journal-trade-main"><div class="journal-trade-title"><b>'+clean(t.ticker)+'</b><span class="trade-direction '+t.direction+'">'+dir+'</span><span class="trade-state '+(isOpen?'open':'closed')+'">'+(isOpen?'Открыта':'Закрыта')+'</span></div><small>'+clean(t.name||'')+' · Вход '+tradeDateLabel(t.entryDate)+' · '+(t.quantity?Number(t.quantity).toLocaleString('ru-RU')+' шт.':'количество не задано')+'</small><div class="journal-trade-prices"><span>Вход <b>'+fmt(t.entry,2)+' ₽</b></span>'+(isOpen?'<span>Текущая <b>'+(livePrice!==null?fmt(livePrice,2)+' ₽':'ожидание')+'</b></span><span>К идее <b class="'+(livePct>0?'positive':livePct<0?'negative':'')+'">'+(livePct===null?'нет котировки':(livePct>0?'+':'')+livePct.toFixed(2).replace('.',',')+'%'+(liveRub!==null?' · '+(liveRub>0?'+':'')+liveRub.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽':''))+'</b></span><span>Стоп <b>'+fmt(t.stop,2)+' ₽</b></span><span>Цель <b>'+fmt(t.target,2)+' ₽</b></span>':'<span>Выход <b>'+fmt(t.exit,2)+' ₽</b></span><span>Результат <b class="'+(p>0?'positive':p<0?'negative':'')+'">'+sign+p.toFixed(2).replace('.',',')+'%'+(r!==null?' · '+(r>0?'+':'')+r.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽':'')+'</b></span>'+(rm!==null?'<span>R-множитель <b class="'+(rm>0?'positive':rm<0?'negative':'')+'">'+(rm>0?'+':'')+rm.toFixed(2).replace('.',',')+'R</b></span>':''))+'</div>'+(t.closeReason?'<div class="journal-trade-model">Автозакрытие: '+(t.closeReason==='stop'?'стоп-лосс':'тейк-профит')+'</div>':'')+(isOpen?'<div class="journal-trade-live '+(livePct>0?'positive':livePct<0?'negative':'')+'">'+(livePct===null?'Ожидаем свежую котировку MOEX':'Относительно идеи: '+(livePct>0?'+':'')+livePct.toFixed(2).replace('.',',')+'%'+(stopDistance!==null?' · до стопа '+Math.max(0,stopDistance).toFixed(2).replace('.',',')+' ₽':'')+' · '+(t.lastQuoteTime||'время котировки н/д'))+'</div>':'')+(t.modelLabel?'<div class="journal-trade-model">'+clean(t.modelLabel)+(t.qualityScore?' · рейтинг '+t.qualityScore+'/100':'')+'</div>':'')+'</div><div class="journal-trade-actions">'+(isOpen?'<button class="primary-btn" data-close-trade="'+clean(t.id)+'">Закрыть</button>':'<button class="secondary-btn" data-delete-trade="'+clean(t.id)+'">Удалить</button>')+'</div></article>';
  }).join(''):'<div class="empty-state">'+(state.trades.length?'По заданным фильтрам сделок нет.':'Пока нет сделок. Нажми «＋ Сделка» в карточке сигнала, чтобы зафиксировать вход.')+'</div>';
  document.querySelectorAll('[data-close-trade]').forEach(b=>b.onclick=()=>{const t=state.trades.find(x=>String(x.id)===b.dataset.closeTrade);if(t)openTradeModal('close',t)});
  document.querySelectorAll('[data-delete-trade]').forEach(b=>b.onclick=()=>{const id=b.dataset.deleteTrade;state.trades=state.trades.filter(x=>String(x.id)!==id);saveTrades();renderTrades();toast('Запись удалена')});

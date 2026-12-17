@@ -1054,3 +1054,46 @@ button,input,select,textarea{max-width:100%}
 }
 .issuer-logo .fix-price-mark{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;transform:none!important}
 .journal-issuer .issuer-logo img{width:100%!important;height:100%!important;padding:5px!important}
+
+
+/* v83 — two-column trade journal */
+.journal-list{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:14px!important;
+}
+.journal-list>.empty-state{grid-column:1/-1}
+.journal-trade-card{min-width:0;height:100%;display:flex;flex-direction:column}
+.journal-card-top{min-width:0;align-items:flex-start}
+.journal-issuer{flex:1 1 auto;min-width:0}
+.journal-card-result{flex:0 0 auto;min-width:0}
+.journal-card-actions{margin-top:auto;padding-top:12px}
+.journal-card-actions button{width:100%;min-width:0}
+@media(max-width:620px){
+ .journal-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding-top:12px}
+ .journal-trade-card{padding:12px 9px 10px;border-radius:12px}
+ .journal-card-top{display:flex;flex-direction:column;gap:8px}
+ .journal-issuer{width:100%;gap:7px}
+ .journal-issuer .issuer-logo{width:30px;height:30px;border-radius:9px}
+ .journal-issuer .issuer-logo img{width:100%;height:100%;padding:4px}
+ .journal-trade-title{gap:4px;flex-wrap:wrap}
+ .journal-trade-title>b{font-size:13px}
+ .journal-issuer-copy>small{max-width:100%;font-size:8px}
+ .trade-direction,.trade-state{font-size:7px;padding:3px 4px}
+ .journal-card-result{text-align:left;width:100%}
+ .journal-card-result>b{font-size:17px}
+ .journal-card-result>small{font-size:7px}
+ .journal-card-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 6px}
+ .journal-card-metrics small{font-size:7px}
+ .journal-card-metrics b{font-size:10px}
+ .journal-level-labels{gap:3px}
+ .journal-level-labels span{font-size:6px}
+ .journal-level-labels b{font-size:8px}
+ .journal-level-caption{font-size:8px;flex-direction:column;gap:3px}
+ .journal-level-caption b{font-size:9px}
+ .journal-quote-status{font-size:7px;padding:7px 6px;gap:5px}
+ .journal-quote-change{font-size:8px}
+ .journal-trade-model{font-size:8px;line-height:1.35}
+ .journal-card-actions button{font-size:9px;padding:9px 4px}
+}

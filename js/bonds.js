@@ -17,7 +17,7 @@
   [/селигдар/i,'SELG'],[/башнефт/i,'BANEP'],[/юнипро/i,'UPRO'],[/мать и дитя|md medical/i,'MDMG'],[/медси/i,'GEMC'],[/интерскол/i,'ISKJ'],[/софтлайн/i,'SOFL'],[/диасофт/i,'DIAS'],[/аренадата/i,'DATA'],[/новабев|белуга/i,'BELU'],[/мвидео/i,'MVID'],[/фикс прайс|fix price/i,'FIXP'],[/обувь россии/i,'ORUP'],[/русагро/i,'AGRO'],[/черкизово/i,'GCHE'],[/окей|o.?key/i,'OKEY'],[/всеинструменты/i,'VSEH'],[/абрау/i,'ABRD'],[/инарктика|русская аквакультура/i,'AQUA'],[/циан/i,'CNRU'],[/э л пять|элюмин|el5/i,'ELFV'],[/феско|дальневосточн.*морск/i,'FESH'],[/камаз/i,'KMAZ'],[/казаньоргсинтез/i,'KZOS'],[/новороссийск.*морск.*торгов/i,'NMTP'],[/ростелеком/i,'RTKM'],[/т2 мобайл|телесистем/i,'TTLK'],[/объедин[её]нн.*авиа/i,'UNAC'],[/всмпо/i,'VSMO'],[/якутскэнерго/i,'YAKG'],[/рбк/i,'RBCM'],[/огк.?2/i,'OGKB'],[/саратовэнерго/i,'SARE'],[/мостотрест/i,'MSTT'],[/нижнекамскнефтехим/i,'NKNCP'],[/ленэнерго/i,'LSNG'],[/тгк.?1/i,'TGKA'],[/тгк.?2/i,'TGKB'],[/тгк.?5/i,'TGKF'],[/тгк.?6/i,'TGKS'],[/тгк.?14/i,'TGKN'],[/мрск|фск россети/i,'FEES'],[/тмк/i,'TRMK'],[/уралкалий/i,'URKA'],[/фармсинтез/i,'LIFE'],[/промомед/i,'PRMD'],[/евраз/i,'EVRA'],[/полиметалл/i,'POLY'],[/яндекс/i,'YDEX']
  ];
  function resolveIssuerTicker(sec){
-  const explicit=[sec.EMITTER_TITLE,sec.EMITTER_NAME,sec.ISSUERNAME,sec.ISSUER_NAME].filter(Boolean).join(' ');const name=explicit||[sec.SHORTNAME,sec.SECNAME].filter(Boolean).join(' ');
+  const name=[sec.EMITTER_TITLE,sec.EMITTER_NAME,sec.ISSUERNAME,sec.ISSUER_NAME,sec.SHORTNAME,sec.SECNAME,sec.SECID].filter(Boolean).join(' ');
   for(const [re,ticker] of issuerMatches)if(re.test(name))return ticker;
   return null;
  }

@@ -288,7 +288,7 @@ async function scan(){
   $('bullCount').textContent=out.filter(x=>x.status==='long').length+' / '+out.filter(x=>x.status==='short').length;
   const card=x=>{
    const isLong=x.status==='long',isShort=x.status==='short',label=isLong?'Сценарий LONG':isShort?'Сценарий SHORT':'Ожидание сигнала',side=isLong?'long':isShort?'short':'neutral';
-   const indicators=(x.indicators||[]).map(v=>'<span class="idea-indicator '+(v.status==='positive'?'is-positive':v.status==='negative'?'is-negative':'is-neutral')+'><i>'+(v.status==='positive'?'✓':v.status==='negative'?'!':'·')+'</i>'+clean(v.label)+'</span>').join('');
+   const indicators=(x.indicators||[]).map(v=>'<span class="idea-indicator '+(v.status==='positive'?'is-positive':v.status==='negative'?'is-negative':'is-neutral')+'"><i>'+(v.status==='positive'?'✓':v.status==='negative'?'!':'·')+'</i>'+clean(v.label)+'</span>').join('');
    const risks=(x.risks||[]).slice(0,2).map(v=>'<span class="idea-reason risk-reason">! '+clean(v)+'</span>').join('');
    const patternHtml=(x.patterns||[]).map(v=>'<span class="idea-reason pattern-reason">⌁ '+clean(v)+'</span>').join('');
    const stopPct=x.stop&&x.entry?Math.abs(x.stop-x.entry)/x.entry*100:null,targetPct=x.target&&x.entry?Math.abs(x.target-x.entry)/x.entry*100:null;

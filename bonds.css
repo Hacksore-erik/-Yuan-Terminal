@@ -111,3 +111,18 @@ html.bonds-page #bondTerminal .bond-issuer-dropdown{z-index:1000}
  html.bonds-page #bondTerminal .bond-table th:nth-child(5),html.bonds-page #bondTerminal .bond-table td:nth-child(5){width:18%}
  html.bonds-page #bondTerminal .bond-table th:nth-child(9),html.bonds-page #bondTerminal .bond-table td:nth-child(9){width:18%}
 }
+
+/* v104: physical 7-column table, not a 20-column table hidden by CSS */
+html.bonds-page #bondTerminal .bond-table-wrap{width:100%;max-width:100%;overflow-x:hidden!important;overflow-y:visible;contain:none}
+html.bonds-page #bondTerminal table.bond-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;display:table!important}
+html.bonds-page #bondTerminal .bond-table th,html.bonds-page #bondTerminal .bond-table td{display:table-cell!important;box-sizing:border-box;padding:10px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.bonds-page #bondTerminal .bond-table th:nth-child(1),html.bonds-page #bondTerminal .bond-table td:nth-child(1){width:34%;text-align:left}
+html.bonds-page #bondTerminal .bond-table th:nth-child(2),html.bonds-page #bondTerminal .bond-table td:nth-child(2){width:11%}
+html.bonds-page #bondTerminal .bond-table th:nth-child(3),html.bonds-page #bondTerminal .bond-table td:nth-child(3){width:14%}
+html.bonds-page #bondTerminal .bond-table th:nth-child(4),html.bonds-page #bondTerminal .bond-table td:nth-child(4){width:12%}
+html.bonds-page #bondTerminal .bond-table th:nth-child(5),html.bonds-page #bondTerminal .bond-table td:nth-child(5){width:15%}
+html.bonds-page #bondTerminal .bond-table th:nth-child(6),html.bonds-page #bondTerminal .bond-table td:nth-child(6){width:16%}
+html.bonds-page #bondTerminal .bond-table th:nth-child(7),html.bonds-page #bondTerminal .bond-table td:nth-child(7){width:38px;text-align:center}
+html.bonds-page #bondTerminal .bond-instrument{min-width:0;width:100%;max-width:100%}
+html.bonds-page #bondTerminal .bond-instrument b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){html.bonds-page #bondTerminal .bond-table th,html.bonds-page #bondTerminal .bond-table td{padding:8px 5px;font-size:9px}html.bonds-page #bondTerminal .bond-table th:nth-child(4),html.bonds-page #bondTerminal .bond-table td:nth-child(4){display:none!important}html.bonds-page #bondTerminal .bond-table th:nth-child(1),html.bonds-page #bondTerminal .bond-table td:nth-child(1){width:43%}html.bonds-page #bondTerminal .bond-table th:nth-child(2),html.bonds-page #bondTerminal .bond-table td:nth-child(2){width:17%}html.bonds-page #bondTerminal .bond-table th:nth-child(3),html.bonds-page #bondTerminal .bond-table td:nth-child(3){width:18%}html.bonds-page #bondTerminal .bond-table th:nth-child(5),html.bonds-page #bondTerminal .bond-table td:nth-child(5){width:19%}}

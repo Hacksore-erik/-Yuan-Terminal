@@ -179,3 +179,72 @@ html.bonds-page .bond-ofz-logo b{position:absolute;right:-5px;bottom:-3px;paddin
 html.bonds-page .bond-row-issuer img{object-fit:contain;padding:2px;border-radius:9px;background:#fff}
 @media(max-width:800px){html.bonds-page .bond-row-issuer b{font-size:13px}html.bonds-page .bond-metric b{font-size:13px}html.bonds-page .bond-extra-metric b{font-size:13px}}
 @media(max-width:520px){html.bonds-page .bond-row-issuer small{font-size:10px}html.bonds-page .bond-extra-metric small,html.bonds-page .bond-metric small{font-size:9px}}
+
+
+/* v114: compact inline secondary bond metrics */
+html.bonds-page .bond-row-extra{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,max-content));
+ align-items:center;
+ justify-content:start;
+ column-gap:16px;
+ row-gap:3px;
+ width:auto;
+ max-width:100%;
+ padding:3px 0 5px 50px;
+ margin:0;
+}
+html.bonds-page .bond-extra-metric{
+ display:inline-flex;
+ flex-direction:row;
+ align-items:baseline;
+ justify-content:flex-start;
+ gap:4px;
+ min-width:0;
+ max-width:100%;
+ min-height:0;
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ white-space:nowrap;
+}
+html.bonds-page .bond-extra-metric small{
+ flex:0 0 auto;
+ color:#8795a4;
+ font-size:8px;
+ line-height:1.2;
+ font-weight:600;
+ letter-spacing:0;
+ text-transform:none;
+}
+html.bonds-page .bond-extra-metric b{
+ display:inline;
+ min-width:0;
+ overflow:hidden;
+ color:#52677d;
+ font-size:9px;
+ line-height:1.2;
+ font-weight:700;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ overflow-wrap:normal;
+}
+@media(max-width:800px){
+ html.bonds-page .bond-row-extra{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:12px;
+  row-gap:4px;
+  padding:2px 0 3px;
+  width:100%;
+ }
+ html.bonds-page .bond-extra-metric{min-width:0}
+ html.bonds-page .bond-extra-metric small{font-size:8px}
+ html.bonds-page .bond-extra-metric b{font-size:9px}
+}
+@media(max-width:360px){
+ html.bonds-page .bond-row-extra{column-gap:7px}
+ html.bonds-page .bond-extra-metric{gap:3px}
+ html.bonds-page .bond-extra-metric small{font-size:7px}
+ html.bonds-page .bond-extra-metric b{font-size:8px}
+}

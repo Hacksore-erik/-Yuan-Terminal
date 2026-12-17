@@ -1,0 +1,158 @@
+'use strict';
+(() => {
+  const SUPABASE_URL = 'https://uncaqoyabwdugjvsioiw.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_yKQNsgo2jyZWTl_eubZXRg_8TBRUU3s';
+  const KEYS = { trades: 'yuan-terminal-trades', favorites: 'idea-scanner-favs', settings: 'idea-scanner-settings' };
+  document.documentElement.classList.add('auth-pending');
+  let client, currentUser = null, hydratedUser = null, saveTimer = null, saving = Promise.resolve();
+
+  const read = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; } catch (_) { return fallback; } };
+  const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
+  const localSnapshot = () => ({
+    trades: read(KEYS.trades, []),
+    favorites: read(KEYS.favorites, []),
+    scanner_settings: read(KEYS.settings, { universe: 60, minCandles: 50, maxHistoryAge: 7 })
+  });
+  const showApp = () => {
+    document.documentElement.classList.remove('auth-pending');
+    document.body.classList.remove('auth-locked');
+    const overlay = document.getElementById('authGate'); if (overlay) overlay.remove();
+  };
+  const escapeHtml = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function mountGate() {
+    if (document.getElementById('authGate')) return;
+    const gate = document.createElement('div');
+    gate.id = 'authGate';
+    gate.className = 'auth-gate';
+    gate.innerHTML = `
+      <div class="auth-card">
+        <div class="auth-brand"><span class="auth-mark">Y<span>·</span></span><div><b>YUAN TERMINAL</b><small>PERSONAL MARKET WORKSPACE</small></div></div>
+        <div class="auth-eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</div>
+        <h1 id="authTitle">Войти в аккаунт<span>.</span></h1>
+        <p class="auth-lead">Твои сделки, избранное и настройки будут доступны на любом устройстве.</p>
+        <form id="authForm" class="auth-form">
+          <label>Email<input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+          <label>Пароль<input id="authPassword" type="password" autocomplete="current-password" placeholder="Не менее 6 символов" minlength="6" required></label>
+          <button id="authSubmit" class="auth-submit" type="submit">Войти</button>
+        </form>
+        <div class="auth-error" id="authMessage" role="status"></div>
+        <button class="auth-switch" id="authSwitch" type="button">Создать аккаунт</button>
+        <div class="auth-security"><span>◈</span> Защищённое подключение · Supabase Auth</div>
+      </div>`;
+    document.body.appendChild(gate);
+    let mode = 'login';
+    const title = gate.querySelector('#authTitle'), submit = gate.querySelector('#authSubmit'), sw = gate.querySelector('#authSwitch'), pass = gate.querySelector('#authPassword');
+    sw.onclick = () => {
+      mode = mode === 'login' ? 'signup' : 'login';
+      title.innerHTML = mode === 'signup' ? 'Создать аккаунт<span>.</span>' : 'Войти в аккаунт<span>.</span>';
+      submit.textContent = mode === 'signup' ? 'Зарегистрироваться' : 'Войти';
+      pass.autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+      sw.textContent = mode === 'signup' ? 'У меня уже есть аккаунт' : 'Создать аккаунт';
+      gate.querySelector('#authMessage').textContent = '';
+    };
+    gate.querySelector('#authForm').onsubmit = async e => {
+      e.preventDefault();
+      const email = gate.querySelector('#authEmail').value.trim();
+      const password = pass.value;
+      const msg = gate.querySelector('#authMessage');
+      submit.disabled = true; msg.textContent = 'Подключаем аккаунт…'; msg.className = 'auth-error';
+      try {
+        const result = mode === 'signup'
+          ? await client.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } })
+          : await client.auth.signInWithPassword({ email, password });
+        if (result.error) throw result.error;
+        if (mode === 'signup' && !result.data.session) {
+          msg.textContent = 'Аккаунт создан. Подтверди email по ссылке из письма, затем вернись сюда и войди.';
+          msg.className = 'auth-message success';
+        } else if (result.data.session) {
+          await activate(result.data.session.user);
+        }
+      } catch (err) {
+        msg.textContent = err.message || 'Не удалось выполнить вход';
+        msg.className = 'auth-error';
+      } finally { submit.disabled = false; }
+    };
+  }
+  async function activate(user) {
+    if (!user || hydratedUser === user.id) { showApp(); return; }
+    currentUser = user;
+    try {
+      const { data, error } = await client.from('user_workspace').select('trades,favorites,scanner_settings').eq('user_id', user.id).maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        const local = localSnapshot();
+        const { error: insertError } = await client.from('user_workspace').insert({ user_id: user.id, ...local });
+        if (insertError) throw insertError;
+        applyWorkspace(local);
+      } else {
+        applyWorkspace(data);
+      }
+      hydratedUser = user.id;
+      showApp();
+      mountAccount();
+      window.render?.();
+      if (typeof window.renderTrades === 'function') window.renderTrades();
+      if (typeof window.loadMarket === 'function') window.loadMarket(window.state?.market || 'shares');
+    } catch (err) {
+      currentUser = null;
+      const msg = document.getElementById('authMessage');
+      if (msg) { msg.textContent = 'Не удалось загрузить облачные данные: ' + (err.message || 'ошибка'); msg.className = 'auth-error'; }
+      else { mountGate(); const m=document.getElementById('authMessage'); if(m)m.textContent='Не удалось загрузить облачные данные: '+(err.message||'ошибка'); }
+      throw err;
+    }
+  }
+  function applyWorkspace(data) {
+    const trades = Array.isArray(data.trades) ? data.trades : [];
+    const favorites = Array.isArray(data.favorites) ? data.favorites : [];
+    const settings = { universe: 60, minCandles: 50, maxHistoryAge: 7, ...(data.scanner_settings || {}) };
+    write(KEYS.trades, trades); write(KEYS.favorites, favorites); write(KEYS.settings, settings);
+    if (window.state) { window.state.trades = trades; window.state.favorites = favorites; }
+    if (window.scannerSettings) Object.assign(window.scannerSettings, settings);
+    const set = (id, value) => { const el=document.getElementById(id); if(el)el.value=String(value); };
+    set('scannerUniverse', settings.universe); set('scannerMinCandles', settings.minCandles); set('scannerMaxAge', settings.maxHistoryAge);
+  }
+  window.persistWorkspace = function() {
+    if (!client || !currentUser || hydratedUser !== currentUser.id) return;
+    const snapshot = localSnapshot();
+    saving = saving.then(async () => {
+      const { error } = await client.from('user_workspace').upsert({ user_id: currentUser.id, ...snapshot, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+      if (error) throw error;
+    }).catch(err => console.error('Cloud sync failed:', err));
+    return saving;
+  };
+  function scheduleSave() {
+    if (!currentUser) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => window.persistWorkspace(), 500);
+  }
+  function mountAccount() {
+    let host = document.querySelector('.top-actions'); if (!host) return;
+    let control = document.getElementById('accountControl');
+    if (!control) { control=document.createElement('div'); control.id='accountControl'; control.className='account-control'; host.appendChild(control); }
+    control.innerHTML = '<span class="account-email" title="'+escapeHtml(currentUser.email)+'">'+escapeHtml(currentUser.email)+'</span><button type="button" id="accountSignOut">Выйти</button>';
+    control.querySelector('#accountSignOut').onclick = async () => {
+      const b=control.querySelector('button'); b.disabled=true;
+      await window.persistWorkspace();
+      await client.auth.signOut();
+      currentUser=null; hydratedUser=null; document.documentElement.classList.add('auth-pending'); mountGate();
+    };
+  }
+  window.addEventListener('storage', e => { if ([KEYS.trades,KEYS.favorites,KEYS.settings].includes(e.key)) scheduleSave(); });
+  document.addEventListener('DOMContentLoaded', async () => {
+    mountGate();
+    try {
+      if (!window.supabase || !window.supabase.createClient) throw new Error('Не удалось загрузить библиотеку авторизации. Проверь подключение к интернету.');
+      client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      window.supabaseClient = client;
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+      if (data.session) await activate(data.session.user);
+      client.auth.onAuthStateChange((event, session) => {
+        if (event === 'SIGNED_IN' && session?.user && hydratedUser !== session.user.id) setTimeout(() => activate(session.user).catch(()=>{}), 0);
+        if (event === 'SIGNED_OUT') { currentUser=null; hydratedUser=null; document.documentElement.classList.add('auth-pending'); mountGate(); }
+      });
+    } catch (err) {
+      const msg=document.getElementById('authMessage'); if(msg)msg.textContent=err.message||'Ошибка подключения';
+    }
+  });
+})();

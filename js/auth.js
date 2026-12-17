@@ -26,26 +26,47 @@
     gate.id = 'authGate';
     gate.className = 'auth-gate';
     gate.innerHTML = `
-      <div class="auth-card">
-        <div class="auth-brand"><span class="auth-mark">Y<span>·</span></span><div><b>YUAN TERMINAL</b><small>PERSONAL MARKET WORKSPACE</small></div></div>
-        <div class="auth-eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</div>
-        <h1 id="authTitle">Войти в аккаунт<span>.</span></h1>
-        <p class="auth-lead">Твои сделки, избранное и настройки будут доступны на любом устройстве.</p>
-        <form id="authForm" class="auth-form">
-          <label>Email<input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required></label>
-          <label>Пароль<input id="authPassword" type="password" autocomplete="current-password" placeholder="Не менее 6 символов" minlength="6" required></label>
-          <button id="authSubmit" class="auth-submit" type="submit">Войти</button>
-        </form>
-        <div class="auth-error" id="authMessage" role="status"></div>
-        <button class="auth-switch" id="authSwitch" type="button">Создать аккаунт</button>
-        <div class="auth-security"><span>◈</span> Защищённое подключение · Supabase Auth</div>
+      <div class="auth-shell">
+        <section class="auth-showcase" aria-label="Yuan Terminal">
+          <div class="auth-showcase-grid"></div>
+          <div class="auth-showcase-top"><span class="auth-brand"><span class="auth-mark">Y<span>·</span></span><span><b>YUAN TERMINAL</b><small>MARKET INTELLIGENCE</small></span></span><span class="auth-live"><i></i> MARKET ACCESS</span></div>
+          <div class="auth-showcase-copy"><div class="auth-eyebrow">YOUR MARKET. YOUR EDGE.</div><h2>Держи рынок<br><em>под контролем.</em></h2><p>Единое пространство для анализа, идей и дисциплины в торговле.</p></div>
+          <div class="auth-visual" aria-hidden="true">
+            <div class="auth-visual-glow"></div><div class="auth-chart-label"><span>MARKET MOMENTUM</span><b>LIVE <i></i></b></div>
+            <svg viewBox="0 0 560 220" role="img"><defs><linearGradient id="authLineFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8bc8ff" stop-opacity=".28"/><stop offset="1" stop-color="#8bc8ff" stop-opacity="0"/></linearGradient><linearGradient id="authStroke" x1="0" x2="1"><stop stop-color="#78aaff"/><stop offset="1" stop-color="#8ce5c0"/></linearGradient></defs><g stroke="#ffffff" stroke-opacity=".09"><path d="M0 40H560M0 90H560M0 140H560M0 190H560"/><path d="M70 0V220M170 0V220M270 0V220M370 0V220M470 0V220"/></g><path d="M0 175 C35 164 48 178 78 151 S124 145 146 158 S190 130 218 138 S260 106 289 122 S330 95 357 108 S400 72 430 89 S470 45 500 65 S535 35 560 28 V220H0Z" fill="url(#authLineFill)"/><path d="M0 175 C35 164 48 178 78 151 S124 145 146 158 S190 130 218 138 S260 106 289 122 S330 95 357 108 S400 72 430 89 S470 45 500 65 S535 35 560 28" fill="none" stroke="url(#authStroke)" stroke-width="3" stroke-linecap="round"/><circle cx="500" cy="65" r="5" fill="#9ce8ca"/><circle cx="500" cy="65" r="12" fill="#9ce8ca" fill-opacity=".16"/></svg>
+            <div class="auth-visual-foot"><span>ТЕХНИЧЕСКИЙ АНАЛИЗ</span><span>MOEX · ISS</span></div>
+          </div>
+          <div class="auth-showcase-bottom"><span>АНАЛИЗИРУЙ · СРАВНИВАЙ · ДЕЙСТВУЙ</span><span>01 / 03</span></div>
+        </section>
+        <section class="auth-panel">
+          <div class="auth-panel-inner">
+            <div class="auth-mobile-brand"><span class="auth-mark">Y<span>·</span></span><b>YUAN TERMINAL</b></div>
+            <div class="auth-panel-heading"><div class="auth-eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</div><h1 id="authTitle">С возвращением<span>.</span></h1><p class="auth-lead">Войди, чтобы продолжить работу с рынком и своими идеями.</p></div>
+            <form id="authForm" class="auth-form">
+              <label>Email <span class="auth-input-wrap"><i>✉</i><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required></span></label>
+              <label>Пароль <span class="auth-input-wrap"><i>⌑</i><input id="authPassword" type="password" autocomplete="current-password" placeholder="Введи пароль" minlength="6" required><button type="button" class="auth-password-toggle" id="authPasswordToggle" aria-label="Показать пароль">◉</button></span></label>
+              <button id="authSubmit" class="auth-submit" type="submit"><span>Войти в аккаунт</span><b>→</b></button>
+            </form>
+            <div class="auth-error" id="authMessage" role="status" aria-live="polite"></div>
+            <div class="auth-switch-row"><span>Впервые здесь?</span><button class="auth-switch" id="authSwitch" type="button">Создать аккаунт <b>↗</b></button></div>
+            <div class="auth-security"><span>◇</span> Защищённое подключение <i></i> Supabase Auth</div>
+          </div>
+          <div class="auth-panel-footer">YUAN TERMINAL <span>ИНВЕСТИРУЙ ОСОЗНАННО</span></div>
+        </section>
       </div>`;
     document.body.appendChild(gate);
     let mode = 'login';
     const title = gate.querySelector('#authTitle'), submit = gate.querySelector('#authSubmit'), sw = gate.querySelector('#authSwitch'), pass = gate.querySelector('#authPassword');
+    const passwordToggle = gate.querySelector('#authPasswordToggle');
+    passwordToggle.onclick = () => {
+      const visible = pass.type === 'password';
+      pass.type = visible ? 'text' : 'password';
+      passwordToggle.setAttribute('aria-label', visible ? 'Скрыть пароль' : 'Показать пароль');
+      passwordToggle.classList.toggle('visible', visible);
+    };
     sw.onclick = () => {
       mode = mode === 'login' ? 'signup' : 'login';
-      title.innerHTML = mode === 'signup' ? 'Создать аккаунт<span>.</span>' : 'Войти в аккаунт<span>.</span>';
+      title.innerHTML = mode === 'signup' ? 'Создай аккаунт<span>.</span>' : 'С возвращением<span>.</span>';
       submit.textContent = mode === 'signup' ? 'Зарегистрироваться' : 'Войти';
       pass.autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
       sw.textContent = mode === 'signup' ? 'У меня уже есть аккаунт' : 'Создать аккаунт';

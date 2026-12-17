@@ -31,7 +31,7 @@ html.bonds-page .bond-filter-grid{display:grid;grid-template-columns:repeat(4,mi
 html.bonds-page .bond-filter-grid label{display:grid;gap:6px;min-width:0;color:#718197;font-size:10px;font-weight:650}
 html.bonds-page .bond-filter-grid input,html.bonds-page .bond-filter-grid select{width:100%;min-width:0;height:40px;padding:0 11px;border:1px solid #e2e8ef;border-radius:8px;background:#fbfcfe;color:#344a61;font:11px system-ui;outline:none}
 html.bonds-page .bond-filter-grid input:focus,html.bonds-page .bond-filter-grid select:focus{border-color:#9bb7d5;box-shadow:0 0 0 3px #739bc21a}
-html.bonds-page .bond-primary-filters{grid-template-columns:1.45fr 1.25fr 1fr .8fr .8fr}
+html.bonds-page .bond-primary-filters{grid-template-columns:1.8fr 1fr .8fr .8fr}
 html.bonds-page .bond-primary-filters label:first-child{grid-column:auto}
 html.bonds-page .bond-issuer-picker{position:relative;display:grid;gap:6px;min-width:0}
 html.bonds-page .bond-issuer-control{display:flex;height:40px;min-width:0;overflow:hidden;border:1px solid #e2e8ef;border-radius:8px;background:#fbfcfe}

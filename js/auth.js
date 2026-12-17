@@ -155,18 +155,76 @@
     saveTimer = setTimeout(() => window.persistWorkspace(), 500);
   }
   function mountAccount() {
-    let host = document.querySelector('.top-actions'); if (!host) return;
+    const host = document.querySelector('.top-actions');
+    if (!host || !currentUser) return;
     let control = document.getElementById('accountControl');
-    if (!control) { control=document.createElement('div'); control.id='accountControl'; control.className='account-control'; host.appendChild(control); }
-    control.innerHTML = '<span class="account-email" title="'+escapeHtml(currentUser.email)+'">'+escapeHtml(currentUser.email)+'</span><button type="button" id="accountSignOut">Выйти</button>';
+    if (!control) {
+      control = document.createElement('div');
+      control.id = 'accountControl';
+      control.className = 'account-control';
+      host.appendChild(control);
+    }
+    const email = escapeHtml(currentUser.email || 'Пользователь');
+    const initial = (currentUser.email || 'U').trim().charAt(0).toUpperCase();
+    const created = currentUser.created_at ? new Date(currentUser.created_at).toLocaleDateString('ru-RU') : '—';
+    const snap = localSnapshot();
+    control.innerHTML = `
+      <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-controls="profilePanel">
+        <span class="profile-avatar">${escapeHtml(initial)}</span><span class="profile-trigger-label">Профиль</span><span class="profile-chevron">⌄</span>
+      </button>
+      <section class="profile-panel" id="profilePanel" hidden>
+        <div class="profile-panel-head"><div class="profile-avatar large">${escapeHtml(initial)}</div><div class="profile-identity"><b>Личный кабинет</b><span title="${email}">${email}</span></div></div>
+        <div class="profile-status"><i></i><span>Аккаунт подключён</span><small>Облачная синхронизация</small></div>
+        <div class="profile-details">
+          <div><span>Дата регистрации</span><b>${created}</b></div>
+          <div><span>Сделки в журнале</span><b id="profileTradesCount">${snap.trades.length}</b></div>
+          <div><span>Избранные инструменты</span><b id="profileFavoritesCount">${snap.favorites.length}</b></div>
+        </div>
+        <div class="profile-panel-actions">
+          <button type="button" class="profile-secondary" id="profileSync">Синхронизировать данные</button>
+          <button type="button" class="profile-signout" id="accountSignOut">Выйти из аккаунта</button>
+        </div>
+        <div class="profile-feedback" id="profileFeedback" role="status"></div>
+      </section>`;
+    const trigger = control.querySelector('#profileTrigger');
+    const panel = control.querySelector('#profilePanel');
+    trigger.onclick = () => {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+    };
+    control.querySelector('#profileSync').onclick = async () => {
+      const btn = control.querySelector('#profileSync');
+      const feedback = control.querySelector('#profileFeedback');
+      btn.disabled = true; feedback.textContent = 'Синхронизируем…';
+      try {
+        await window.persistWorkspace();
+        feedback.textContent = 'Данные синхронизированы';
+        control.querySelector('#profileTradesCount').textContent = localSnapshot().trades.length;
+        control.querySelector('#profileFavoritesCount').textContent = localSnapshot().favorites.length;
+      } catch (err) {
+        feedback.textContent = 'Ошибка синхронизации: ' + (err.message || 'повтори попытку');
+      } finally { btn.disabled = false; }
+    };
     control.querySelector('#accountSignOut').onclick = async () => {
-      const b=control.querySelector('button'); b.disabled=true;
+      const b=control.querySelector('#accountSignOut');
+      const feedback=control.querySelector('#profileFeedback');
+      b.disabled=true; feedback.textContent='Сохраняем данные перед выходом…';
       const saved = await window.persistWorkspace();
-      if (saved === false) { b.disabled=false; alert('Не удалось синхронизировать данные. Проверь подключение и повтори выход.'); return; }
+      if (saved === false) { b.disabled=false; feedback.textContent='Не удалось синхронизировать данные. Проверь подключение.'; return; }
       await client.auth.signOut();
       [KEYS.trades,KEYS.favorites,KEYS.settings].forEach(k => localStorage.removeItem(k));
       currentUser=null; hydratedUser=null; document.documentElement.classList.add('auth-pending'); mountGate();
     };
+    if (!control.dataset.outsideBound) {
+      document.addEventListener('click', e => {
+        if (!control.contains(e.target)) {
+          const p=control.querySelector('#profilePanel'), t=control.querySelector('#profileTrigger');
+          if(p && !p.hidden){p.hidden=true;t?.setAttribute('aria-expanded','false');}
+        }
+      });
+      control.dataset.outsideBound='1';
+    }
   }
   window.addEventListener('storage', e => { if ([KEYS.trades,KEYS.favorites,KEYS.settings].includes(e.key)) scheduleSave(); });
   document.addEventListener('DOMContentLoaded', async () => {

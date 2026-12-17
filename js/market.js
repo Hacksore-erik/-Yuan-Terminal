@@ -52,13 +52,23 @@ async function loadMarket(market,reset=true){
   return false;
  }finally{state.loadingMarkets[market]=false}
 }
+function indexChangeFromPreviousClose(value){
+ const v=Number(value),rows=Array.isArray(state.indexCandles)?state.indexCandles:[];
+ if(!Number.isFinite(v)||v<=0||rows.length<2)return null;
+ const today=moscowDateISO();
+ const previous=rows.filter(x=>String(x.begin||'').slice(0,10)<today).at(-1);
+ const close=Number(previous?.close);
+ if(!Number.isFinite(close)||close<=0)return null;
+ return (v/close-1)*100;
+}
 function setIndexQuote(value,change){
  const v=Number(value),c=(change===null||change===undefined||change==='')?NaN:Number(change),valueEl=$('imoexValue'),changeEl=$('imoexChange'),overviewValue=$('overviewIndexValue'),overviewChange=$('overviewIndexChange');
- const display=Number.isFinite(v)&&v>0?fmt(v,1):'—',changeText=Number.isFinite(c)?pct(c):'Изменение н/д';
+ const display=Number.isFinite(v)&&v>0?fmt(v,1):'—';
+ const changeText=Number.isFinite(c)?((c>0?'▲ ':c<0?'▼ ':'● ')+pct(c)+(c>0?' · растёт':c<0?' · падает':' · без изменений')):'Изменение н/д';
  if(valueEl)valueEl.textContent=display;
  if(overviewValue)overviewValue.textContent=display;
- if(changeEl){changeEl.textContent=changeText;changeEl.className=Number.isFinite(c)?(c>=0?'positive':'negative'):'muted'}
- if(overviewChange){overviewChange.textContent=changeText;overviewChange.className=Number.isFinite(c)?(c>=0?'positive':'negative'):'muted'}
+ if(changeEl){changeEl.textContent=changeText;changeEl.className=Number.isFinite(c)?(c>0?'positive':c<0?'negative':'muted'):'muted'}
+ if(overviewChange){overviewChange.textContent=changeText;overviewChange.className=Number.isFinite(c)?(c>0?'positive':c<0?'negative':'muted'):'muted'}
 }
 let indexRequestId=0;
 async function loadIndex(){
@@ -88,6 +98,12 @@ async function loadIndex(){
  }
  await loadIndexHistory(quote);
  if(request!==indexRequestId)return;
+ // Calculate the daily move against the previous completed MOEX session.
+ // The ISS CHANGE field is not consistently populated for the IMOEX index.
+ if(quote){
+  const calculated=indexChangeFromPreviousClose(quote.value);
+  setIndexQuote(quote.value,calculated);
+ }
  if(!quote){
   const last=state.indexCandles.at(-1),prev=state.indexCandles.at(-2);
   const close=Number(last?.close),previous=Number(prev?.close);

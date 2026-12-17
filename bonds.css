@@ -151,3 +151,12 @@ html.bonds-page .bond-row-issuer small{color:#73869b}
 html.bonds-page .bond-sort-hint{color:#5f7389}
 @media(max-width:800px){html.bonds-page .bond-row-extra{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0 0}}
 @media(max-width:520px){html.bonds-page .bond-extra-metric{padding:7px 8px}html.bonds-page .bond-extra-metric b{font-size:10px}}
+
+
+/* v111: compact, readable secondary bond metrics */
+html.bonds-page .bond-row-extra{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:flex-start;gap:7px;padding:2px 0 12px 50px;width:100%}
+html.bonds-page .bond-extra-metric{display:flex;flex:0 1 148px;flex-direction:column;justify-content:center;gap:5px;min-width:118px;max-width:170px;min-height:48px;padding:7px 10px;border:1px solid #e1e8ef;border-radius:7px;background:#f7f9fc}
+html.bonds-page .bond-extra-metric small{color:#657b91;font-size:9px;font-weight:750;line-height:1.2;letter-spacing:.25px;text-transform:none}
+html.bonds-page .bond-extra-metric b{display:block;overflow:visible;color:#203b56;font-size:12px;font-weight:800;line-height:1.25;text-overflow:clip;white-space:normal;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:800px){html.bonds-page .bond-row-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px 0 2px;width:100%}html.bonds-page .bond-extra-metric{min-width:0;max-width:none;min-height:50px;padding:8px 9px}}
+@media(max-width:520px){html.bonds-page .bond-extra-metric small{font-size:9px}html.bonds-page .bond-extra-metric b{font-size:12px}}

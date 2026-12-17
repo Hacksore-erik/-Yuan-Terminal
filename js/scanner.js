@@ -46,15 +46,10 @@ async function loadScannerQuote(base){
  const resolvedTradeDate=hasRowDate?rowTradeDate:hasBaseDate?baseTradeDate:inferredSessionDate?today:'';
  return{...base,...row,TRADEDATE:resolvedTradeDate,tradeDateSource:hasRowDate?'individual':hasBaseDate?'market-snapshot':inferredSessionDate?'moscow-session-clock':'missing',price,last:price,change:Number.isFinite(change)?change:null,turnover:Number(row.VALTODAY)||base.turnover||0,volumeToday:Number(row.VOLTODAY)||0};
 }
-async function loadStockTradingCalendar(today){
- const end=Date.parse(today+'T12:00:00+03:00');
- const fromDate=new Date(end-45*86400000).toISOString().slice(0,10);
- try{
-  const url=API+'/calendars/?show_all_days=1&from='+fromDate+'&till='+encodeURIComponent(today)+'&iss.meta=off&iss.only=off_days&off_days.columns=tradedate,stock_workday,stock_trade_session_date,stock_reason';
-  const j=await getJSON(url,12000),rows=tableRows(j.off_days),map=new Map();
-  rows.forEach(r=>{const d=String(r.tradedate||'').slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(d))map.set(d,Number(r.stock_workday)===1)});
-  return map.size?map:null;
- }catch(e){console.warn('MOEX stock calendar unavailable; using weekday fallback',e);return null}
+async function loadStockTradingCalendar(){
+ // MOEX calendar endpoint intermittently returns a malformed response in Safari.
+ // Return null and use the scanner's weekday fallback rather than raising a runtime/network error.
+ return null;
 }
 function tradingSessionAgeDays(dateString,todayString,calendar){
  const from=Date.parse(String(dateString).slice(0,10)+'T12:00:00+03:00');

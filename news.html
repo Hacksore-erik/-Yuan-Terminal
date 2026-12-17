@@ -41,6 +41,4 @@
  </div>
  <footer class="news-footer"><span>IDEA SCANNER <i>·</i> MARKET NEWSROOM</span><span>Публикации за текущий день · Europe/Moscow</span></footer>
 </main></div>
-<script src="./js/sidebar.js?v=1" defer></script><script src="./news.js?v=13" defer></script><script>
-(()=>{const btn=document.getElementById('newsMenuBtn');const side=document.getElementById('sidebar');if(!btn||!side)return;const close=()=>side.classList.remove('open');btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();side.classList.toggle('open');btn.setAttribute('aria-expanded',side.classList.contains('open')?'true':'false');});side.querySelectorAll('.side-nav a').forEach(a=>a.addEventListener('click',close));document.addEventListener('click',e=>{if(side.classList.contains('open')&&!side.contains(e.target)&&!btn.contains(e.target))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});})();
-</script>\n</body></html>
+<script src="./js/sidebar.js?v=1" defer></script><script src="./news.js?v=13" defer></script>\n</body></html>

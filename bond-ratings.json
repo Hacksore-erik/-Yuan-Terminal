@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-17",
-  "method": "Публичные рейтинговые действия. В карточке показывается самый свежий найденный действующий рейтинг эмитента; шкалы разных агентств не пересчитываются и не усредняются.",
+  "method": "Ручная выборка публичных рейтинговых действий. В карточке показывается самый свежий найденный действующий рейтинг эмитента; шкалы разных агентств не пересчитываются и не усредняются. Данные не являются полной выгрузкой рейтингового реестра.",
   "ratings": [
     {
       "name": "Альфа-Банк",
@@ -410,6 +410,222 @@
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "Аэропорт Кольцово",
+      "aliases": [
+        "аэропорт кольцово",
+        "кольцово"
+      ],
+      "ratings": [
+        {
+          "value": "ruAA",
+          "agency": "Эксперт РА",
+          "date": "14.12.2026",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "Россети Центр и Приволжье",
+      "aliases": [
+        "россети центр и приволжье",
+        "мрск центра и приволжья"
+      ],
+      "ratings": [
+        {
+          "value": "ruAAA",
+          "agency": "Эксперт РА",
+          "date": "07.12.2026",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "ИНГК",
+      "aliases": [
+        "ингк",
+        "инжиниринговая компания групп"
+      ],
+      "ratings": [
+        {
+          "value": "ruBBB-",
+          "agency": "Эксперт РА",
+          "date": "04.12.2026",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "Полиом",
+      "aliases": [
+        "полиом"
+      ],
+      "ratings": [
+        {
+          "value": "ruAA-",
+          "agency": "Эксперт РА",
+          "date": "04.12.2026",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "Мособлэнерго",
+      "aliases": [
+        "мособлэнерго"
+      ],
+      "ratings": [
+        {
+          "value": "ruAAA",
+          "agency": "Эксперт РА",
+          "date": "03.12.2026",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "М.Видео",
+      "aliases": [
+        "м.видео",
+        "мвидео"
+      ],
+      "ratings": [
+        {
+          "value": "ruBB",
+          "agency": "Эксперт РА",
+          "date": "02.12.2026",
+          "outlook": "Негативный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "Роскосмос",
+      "aliases": [
+        "роскосмос",
+        "госкорпорация роскосмос"
+      ],
+      "ratings": [
+        {
+          "value": "ruAAA",
+          "agency": "Эксперт РА",
+          "date": "30.11.2026",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "Яндекс",
+      "aliases": [
+        "яндекс",
+        "yandex"
+      ],
+      "ratings": [
+        {
+          "value": "ruAAA",
+          "agency": "Эксперт РА",
+          "date": "30.11.2026",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "Челиндлизинг",
+      "aliases": [
+        "челиндлизинг"
+      ],
+      "ratings": [
+        {
+          "value": "ruA-",
+          "agency": "Эксперт РА",
+          "date": "15.12.2026",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "НРБАНК",
+      "aliases": [
+        "нрбанк",
+        "национальный резервный банк"
+      ],
+      "ratings": [
+        {
+          "value": "ruA-",
+          "agency": "Эксперт РА",
+          "date": "16.12.2026",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "Камчатский край",
+      "aliases": [
+        "камчатский край"
+      ],
+      "ratings": [
+        {
+          "value": "ruA",
+          "agency": "Эксперт РА",
+          "date": "15.12.2026",
+          "outlook": "Негативный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "Свердловская область",
+      "aliases": [
+        "свердловская область"
+      ],
+      "ratings": [
+        {
+          "value": "ruAA",
+          "agency": "Эксперт РА",
+          "date": "15.12.2026",
+          "outlook": "Негативный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "Новосибирск",
+      "aliases": [
+        "город новосибирск",
+        "новосибирск"
+      ],
+      "ratings": [
+        {
+          "value": "ruA",
+          "agency": "Эксперт РА",
+          "date": "14.12.2026",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.raexpert.ru/ratings/credits/"
         }
       ]
     }

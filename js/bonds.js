@@ -121,7 +121,7 @@
   });
  }
  function renderCompare(){
-  const selected=compareIds.map(id=>rows.find(x=>x.id===id)).filter(Boolean);
+  const selected=riskSort(compareIds.map(id=>rows.find(x=>x.id===id)).filter(Boolean));
   const groups=[
    ['Идентификация',[['Эмитент',x=>x.issuerName||x.SHORTNAME],['Выпуск',x=>x.SHORTNAME||x.SECNAME],['ISIN',x=>x.ISIN],['Тип',x=>({government:'Государственная',corporate:'Корпоративная',municipal:'Муниципальная',exchange:'Биржевая'}[x.type]||x.type)]]],
    ['Цена и доходность',[['Цена, % номинала',x=>x.price===null?null:fmt(x.price,2)+'%'],['Цена, ₽',x=>x.price===null||x.face===null?null:money(x.price*x.face/100)],['Номинал',x=>x.face===null?null:money(x.face)],['НКД',x=>x.accrued===null?null:money(x.accrued)],['Биржевая доходность',x=>x.yieldPct===null?null:fmt(x.yieldPct,2)+'%'],['Собственная доходность',x=>null]]],

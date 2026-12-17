@@ -117,7 +117,7 @@
     saving = saving.then(async () => {
       const { error } = await client.from('user_workspace').upsert({ user_id: currentUser.id, ...snapshot, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
       if (error) throw error;
-    }).catch(err => console.error('Cloud sync failed:', err));
+    }).catch(err => { console.error('Cloud sync failed:', err); return false; });
     return saving;
   };
   function scheduleSave() {
@@ -132,8 +132,10 @@
     control.innerHTML = '<span class="account-email" title="'+escapeHtml(currentUser.email)+'">'+escapeHtml(currentUser.email)+'</span><button type="button" id="accountSignOut">Выйти</button>';
     control.querySelector('#accountSignOut').onclick = async () => {
       const b=control.querySelector('button'); b.disabled=true;
-      await window.persistWorkspace();
+      const saved = await window.persistWorkspace();
+      if (saved === false) { b.disabled=false; alert('Не удалось синхронизировать данные. Проверь подключение и повтори выход.'); return; }
       await client.auth.signOut();
+      [KEYS.trades,KEYS.favorites,KEYS.settings].forEach(k => localStorage.removeItem(k));
       currentUser=null; hydratedUser=null; document.documentElement.classList.add('auth-pending'); mountGate();
     };
   }

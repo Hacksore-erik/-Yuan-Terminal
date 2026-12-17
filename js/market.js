@@ -202,6 +202,41 @@ function renderSessionLeaders(){
  if(up)up.innerHTML=gainers.length?gainers.map(item).join(''):empty;
  if(down)down.innerHTML=losers.length?losers.map(item).join(''):empty;
 }
+async function loadCnyRadar(){
+ const endpoints=[
+  API+'/engines/currency/markets/selt/boards/CETS/securities/CNYRUB_TOM.json?iss.meta=off&iss.only=marketdata,securities&marketdata.columns=SECID,LAST,OPEN,LASTCHANGEPRCNT,LASTTOPREVPRICE,UPDATETIME,TIME,TRADEDATE,VALTODAY&securities.columns=SECID,SHORTNAME,PREVPRICE',
+  API+'/engines/currency/markets/selt/securities/CNYRUB_TOM.json?iss.meta=off&iss.only=marketdata,securities&marketdata.columns=SECID,LAST,OPEN,LASTCHANGEPRCNT,LASTTOPREVPRICE,UPDATETIME,TIME,TRADEDATE,VALTODAY&securities.columns=SECID,SHORTNAME,PREVPRICE'
+ ];
+ let quote=null,lastError=null;
+ for(const url of endpoints){
+  try{
+   const j=await getJSON(url,12000),md=tableRows(j.marketdata)[0],sec=tableRows(j.securities)[0];
+   if(!md)throw Error('MOEX ISS не вернула котировку CNY/RUB');
+   const price=Number(md.LAST),prev=Number(sec?.PREVPRICE),raw=md.LASTCHANGEPRCNT??md.LASTTOPREVPRICE;
+   const change=raw!==null&&raw!==undefined&&raw!==''?Number(raw):(Number.isFinite(prev)&&prev>0?(price/prev-1)*100:null);
+   if(!Number.isFinite(price)||price<=0)throw Error('Нет актуальной цены CNY/RUB');
+   quote={secid:md.SECID||'CNYRUB_TOM',price,change:Number.isFinite(change)?change:null,updated:md.UPDATETIME||md.TIME||null,tradeDate:md.TRADEDATE||null,turnover:Number(md.VALTODAY)||0};
+   break;
+  }catch(e){lastError=e}
+ }
+ if(!quote){state.cny={...(state.cny||{}),error:lastError?.message||'Котировка временно недоступна'};renderCnyRadar();return false}
+ try{
+  const url=API+'/engines/currency/markets/selt/boards/CETS/securities/CNYRUB_TOM/candles.json?interval=24&iss.meta=off&limit=80';
+  const j=await getJSON(url,12000),rows=tableRows(j.candles).filter(x=>Number(x.close)>0).sort((a,b)=>String(a.begin).localeCompare(String(b.begin)));
+  state.cnyCandles=rows;
+ }catch(e){console.warn('CNY/RUB candle history unavailable',e)}
+ const closes=state.cnyCandles.map(x=>Number(x.close)),sma20=closes.length>=20?closes.slice(-20).reduce((a,b)=>a+b,0)/20:null,sma50=closes.length>=50?closes.slice(-50).reduce((a,b)=>a+b,0)/50:null;
+ quote.sma20=sma20;quote.sma50=sma50;quote.trend=sma20===null?'Недостаточно истории':quote.price>sma20&&(sma50===null||sma20>sma50)?'Выше SMA 20 · восходящий уклон':quote.price<sma20&&(sma50===null||sma20<sma50)?'Ниже SMA 20 · нисходящий уклон':'Смешанный сигнал';
+ quote.error=null;quote.loadedAt=new Date();state.cny=quote;renderCnyRadar();return true;
+}
+function renderCnyRadar(){
+ const q=state.cny;
+ const change=Number(q?.change),valid=Number.isFinite(change),cls=valid?(change>0?'positive':change<0?'negative':'muted'):'muted';
+ const price=q?.price?fmt(q.price,4)+' ₽':'—',move=valid?pct(change):'Изменение н/д';
+ const stamp=q?.updated?'MOEX · '+q.updated:q?.loadedAt?'Обновлено '+q.loadedAt.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Ожидание данных';
+ const html='<div class="cny-radar-main"><div><small>CNY/RUB · ЮАНЬ К РУБЛЮ</small><b>'+price+'</b><span class="'+cls+'">'+move+'</span></div><div class="cny-radar-trend">'+(q?.trend||q?.error||'Загружаем котировку…')+'</div></div><div class="cny-radar-foot"><span>'+stamp+'</span><span>MOEX ISS · CETS</span></div>';
+ ['cnyPulseCard','cnyRadarCard'].forEach(id=>{const el=$(id);if(el)el.innerHTML=html});
+}
 function renderMarketOverview(){const rows=state.all.shares||[];if(!rows.length)return;const valid=rows.filter(x=>x.change!==null&&Number.isFinite(x.change)),up=valid.filter(x=>x.change>0),down=valid.filter(x=>x.change<0),flat=valid.filter(x=>x.change===0),turn=rows.reduce((s,x)=>s+(Number(x.turnover)||0),0),avg=valid.length?valid.reduce((s,x)=>s+x.change,0)/valid.length:0,ratio=valid.length?Math.round(up.length/valid.length*100):0;const set=(id,v)=>{const el=$(id);if(el)el.textContent=v},setHTML=(id,v)=>{const el=$(id);if(el)el.innerHTML=v};set('breadthValue',ratio+'%');set('advancersCount',up.length.toLocaleString('ru-RU'));set('declinersCount',down.length.toLocaleString('ru-RU'));set('unchangedCount',flat.length.toLocaleString('ru-RU'));set('marketTurnover',money(turn));set('marketAvgChange',pct(avg));set('marketCoverage',valid.length.toLocaleString('ru-RU')+' / '+rows.length.toLocaleString('ru-RU'));set('overviewStamp',state.lastUpdate?'Обновлено '+state.lastUpdate.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Ожидание данных');const donut=$('breadthDonut');if(donut)donut.style.background='conic-gradient(#15956e 0 '+(valid.length?up.length/valid.length*360:0)+'deg,#d05b62 '+(valid.length?up.length/valid.length*360:0)+'deg '+(valid.length?(up.length+down.length)/valid.length*360:0)+'deg,#dfe5ec 0 360deg)';set('breadthInsight',!valid.length?'Нет достаточного числа бумаг с изменением цены.':up.length>down.length?'Преобладают растущие бумаги: ширина рынка положительная.':down.length>up.length?'Снижение охватывает больше бумаг, чем рост.':'Рынок разделился почти поровну.');renderSessionLeaders();const groups=[['Нефть и газ',['GAZP','LKOH','ROSN','NVTK','TATN','SNGS']],['Финансы',['SBER','SBERP','VTBR','T','TCSG','MOEX','BSPB','SVCB']],['Металлы и добыча',['GMKN','NLMK','CHMF','MAGN','ALRS','PLZL','PHOR','RUAL']],['Потребительский сектор',['MGNT','FIVE','X5','OZON','BELU','MVID']],['Технологии и связь',['YDEX','YNDX','VKCO','MTSS','POSI','ASTR']]];const sectors=groups.map(([name,tickers])=>{const a=rows.filter(x=>tickers.includes(x.SECID)&&x.change!==null);return{name,a,avg:a.length?a.reduce((s,x)=>s+x.change,0)/a.length:null}}).filter(x=>x.a.length);setHTML('sectorGrid',sectors.length?sectors.map(x=>'<div class="sector-row"><span><b>'+x.name+'</b><small>'+x.a.length+' эмит.</small></span><strong class="'+(x.avg>=0?'positive':'negative')+'">'+pct(x.avg)+'</strong></div>').join(''):'<div class="overview-empty">Нет данных по группам.</div>');}
 function filtered(){let q=$('searchInput').value.trim().toLowerCase(),f=$('changeFilter').value,sort=$('sortSelect').value;let a=[...state.all[state.market]];if(state.view==='watchlist')a=a.filter(x=>state.favorites.includes(x.SECID));if(q)a=a.filter(x=>(x.SECID+' '+(x.SHORTNAME||'')+' '+(x.SECNAME||'')).toLowerCase().includes(q));if(f==='up')a=a.filter(x=>x.change>0);if(f==='down')a=a.filter(x=>x.change<0);if(f==='volatile')a=a.filter(x=>Math.abs(x.change||0)>=2);a.sort((x,y)=>sort==='change'?(y.change||0)-(x.change||0):sort==='name'?String(x.SHORTNAME).localeCompare(String(y.SHORTNAME),'ru'):sort==='price'?(y.price||0)-(x.price||0):(y.turnover||0)-(x.turnover||0));return a}
 function spark(){return '<span class="spark-na" title="Откройте карточку инструмента для реальной истории свечей">—</span>'}

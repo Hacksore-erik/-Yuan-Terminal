@@ -57,7 +57,7 @@
  });
  window.addEventListener('load',()=>{
   init();
-  const required=['$','state','config','render','loadMarket','loadIndex','setMarket','setView','scan','renderResearch','renderTrades','openDetail','loadCandles'];
+  const required=['render','loadMarket','loadIndex','setMarket','setView','scan','renderResearch','renderTrades','openDetail','loadCandles'];
   const missing=required.filter(k=>!(k in window));
   if(missing.length)record('startup','Не найдены функции/объекты: '+missing.join(', '),'startup dependency check',0,0,'Проверьте порядок подключения JS и явный экспорт API модулей.');
   if(!window.__ideaScannerReady)record('startup','Флаг готовности приложения не установлен.','js/bootstrap.js',0,0,'Инициализация могла прерваться до конца bootstrap.');

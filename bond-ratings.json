@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-17",
-  "method": "Ручная выборка публичных рейтинговых действий. В карточке показывается самый свежий найденный действующий рейтинг эмитента; шкалы разных агентств не пересчитываются и не усредняются. Данные не являются полной выгрузкой рейтингового реестра.",
+  "method": "Ручная выборка опубликованных рейтингов эмитентов НКР и Эксперт РА по состоянию на 17.12.2026. В карточке показывается самый свежий найденный действующий рейтинг эмитента; шкалы агентств не пересчитываются и не усредняются. Данные не являются полной выгрузкой реестра.",
   "ratings": [
     {
       "name": "Альфа-Банк",
@@ -626,6 +626,1256 @@
           "outlook": "Стабильный",
           "scope": "issuer",
           "source": "https://www.raexpert.ru/ratings/credits/"
+        }
+      ]
+    },
+    {
+      "name": "ПАО КБ «РусьРегионБанк»",
+      "aliases": [
+        "русьрегионбанк",
+        "русь регион банк"
+      ],
+      "ratings": [
+        {
+          "value": "B.ru",
+          "agency": "НКР",
+          "date": "2026-12-09",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Лори-Трейдинг",
+      "aliases": [
+        "лори-трейдинг",
+        "лори трейдинг"
+      ],
+      "ratings": [
+        {
+          "value": "A-.ru",
+          "agency": "НКР",
+          "date": "2026-12-08",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ПКО ГОЛИАФ",
+      "aliases": [
+        "пко голиаф",
+        "голиаф"
+      ],
+      "ratings": [
+        {
+          "value": "BB.ru",
+          "agency": "НКР",
+          "date": "2026-12-04",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "СРТ",
+      "aliases": [
+        "ооо срт",
+        "срт"
+      ],
+      "ratings": [
+        {
+          "value": "BB-.ru",
+          "agency": "НКР",
+          "date": "2026-11-24",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Содружество Рус",
+      "aliases": [
+        "содружество рус"
+      ],
+      "ratings": [
+        {
+          "value": "A+.ru",
+          "agency": "НКР",
+          "date": "2026-11-16",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ФракДжет-Волга",
+      "aliases": [
+        "фракджет-волга",
+        "фракджет волга"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-11-10",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Патриот Групп",
+      "aliases": [
+        "патриот групп"
+      ],
+      "ratings": [
+        {
+          "value": "BB+.ru",
+          "agency": "НКР",
+          "date": "2026-10-27",
+          "outlook": "Неопределённый",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Сервис-Телеком",
+      "aliases": [
+        "сервис-телеком",
+        "сервис телеком"
+      ],
+      "ratings": [
+        {
+          "value": "BBB+.ru",
+          "agency": "НКР",
+          "date": "2026-10-22",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ЛОЭСК",
+      "aliases": [
+        "лоэск"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-09-10",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ПАВЛИК",
+      "aliases": [
+        "павлик"
+      ],
+      "ratings": [
+        {
+          "value": "A+.ru",
+          "agency": "НКР",
+          "date": "2026-08-26",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Элит Строй",
+      "aliases": [
+        "элит строй"
+      ],
+      "ratings": [
+        {
+          "value": "BBB.ru",
+          "agency": "НКР",
+          "date": "2026-08-06",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Русский краб",
+      "aliases": [
+        "русский краб"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-07-31",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Новотранс Актив",
+      "aliases": [
+        "новотранс актив"
+      ],
+      "ratings": [
+        {
+          "value": "AA-.ru",
+          "agency": "НКР",
+          "date": "2026-07-31",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Озон Капитал",
+      "aliases": [
+        "озон капитал"
+      ],
+      "ratings": [
+        {
+          "value": "A+.ru",
+          "agency": "НКР",
+          "date": "2026-07-17",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ЛК Спектр",
+      "aliases": [
+        "лк спектр"
+      ],
+      "ratings": [
+        {
+          "value": "BBB-.ru",
+          "agency": "НКР",
+          "date": "2026-07-15",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ЕВА",
+      "aliases": [
+        "ооо ева",
+        "ева"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-07-14",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Селектел",
+      "aliases": [
+        "селектел"
+      ],
+      "ratings": [
+        {
+          "value": "A+.ru",
+          "agency": "НКР",
+          "date": "2026-07-13",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Кредит Европа Банк",
+      "aliases": [
+        "кредит европа банк"
+      ],
+      "ratings": [
+        {
+          "value": "A-.ru",
+          "agency": "НКР",
+          "date": "2026-06-15",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Инкаб Холдинг",
+      "aliases": [
+        "инкаб холдинг",
+        "инкаб"
+      ],
+      "ratings": [
+        {
+          "value": "BBB.ru",
+          "agency": "НКР",
+          "date": "2026-06-11",
+          "outlook": "Позитивный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Каршеринг Руссия",
+      "aliases": [
+        "каршеринг руссия",
+        "делимобиль"
+      ],
+      "ratings": [
+        {
+          "value": "BBB-.ru",
+          "agency": "НКР",
+          "date": "2026-12-15",
+          "outlook": "Неопределённый",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Удоканская медь",
+      "aliases": [
+        "удоканская медь"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-06-03",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Лебер Групп",
+      "aliases": [
+        "лебер групп"
+      ],
+      "ratings": [
+        {
+          "value": "BBB.ru",
+          "agency": "НКР",
+          "date": "2026-05-26",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Горбанк",
+      "aliases": [
+        "горбанк"
+      ],
+      "ratings": [
+        {
+          "value": "BB-.ru",
+          "agency": "НКР",
+          "date": "2026-04-27",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Формула Энергетики",
+      "aliases": [
+        "формула энергетики"
+      ],
+      "ratings": [
+        {
+          "value": "A-.ru",
+          "agency": "НКР",
+          "date": "2026-04-17",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Прогресс",
+      "aliases": [
+        "зао прогресс",
+        "прогресс"
+      ],
+      "ratings": [
+        {
+          "value": "BB-.ru",
+          "agency": "НКР",
+          "date": "2026-04-16",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Легенда",
+      "aliases": [
+        "легенда"
+      ],
+      "ratings": [
+        {
+          "value": "BBB+.ru",
+          "agency": "НКР",
+          "date": "2026-04-15",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ГК НПС",
+      "aliases": [
+        "гк нпс"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-04-10",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "МКПАО ВК",
+      "aliases": [
+        "мкпао вк",
+        "вк"
+      ],
+      "ratings": [
+        {
+          "value": "AA.ru",
+          "agency": "НКР",
+          "date": "2026-03-31",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Эталон-Финанс",
+      "aliases": [
+        "эталон-финанс",
+        "эталон финанс"
+      ],
+      "ratings": [
+        {
+          "value": "A-.ru",
+          "agency": "НКР",
+          "date": "2026-03-31",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "РОЛЬФ",
+      "aliases": [
+        "рольф"
+      ],
+      "ratings": [
+        {
+          "value": "BBB+.ru",
+          "agency": "НКР",
+          "date": "2026-03-31",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ТСН-электро",
+      "aliases": [
+        "тсн-электро",
+        "тсн электро"
+      ],
+      "ratings": [
+        {
+          "value": "BB-.ru",
+          "agency": "НКР",
+          "date": "2026-03-31",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Группа Илим",
+      "aliases": [
+        "группа илим",
+        "илим"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-03-30",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Лента",
+      "aliases": [
+        "ооо лента",
+        "лента"
+      ],
+      "ratings": [
+        {
+          "value": "AA+.ru",
+          "agency": "НКР",
+          "date": "2026-03-27",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "МКПАО Озон",
+      "aliases": [
+        "мкпао озон",
+        "озон"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-03-26",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ИнтерФудГрупп",
+      "aliases": [
+        "интерфудгрупп"
+      ],
+      "ratings": [
+        {
+          "value": "B.ru",
+          "agency": "НКР",
+          "date": "2026-03-24",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Солид Банк",
+      "aliases": [
+        "солид банк"
+      ],
+      "ratings": [
+        {
+          "value": "BB+.ru",
+          "agency": "НКР",
+          "date": "2026-02-26",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ГК РОСТ",
+      "aliases": [
+        "гк рост"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-02-12",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Банк Санкт-Петербург",
+      "aliases": [
+        "банк санкт-петербург",
+        "банк санкт петербург"
+      ],
+      "ratings": [
+        {
+          "value": "AA.ru",
+          "agency": "НКР",
+          "date": "2026-02-06",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "КРОНОС",
+      "aliases": [
+        "кронос"
+      ],
+      "ratings": [
+        {
+          "value": "B.ru",
+          "agency": "НКР",
+          "date": "2026-07-28",
+          "outlook": "Негативный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "СибРесурс",
+      "aliases": [
+        "сибресурс"
+      ],
+      "ratings": [
+        {
+          "value": "B+.ru",
+          "agency": "НКР",
+          "date": "2026-01-29",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "АгроНэкст",
+      "aliases": [
+        "агронэкст",
+        "агронекст"
+      ],
+      "ratings": [
+        {
+          "value": "AA-.ru",
+          "agency": "НКР",
+          "date": "2026-01-23",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ЛК-Прогресс",
+      "aliases": [
+        "лк-прогресс",
+        "лк прогресс"
+      ],
+      "ratings": [
+        {
+          "value": "B+.ru",
+          "agency": "НКР",
+          "date": "2026-12-16",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Новые технологии",
+      "aliases": [
+        "новые технологии"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-11-26",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Корпоративный центр ИКС 5",
+      "aliases": [
+        "корпоративный центр икс 5"
+      ],
+      "ratings": [
+        {
+          "value": "AAA.ru",
+          "agency": "НКР",
+          "date": "2026-11-16",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Тальвен",
+      "aliases": [
+        "тальвен"
+      ],
+      "ratings": [
+        {
+          "value": "BBB.ru",
+          "agency": "НКР",
+          "date": "2026-11-25",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Балтийский проект",
+      "aliases": [
+        "балтийский проект"
+      ],
+      "ratings": [
+        {
+          "value": "A-.ru",
+          "agency": "НКР",
+          "date": "2026-11-18",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ТрансФин-М",
+      "aliases": [
+        "трансфин-м",
+        "трансфин м"
+      ],
+      "ratings": [
+        {
+          "value": "A-.ru",
+          "agency": "НКР",
+          "date": "2026-11-17",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Аэрофьюэлз Групп",
+      "aliases": [
+        "аэрофьюэлз групп"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-11-12",
+          "outlook": "Позитивный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ТСГ Асача",
+      "aliases": [
+        "тсг асача"
+      ],
+      "ratings": [
+        {
+          "value": "AA-.ru",
+          "agency": "НКР",
+          "date": "2026-04-20",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Сэтл Групп",
+      "aliases": [
+        "сэтл групп",
+        "setl group"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-09-22",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ИСК Автобан",
+      "aliases": [
+        "иск автобан",
+        "автобан"
+      ],
+      "ratings": [
+        {
+          "value": "A+.ru",
+          "agency": "НКР",
+          "date": "2026-09-24",
+          "outlook": "Позитивный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Технотранс",
+      "aliases": [
+        "технотранс"
+      ],
+      "ratings": [
+        {
+          "value": "BBB.ru",
+          "agency": "НКР",
+          "date": "2026-09-22",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Село Зелёное Холдинг",
+      "aliases": [
+        "село зеленое холдинг"
+      ],
+      "ratings": [
+        {
+          "value": "A.ru",
+          "agency": "НКР",
+          "date": "2026-09-11",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ЕВРАЗ",
+      "aliases": [
+        "евраз",
+        "evraz"
+      ],
+      "ratings": [
+        {
+          "value": "AA-.ru",
+          "agency": "НКР",
+          "date": "2026-09-04",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ПК Борец",
+      "aliases": [
+        "пк борец"
+      ],
+      "ratings": [
+        {
+          "value": "A-.ru",
+          "agency": "НКР",
+          "date": "2026-08-26",
+          "outlook": "Позитивный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Айдеко",
+      "aliases": [
+        "айдеко"
+      ],
+      "ratings": [
+        {
+          "value": "BB-.ru",
+          "agency": "НКР",
+          "date": "2026-08-10",
+          "outlook": "Позитивный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Инвитро",
+      "aliases": [
+        "инвитро"
+      ],
+      "ratings": [
+        {
+          "value": "A+.ru",
+          "agency": "НКР",
+          "date": "2026-07-24",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Т Плюс",
+      "aliases": [
+        "т плюс",
+        "т-плюс"
+      ],
+      "ratings": [
+        {
+          "value": "AA-.ru",
+          "agency": "НКР",
+          "date": "2026-07-09",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ТВК Авиапарк",
+      "aliases": [
+        "твк авиапарк",
+        "авиапарк"
+      ],
+      "ratings": [
+        {
+          "value": "A+.ru",
+          "agency": "НКР",
+          "date": "2026-07-08",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "НоваБев Групп",
+      "aliases": [
+        "новабев групп",
+        "новабев"
+      ],
+      "ratings": [
+        {
+          "value": "AA.ru",
+          "agency": "НКР",
+          "date": "2026-06-22",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Арктик Технолоджи Сервис",
+      "aliases": [
+        "арктик технолоджи сервис"
+      ],
+      "ratings": [
+        {
+          "value": "BB.ru",
+          "agency": "НКР",
+          "date": "2026-06-23",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Т1",
+      "aliases": [
+        "т1"
+      ],
+      "ratings": [
+        {
+          "value": "A+.ru",
+          "agency": "НКР",
+          "date": "2026-05-15",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Глоракс",
+      "aliases": [
+        "глоракс",
+        "glorax"
+      ],
+      "ratings": [
+        {
+          "value": "BBB+.ru",
+          "agency": "НКР",
+          "date": "2026-04-10",
+          "outlook": "Позитивный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ПГК",
+      "aliases": [
+        "пгк",
+        "первая грузовая компания"
+      ],
+      "ratings": [
+        {
+          "value": "AA+.ru",
+          "agency": "НКР",
+          "date": "2026-03-24",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "А101",
+      "aliases": [
+        "а101",
+        "а-101"
+      ],
+      "ratings": [
+        {
+          "value": "A+.ru",
+          "agency": "НКР",
+          "date": "2026-03-23",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ЭН+ Генерация",
+      "aliases": [
+        "эн+ генерация",
+        "эн плюс генерация"
+      ],
+      "ratings": [
+        {
+          "value": "AA-.ru",
+          "agency": "НКР",
+          "date": "2026-02-27",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "НПК",
+      "aliases": [
+        "нпк"
+      ],
+      "ratings": [
+        {
+          "value": "AAA.ru",
+          "agency": "НКР",
+          "date": "2026-02-26",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Полюс",
+      "aliases": [
+        "полюс"
+      ],
+      "ratings": [
+        {
+          "value": "AAA.ru",
+          "agency": "НКР",
+          "date": "2026-03-31",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Деметра-Холдинг",
+      "aliases": [
+        "деметра-холдинг",
+        "деметра холдинг"
+      ],
+      "ratings": [
+        {
+          "value": "A-.ru",
+          "agency": "НКР",
+          "date": "2026-03-27",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Новосибирскавтодор",
+      "aliases": [
+        "новосибирскавтодор"
+      ],
+      "ratings": [
+        {
+          "value": "BBB+.ru",
+          "agency": "НКР",
+          "date": "2026-05-18",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ХК Новотранс",
+      "aliases": [
+        "хк новотранс"
+      ],
+      "ratings": [
+        {
+          "value": "AA-.ru",
+          "agency": "НКР",
+          "date": "2026-05-08",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Ареал",
+      "aliases": [
+        "ареал"
+      ],
+      "ratings": [
+        {
+          "value": "AA-.ru",
+          "agency": "НКР",
+          "date": "2026-04-15",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Норильский никель",
+      "aliases": [
+        "норильский никель",
+        "норникель"
+      ],
+      "ratings": [
+        {
+          "value": "AAA.ru",
+          "agency": "НКР",
+          "date": "2026-04-24",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "ИВА",
+      "aliases": [
+        "ива технологии",
+        "пao ива",
+        "ива"
+      ],
+      "ratings": [
+        {
+          "value": "A-.ru",
+          "agency": "НКР",
+          "date": "2026-07-09",
+          "outlook": "Позитивный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Полюс Красноярск",
+      "aliases": [
+        "полюс красноярск"
+      ],
+      "ratings": [
+        {
+          "value": "AAA.ru",
+          "agency": "НКР",
+          "date": "2026-03-31",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Банк Финсервис",
+      "aliases": [
+        "банк финсервис"
+      ],
+      "ratings": [
+        {
+          "value": "BBB-.ru",
+          "agency": "НКР",
+          "date": "2026-12-14",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://ratings.ru/ratings/issuers/"
         }
       ]
     }

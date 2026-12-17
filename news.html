@@ -7,22 +7,7 @@
 <title>Newsroom · IDEA SCANNER</title></head>
 <body class="news-page">
 <div class="app-shell news-shell">
-<aside class="sidebar" id="sidebar">
-<a class="brand" href="./index.html"><span class="brand-mark">I<span>·</span></span><span><b>IDEA SCANNER</b><small>MOEX MARKET INTELLIGENCE</small></span></a>
-<div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
-<nav class="side-nav">
-<a class="nav-item" href="./index.html"><i>◫</i><span>Обзор рынка</span></a>
-<a class="nav-item" href="./shares.html"><i>↗</i><span>Акции</span></a>
-<a class="nav-item" href="./bonds.html"><i>▤</i><span>Облигации</span></a>
-<a class="nav-item" href="./futures.html"><i>⌁</i><span>Фьючерсы</span></a>
-<a class="nav-item" href="./scanner.html"><i>⌕</i><span>Сканер сигналов</span><span class="nav-dot"></span></a>
-<a class="nav-item" href="./scanner.html"><i>◈</i><span>Исследования</span><span class="nav-dot"></span></a>
-<a class="nav-item active" href="./news.html" aria-current="page"><i>▤</i><span>Новости компаний</span><em>NEW</em></a>
-<a class="nav-item" href="./journal.html"><i>▣</i><span>Журнал сделок</span></a>
-<a class="nav-item" href="./watchlist.html"><i>☆</i><span>Избранное</span></a>
-</nav>
-<div class="side-bottom"><div class="connection"><span class="pulse" id="sideStatusDot"></span><span><b id="newsConnection">Подключение к источникам</b><small>Финам · Smart-Lab</small></span></div><div class="side-foot">IDEA SCANNER <span>v1.1</span><br><small>Не является индивидуальной инвестиционной рекомендацией</small></div></div>
-</aside>
+<aside class="sidebar" id="sidebar" aria-label="Основная навигация"></aside>
 <main class="main news-main">
 <header class="topbar"><div class="top-left"><button class="mobile-menu" id="newsMenuBtn" aria-label="Открыть меню">☰</button><div class="crumb">РОССИЙСКИЙ РЫНОК <span>/</span> <b>Новости компаний</b></div></div><div class="top-actions"><div class="market-status"><span class="pulse" id="newsTopPulse"></span> <span>Новостная лента</span></div><button class="icon-btn" id="newsRefresh" title="Обновить новости" aria-label="Обновить новости">↻</button><div class="avatar">IS</div></div></header>
 <div class="news-content">
@@ -56,6 +41,6 @@
  </div>
  <footer class="news-footer"><span>IDEA SCANNER <i>·</i> MARKET NEWSROOM</span><span>Публикации за текущий день · Europe/Moscow</span></footer>
 </main></div>
-<script src="./news.js?v=13" defer></script><script>
+<script src="./js/sidebar.js?v=1" defer></script><script src="./news.js?v=13" defer></script><script>
 (()=>{const btn=document.getElementById('newsMenuBtn');const side=document.getElementById('sidebar');if(!btn||!side)return;const close=()=>side.classList.remove('open');btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();side.classList.toggle('open');btn.setAttribute('aria-expanded',side.classList.contains('open')?'true':'false');});side.querySelectorAll('.side-nav a').forEach(a=>a.addEventListener('click',close));document.addEventListener('click',e=>{if(side.classList.contains('open')&&!side.contains(e.target)&&!btn.contains(e.target))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});})();
 </script>\n</body></html>

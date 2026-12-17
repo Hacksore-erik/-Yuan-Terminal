@@ -11,12 +11,11 @@ from urllib.parse import urljoin
 FEEDS = {
     "finam": ["https://www.finam.ru/analysis/conews/rsspoint/"],
     "smartlab": [
+        "https://smart-lab.ru/mobile/allnews/",
+        "https://smart-lab.ru/mobile/news/",
         "https://smart-lab.ru/allnews/rss/",
         "https://smart-lab.ru/news/",
-        "https://smart-lab.ru/mobile/news/",
         "https://smart-lab.ru/allnews/",
-        "https://smart-lab.ru/mobile/news/",
-        "https://smart-lab.ru/mobile/allnews/",
         "https://smart-lab.ru/news/rss/",
     ],
 }
@@ -38,10 +37,14 @@ def parse_date(value):
     value = (value or "").strip()
     if not value:
         return ""
-    if re.fullmatch(r"\d{1,2}:\d{2}", value):
+    relative = re.search(r"(?i)(сегодня|вчера)\s*(?:в|,)?\s*(\d{1,2}:\d{2})", value)
+    if relative or re.fullmatch(r"\d{1,2}:\d{2}", value):
         now = datetime.now(timezone(timedelta(hours=3)))
-        hour, minute = map(int, value.split(":"))
-        return now.replace(hour=hour, minute=minute, second=0, microsecond=0).astimezone(timezone.utc).isoformat()
+        token = relative.group(2) if relative else value
+        hour, minute = map(int, token.split(":"))
+        day = 1 if relative and relative.group(1).lower() == "вчера" else 0
+        stamp = now.replace(hour=hour, minute=minute, second=0, microsecond=0) - timedelta(days=day)
+        return stamp.astimezone(timezone.utc).isoformat()
     try:
         return parsedate_to_datetime(value).astimezone(timezone.utc).isoformat()
     except Exception:
@@ -89,39 +92,66 @@ class SmartLabParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.items = []
         self.anchor = None
-        self.depth = 0
-        self.raw_dates = []
         self.current_date = ""
-        self.last_text_date = ""
+        self.pending_date = ""
+
+    def attach_date(self, stamp):
+        if not stamp:
+            return
+        if self.anchor and not self.anchor.get("pubDate"):
+            self.anchor["pubDate"] = stamp
+        elif self.items and not self.items[-1].get("pubDate"):
+            self.items[-1]["pubDate"] = stamp
+        else:
+            self.pending_date = stamp
+        self.current_date = stamp
+
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag.lower() == "time":
-            stamp = attrs.get("datetime") or attrs.get("title") or ""
+            stamp = parse_date(attrs.get("datetime") or attrs.get("title") or "")
             if stamp:
-                self.raw_dates.append(stamp)
-                self.current_date = parse_date(stamp)
+                self.attach_date(stamp)
         if tag.lower() == "a":
             href = attrs.get("href", "")
             if re.search(r"/(?:blog|news|post)/[^\"?#]+", href):
-                self.anchor = {"href": href, "title": "", "depth": 1, "pubDate": self.current_date or self.last_text_date}
+                self.anchor = {
+                    "href": href, "title": "", "depth": 1,
+                    "pubDate": self.current_date or self.pending_date
+                }
+                self.pending_date = ""
+            elif self.anchor:
+                self.anchor["depth"] += 1
         elif self.anchor:
             self.anchor["depth"] += 1
+
     def handle_endtag(self, tag):
         if self.anchor:
             if tag.lower() == "a" and self.anchor["depth"] == 1:
                 title = re.sub(r"\s+", " ", self.anchor["title"]).strip()
                 if len(title) > 12 and title.lower() not in ("книжные рецензии", "новости", "все новости", "новости акций", "читать далее"):
-                    self.items.append({"title": title, "description": "", "link": urljoin("https://smart-lab.ru", self.anchor["href"]), "pubDate": self.anchor.get("pubDate", "")})
+                    self.items.append({
+                        "title": title,
+                        "description": "",
+                        "link": urljoin("https://smart-lab.ru", self.anchor["href"]),
+                        "pubDate": self.anchor.get("pubDate", "")
+                    })
                 self.anchor = None
             else:
                 self.anchor["depth"] = max(1, self.anchor["depth"] - 1)
+
     def handle_data(self, data):
         if self.anchor:
             self.anchor["title"] += " " + data
-        else:
-            match = re.search(r"(?:сегодня|вчера)?\s*[,|]?\s*(\d{1,2}[. ]\d{1,2}[. ]\d{4}\s+\d{1,2}:\d{2}|\d{1,2}:\d{2})", data, re.I)
-            if match:
-                self.last_text_date = parse_date(match.group(1))
+            return
+        match = re.search(
+            r"(?i)(сегодня|вчера)\s*(?:в|,)?\s*(\d{1,2}:\d{2})|"
+            r"(\d{1,2}[. ]\d{1,2}[. ]\d{4}\s+\d{1,2}:\d{2})",
+            data
+        )
+        if match:
+            raw = (match.group(1) + " в " + match.group(2)) if match.group(1) else match.group(3)
+            self.attach_date(parse_date(raw))
 
 def parse_smartlab_html(raw):
     text = raw.decode("utf-8", errors="replace")

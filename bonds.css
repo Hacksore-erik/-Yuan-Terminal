@@ -83,3 +83,50 @@ html.bonds-page .bond-spinner{display:inline-block;width:14px;height:14px;margin
 @media(max-width:1100px){html.bonds-page .bond-primary-filters{grid-template-columns:repeat(3,minmax(0,1fr))}html.bonds-page .bond-row-main{grid-template-columns:minmax(180px,2fr) repeat(5,minmax(62px,1fr)) 30px;gap:8px}}
 @media(max-width:800px){html.bonds-page .bond-page-head{align-items:flex-start;flex-direction:column}html.bonds-page .bond-page-actions{justify-content:flex-start}html.bonds-page .bond-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html.bonds-page .bond-primary-filters,html.bonds-page .bond-secondary-filters{grid-template-columns:repeat(2,minmax(0,1fr))}html.bonds-page .bond-row{padding:12px}html.bonds-page .bond-row-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;grid-template-areas:"issuer issuer star" "price yield star" "coupon maturity star" "turnover turnover star";gap:9px;min-height:0;padding:2px 0}html.bonds-page .bond-row-issuer{grid-area:issuer;min-height:42px}html.bonds-page .bond-metric-price{grid-area:price}html.bonds-page .bond-metric-yield{grid-area:yield}html.bonds-page .bond-metric-coupon{grid-area:coupon}html.bonds-page .bond-metric-maturity{grid-area:maturity}html.bonds-page .bond-metric-turnover{grid-area:turnover}html.bonds-page .bond-star{grid-area:star;align-self:start}html.bonds-page .bond-metric{padding:8px 9px;border:1px solid #edf1f5;border-radius:8px;background:#fbfcfe}html.bonds-page .bond-row-extra{padding:10px 0 0;gap:6px 12px}}
 @media(max-width:520px){html.bonds-page .content{padding:18px 12px 34px}html.bonds-page .bond-kpi{padding:13px}html.bonds-page .bond-kpi>b{font-size:21px}html.bonds-page .bond-workspace{padding:14px}html.bonds-page .bond-primary-filters,html.bonds-page .bond-secondary-filters{grid-template-columns:1fr}html.bonds-page .bond-advanced-filters>summary{flex-wrap:wrap}html.bonds-page .bond-advanced-filters>summary small{width:100%;margin-left:30px}html.bonds-page .bond-section-heading{align-items:flex-start}html.bonds-page .bond-results-toolbar{align-items:flex-start;flex-direction:column}html.bonds-page .bond-row-main>.bond-metric{min-width:0}}
+
+/* v109: premium fixed-income hero, refined instrument rows and visible issuer placeholders */
+html.bonds-page .bond-hero-banner{position:relative;isolation:isolate;overflow:hidden;min-height:188px;align-items:center;margin:0 0 18px;padding:27px 30px;border:1px solid #dce6f0;border-radius:20px;background:linear-gradient(112deg,#142c48 0%,#1d4265 52%,#315b7b 100%);box-shadow:0 12px 30px #1c36551a}
+html.bonds-page .bond-hero-banner:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 78% 48%,#8fb5d52b 0,transparent 35%),linear-gradient(90deg,transparent 60%,#ffffff08)}
+html.bonds-page .bond-hero-banner .bond-page-intro{position:relative;z-index:2;max-width:680px}
+html.bonds-page .bond-hero-banner .bond-eyebrow{color:#b4c8db}
+html.bonds-page .bond-hero-banner .bond-eyebrow-dot{background:#75d6ad;box-shadow:0 0 0 4px #75d6ad24}
+html.bonds-page .bond-hero-banner .bond-eyebrow-sep{color:#7894ae}
+html.bonds-page .bond-hero-banner .bond-page-intro h1{margin:13px 0 8px;color:#fff;font-size:clamp(30px,3.5vw,43px);letter-spacing:-1.7px}
+html.bonds-page .bond-hero-banner .bond-page-intro h1 span{color:#f18ba0}
+html.bonds-page .bond-hero-banner .bond-page-intro p{max-width:560px;color:#c0d0df;font-size:12px}
+html.bonds-page .bond-hero-banner .bond-page-actions{position:relative;z-index:2;align-self:flex-end;padding-bottom:3px}
+html.bonds-page .bond-hero-banner .bond-source-pill{border-color:#ffffff30;background:#ffffff13;color:#e3f0fa}
+html.bonds-page .bond-hero-banner .bond-source-pill i{background:#78dfb3}
+html.bonds-page .bond-hero-banner .bond-update-label{color:#b6c8d8}
+html.bonds-page .bond-hero-banner .bond-refresh-button{border-color:#ffffff35;background:#ffffff18;color:#fff}
+html.bonds-page .bond-hero-art{position:absolute;z-index:1;right:17%;top:50%;width:210px;height:210px;transform:translateY(-50%);pointer-events:none}
+html.bonds-page .bond-hero-orbit{position:absolute;display:block;border:1px solid #c1d9ec30;border-radius:50%}
+html.bonds-page .bond-orbit-one{inset:9px}
+html.bonds-page .bond-orbit-two{inset:35px;border-style:dashed}
+html.bonds-page .bond-hero-coin{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:86px;height:86px;transform:translate(-50%,-50%);border:1px solid #d9e8f65c;border-radius:50%;background:linear-gradient(145deg,#ffffff30,#ffffff0b);box-shadow:inset 0 1px 12px #ffffff18,0 12px 35px #0b1c2c45;color:#e8f3fb;font-size:35px;font-weight:650}
+html.bonds-page .bond-hero-line{position:absolute;left:4px;right:4px;height:1px;background:linear-gradient(90deg,transparent,#9fc2dd65,transparent);transform:rotate(-28deg)}
+html.bonds-page .bond-line-one{top:72px}
+html.bonds-page .bond-line-two{top:139px;transform:rotate(24deg)}
+html.bonds-page .bond-kpi{transition:transform .18s ease,box-shadow .18s ease}
+html.bonds-page .bond-kpi:hover{transform:translateY(-2px);box-shadow:0 8px 22px #20344c0c}
+html.bonds-page .bond-results-toolbar h2{font-size:19px}
+html.bonds-page .bond-list{border-color:#dfe7ef;border-radius:15px;box-shadow:0 5px 18px #213b5508}
+html.bonds-page .bond-row{position:relative;padding:0 18px;transition:background .15s ease}
+html.bonds-page .bond-row:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:transparent}
+html.bonds-page .bond-row:hover{background:#f8fbfe}
+html.bonds-page .bond-row:hover:before{background:#e58aa0}
+html.bonds-page .bond-row-main{min-height:76px;gap:14px}
+html.bonds-page .bond-row-issuer{gap:12px}
+html.bonds-page .bond-row-issuer b{color:#233b55;font-size:11px}
+html.bonds-page .bond-row-issuer small{color:#8e9eaf;font-size:9px}
+html.bonds-page .bond-metric small{font-size:8px;letter-spacing:.55px;color:#96a4b3}
+html.bonds-page .bond-metric b{font-size:11px;color:#344b63}
+html.bonds-page .bond-metric-yield b{color:#16845d}
+html.bonds-page .bond-row-extra span{padding:5px 8px;border:1px solid #edf1f5;border-radius:6px;background:#fafbfd;color:#78899b}
+html.bonds-page .bond-generated-logo{display:grid!important;place-items:center;flex:0 0 38px;width:38px!important;height:38px!important;min-width:38px;border:1px solid #385878!important;border-radius:11px!important;background:linear-gradient(145deg,#294967,#142f4b)!important;box-shadow:0 3px 8px #17314b25;color:#fff!important;font-size:12px!important;font-weight:800!important;letter-spacing:.4px}
+html.bonds-page .bond-ofz-logo{display:flex;align-items:center;justify-content:center;gap:2px;flex:0 0 38px;width:38px;height:38px;padding:4px;border:1px solid #d9e3ed;border-radius:11px;background:linear-gradient(145deg,#fff,#edf3f9);box-shadow:0 2px 6px #17314b12}
+html.bonds-page .bond-ofz-logo svg{width:24px;height:24px}
+html.bonds-page .bond-ofz-logo b{font-size:6px;color:#315d91}
+html.bonds-page .bond-row-issuer img,.bond-row-issuer .issuer-logo,.bond-row-issuer .company-logo{flex:0 0 38px;width:38px;height:38px;object-fit:contain;padding:5px;border:1px solid #e0e7ef;border-radius:11px;background:#fff;box-shadow:0 2px 7px #20344c0b}
+@media(max-width:800px){html.bonds-page .bond-hero-banner{min-height:0;padding:23px 20px}.bond-hero-banner .bond-page-actions{align-self:flex-start}.bond-hero-art{right:3%;opacity:.55}}
+@media(max-width:520px){html.bonds-page .bond-hero-banner{padding:20px 16px;border-radius:15px}.bond-hero-art{right:-55px;opacity:.28;width:170px;height:170px}.bond-hero-banner .bond-page-actions{gap:8px}.bond-hero-banner .bond-source-pill{font-size:9px}.bond-hero-banner .bond-update-label{font-size:9px}.bond-hero-banner .bond-refresh-button{height:32px}.bond-row-issuer .bond-generated-logo{width:34px!important;height:34px!important;min-width:34px;flex-basis:34px}.bond-row{padding:11px!important}}

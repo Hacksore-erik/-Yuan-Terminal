@@ -5,6 +5,7 @@
   const KEYS = { trades: 'yuan-terminal-trades', favorites: 'idea-scanner-favs', settings: 'idea-scanner-settings' };
   document.documentElement.classList.add('auth-pending');
   let client, currentUser = null, hydratedUser = null, saveTimer = null, saving = Promise.resolve();
+  const activationLocks = new Map();
 
   const read = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; } catch (_) { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
@@ -74,32 +75,61 @@
     };
   }
   async function activate(user) {
-    if (!user || hydratedUser === user.id) { showApp(); return; }
-    currentUser = user;
-    try {
-      const { data, error } = await client.from('user_workspace').select('trades,favorites,scanner_settings').eq('user_id', user.id).maybeSingle();
-      if (error) throw error;
-      if (!data) {
-        const local = localSnapshot();
-        const { error: insertError } = await client.from('user_workspace').insert({ user_id: user.id, ...local });
-        if (insertError) throw insertError;
-        applyWorkspace(local);
-      } else {
+    if (!user) return;
+    if (hydratedUser === user.id) { showApp(); mountAccount(); return; }
+    if (activationLocks.has(user.id)) return activationLocks.get(user.id);
+
+    const task = (async () => {
+      currentUser = user;
+      try {
+        let { data, error } = await client.from('user_workspace')
+          .select('trades,favorites,scanner_settings')
+          .eq('user_id', user.id).maybeSingle();
+        if (error) throw error;
+
+        if (!data) {
+          const local = localSnapshot();
+          const { error: insertError } = await client.from('user_workspace')
+            .insert({ user_id: user.id, ...local });
+          if (insertError && insertError.code !== '23505') throw insertError;
+
+          // Another auth callback/tab may have created the row first.
+          if (insertError?.code === '23505') {
+            const retry = await client.from('user_workspace')
+              .select('trades,favorites,scanner_settings')
+              .eq('user_id', user.id).single();
+            if (retry.error) throw retry.error;
+            data = retry.data;
+          } else {
+            data = local;
+          }
+        }
+
         applyWorkspace(data);
+        hydratedUser = user.id;
+        showApp();
+        mountAccount();
+        window.render?.();
+        if (typeof window.renderTrades === 'function') window.renderTrades();
+        if (typeof window.loadMarket === 'function') window.loadMarket(window.state?.market || 'shares');
+      } catch (err) {
+        currentUser = null;
+        const msg = document.getElementById('authMessage');
+        if (msg) {
+          msg.textContent = 'Не удалось загрузить облачные данные: ' + (err.message || 'ошибка');
+          msg.className = 'auth-error';
+        } else {
+          mountGate();
+          const m = document.getElementById('authMessage');
+          if (m) m.textContent = 'Не удалось загрузить облачные данные: ' + (err.message || 'ошибка');
+        }
+        throw err;
+      } finally {
+        activationLocks.delete(user.id);
       }
-      hydratedUser = user.id;
-      showApp();
-      mountAccount();
-      window.render?.();
-      if (typeof window.renderTrades === 'function') window.renderTrades();
-      if (typeof window.loadMarket === 'function') window.loadMarket(window.state?.market || 'shares');
-    } catch (err) {
-      currentUser = null;
-      const msg = document.getElementById('authMessage');
-      if (msg) { msg.textContent = 'Не удалось загрузить облачные данные: ' + (err.message || 'ошибка'); msg.className = 'auth-error'; }
-      else { mountGate(); const m=document.getElementById('authMessage'); if(m)m.textContent='Не удалось загрузить облачные данные: '+(err.message||'ошибка'); }
-      throw err;
-    }
+    })();
+    activationLocks.set(user.id, task);
+    return task;
   }
   function applyWorkspace(data) {
     const trades = Array.isArray(data.trades) ? data.trades : [];

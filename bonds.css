@@ -328,37 +328,3 @@ html.bonds-page .bond-orbit-two{border-color:#c5dced30}
  html.bonds-page .bond-hero-banner .bond-page-actions{display:flex;align-items:center;flex-wrap:wrap}
  html.bonds-page .bond-hero-banner .bond-source-pill{padding:7px 9px}
 }
-
-/* Bond comparison */
-html.bonds-page .bond-compare-toggle{width:34px;height:34px;border:1px solid #dce5ee;border-radius:10px;background:#fff;color:#5e748a;font-size:17px;cursor:pointer}
-html.bonds-page .bond-compare-toggle.active{border-color:#9fc8b5;background:#edf8f2;color:#14764f}
-html.bonds-page .bond-row-main{grid-template-columns:minmax(180px,2fr) repeat(5,minmax(62px,1fr)) 34px 34px}
-html.bonds-page .bond-compare-bar{position:fixed;z-index:80;left:50%;bottom:76px;transform:translateX(-50%);width:min(920px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 15px;border:1px solid #d9e3ed;border-radius:14px;background:#ffffffed;box-shadow:0 10px 35px #18324c22;backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-html.bonds-page .bond-compare-bar.has-selection{opacity:1;pointer-events:auto}
-html.bonds-page .bond-compare-bar.scroll-hidden{opacity:0;pointer-events:none;transform:translate(-50%,18px)}
-html.bonds-page .bond-compare-bar.compact{padding:7px 12px}
-html.bonds-page .bond-compare-bar-main{display:flex;align-items:center;gap:12px;min-width:0}
-html.bonds-page #bondCompareCount{color:#1d4668;font-size:14px;white-space:nowrap}
-html.bonds-page #bondCompareNames{overflow:hidden;color:#62768b;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
-html.bonds-page .bond-compare-actions{display:flex;gap:7px;flex-shrink:0}
-html.bonds-page .bond-compare-actions button,.bond-compare-page-head button{min-height:34px;padding:0 12px;border:1px solid #dce5ee;border-radius:9px;background:#fff;color:#526a80;font-size:11px;font-weight:700}
-html.bonds-page #bondCompareOpen{background:#173e60;border-color:#173e60;color:#fff}
-html.bonds-page #bondCompareOpen:disabled{opacity:.4}
-html.bonds-page .bond-compare-page{padding:22px;border:1px solid #e0e8ef;border-radius:16px;background:#fff}
-html.bonds-page .bond-compare-page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-html.bonds-page .bond-compare-page-head h2{margin:5px 0;color:#1b3650;font-size:22px}
-html.bonds-page .bond-compare-page-head p,.bond-compare-note{color:#74869a;font-size:11px;line-height:1.6}
-html.bonds-page .bond-compare-note{margin:0 0 18px;padding:11px 13px;border-radius:9px;background:#f5f8fb}
-html.bonds-page .bond-compare-group{margin:18px 0 24px}
-html.bonds-page .bond-compare-group h3{margin:0 0 8px;color:#294660;font-size:13px}
-html.bonds-page .bond-compare-scroll{overflow-x:auto;border:1px solid #e5ebf1;border-radius:10px}
-html.bonds-page .bond-compare-table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;font-size:11px}
-html.bonds-page .bond-compare-table th,html.bonds-page .bond-compare-table td{padding:11px 12px;border-bottom:1px solid #edf1f5;text-align:left;white-space:nowrap}
-html.bonds-page .bond-compare-table thead th{background:#f5f8fb;color:#334e67;font-weight:750}
-html.bonds-page .bond-compare-table th:first-child{position:sticky;left:0;z-index:2;min-width:145px;background:#f7f9fb}
-html.bonds-page .bond-compare-table td.best{background:#eaf7ef;color:#13764d;font-weight:800}
-html.bonds-page .bond-compare-table td.worst{background:#fff0ef;color:#b43d3d;font-weight:800}
-html.bonds-page .bond-compare-hidden{display:none!important}
-@media(max-width:800px){html.bonds-page .bond-row-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px 34px;grid-template-areas:"issuer issuer star compare" "price yield star compare" "coupon maturity star compare" "turnover turnover star compare"}html.bonds-page .bond-compare-bar{bottom:68px;width:calc(100% - 18px);padding:9px 10px}html.bonds-page .bond-compare-bar-main{gap:7px}html.bonds-page #bondCompareNames{max-width:38vw;font-size:9px}html.bonds-page .bond-compare-actions button{padding:0 8px;font-size:10px}html.bonds-page .bond-compare-page{padding:14px}}
-html.bonds-page .bond-compare-toggle{grid-area:compare}
-@media(max-width:520px){html.bonds-page .bond-compare-bar{bottom:65px}html.bonds-page .bond-compare-page-head{align-items:flex-start;flex-direction:column}}

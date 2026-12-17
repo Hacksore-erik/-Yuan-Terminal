@@ -155,7 +155,9 @@
     saveTimer = setTimeout(() => window.persistWorkspace(), 500);
   }
   function mountAccount() {
-    const host = document.querySelector('.top-actions');
+    const header = document.querySelector('.topbar');
+    let host = header?.querySelector('.top-actions');
+    if (!host && header) { host=document.createElement('div'); host.className='top-actions'; header.appendChild(host); }
     if (!host || !currentUser) return;
     let control = document.getElementById('accountControl');
     if (!control) {
@@ -170,7 +172,7 @@
     const snap = localSnapshot();
     control.innerHTML = `
       <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-controls="profilePanel">
-        <span class="profile-avatar">${escapeHtml(initial)}</span><span class="profile-trigger-label">Профиль</span><span class="profile-chevron">⌄</span>
+        <span class="profile-avatar">${escapeHtml(initial)}</span><span class="profile-trigger-label">Личный кабинет</span><span class="profile-chevron">⌄</span>
       </button>
       <section class="profile-panel" id="profilePanel" hidden>
         <div class="profile-panel-head"><div class="profile-avatar large">${escapeHtml(initial)}</div><div class="profile-identity"><b>Личный кабинет</b><span title="${email}">${email}</span></div></div>

@@ -160,3 +160,23 @@ html.bonds-page .bond-extra-metric small{color:#657b91;font-size:9px;font-weight
 html.bonds-page .bond-extra-metric b{display:block;overflow:visible;color:#203b56;font-size:12px;font-weight:800;line-height:1.25;text-overflow:clip;white-space:normal;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media(max-width:800px){html.bonds-page .bond-row-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px 0 2px;width:100%}html.bonds-page .bond-extra-metric{min-width:0;max-width:none;min-height:50px;padding:8px 9px}}
 @media(max-width:520px){html.bonds-page .bond-extra-metric small{font-size:9px}html.bonds-page .bond-extra-metric b{font-size:12px}}
+
+
+/* v112: higher-contrast bond metrics and clearer issuer marks */
+html.bonds-page .bond-row{padding-top:5px;padding-bottom:3px}
+html.bonds-page .bond-row-issuer b{font-size:13px;font-weight:780;color:#172f49;line-height:1.35}
+html.bonds-page .bond-row-issuer small{font-size:10px;color:#60758b;line-height:1.35}
+html.bonds-page .bond-metric{gap:6px}
+html.bonds-page .bond-metric small{font-size:10px;color:#60758b;font-weight:750;letter-spacing:.15px}
+html.bonds-page .bond-metric b{font-size:13px;color:#203a55;font-weight:780;line-height:1.3}
+html.bonds-page .bond-metric-yield b{color:#08784f;font-size:14px}
+html.bonds-page .bond-extra-metric{flex-basis:156px;min-width:132px;max-width:180px;min-height:54px;padding:9px 11px;background:#f3f7fa;border-color:#d8e2eb}
+html.bonds-page .bond-extra-metric small{font-size:10px;color:#526b83;font-weight:800}
+html.bonds-page .bond-extra-metric b{font-size:13px;color:#172f49;font-weight:820;line-height:1.3}
+html.bonds-page .bond-generated-logo,html.bonds-page .bond-ofz-logo,html.bonds-page .bond-row-issuer img,html.bonds-page .bond-row-issuer .issuer-logo,html.bonds-page .bond-row-issuer .company-logo{flex-basis:42px;width:42px;height:42px;min-width:42px}
+html.bonds-page .bond-ofz-logo{position:relative;display:grid;place-items:center;gap:0;padding:0;border:0;border-radius:50%;background:#176b45;box-shadow:0 0 0 2px #d8c68b,0 0 0 4px #176b4520}
+html.bonds-page .bond-ofz-logo svg{width:42px;height:42px}
+html.bonds-page .bond-ofz-logo b{position:absolute;right:-5px;bottom:-3px;padding:2px 4px;border-radius:4px;background:#fff;color:#176b45;font-size:7px;line-height:1.1;box-shadow:0 1px 3px #102b1c25}
+html.bonds-page .bond-row-issuer img{object-fit:contain;padding:2px;border-radius:9px;background:#fff}
+@media(max-width:800px){html.bonds-page .bond-row-issuer b{font-size:13px}html.bonds-page .bond-metric b{font-size:13px}html.bonds-page .bond-extra-metric b{font-size:13px}}
+@media(max-width:520px){html.bonds-page .bond-row-issuer small{font-size:10px}html.bonds-page .bond-extra-metric small,html.bonds-page .bond-metric small{font-size:9px}}

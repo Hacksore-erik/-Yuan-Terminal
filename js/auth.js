@@ -3,6 +3,7 @@
   const SUPABASE_URL = 'https://uncaqoyabwdugjvsioiw.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_yKQNsgo2jyZWTl_eubZXRg_8TBRUU3s';
   const KEYS = { trades: 'yuan-terminal-trades', favorites: 'idea-scanner-favs', settings: 'idea-scanner-settings' };
+  const avatarKey = userId => 'yuan-terminal-avatar-' + userId;
   let client, currentUser = null, hydratedUser = null, saveTimer = null, saving = Promise.resolve();
   const activationLocks = new Map();
 
@@ -168,14 +169,16 @@
     }
     const email = escapeHtml(currentUser.email || 'Пользователь');
     const initial = (currentUser.email || 'U').trim().charAt(0).toUpperCase();
+    const savedAvatar = localStorage.getItem(avatarKey(currentUser.id)) || '';
+    const avatarMarkup = savedAvatar ? '<img src="' + savedAvatar + '" alt="Аватар">' : escapeHtml(initial);
     const created = currentUser.created_at ? new Date(currentUser.created_at).toLocaleDateString('ru-RU') : '—';
     const snap = localSnapshot();
     control.innerHTML = `
       <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-controls="profilePanel">
-        <span class="profile-avatar">${escapeHtml(initial)}</span><span class="profile-trigger-label">Личный кабинет</span><span class="profile-chevron">⌄</span>
+        <span class="profile-avatar">${avatarMarkup}</span><span class="profile-trigger-label sr-only">Профиль</span>
       </button>
       <section class="profile-panel" id="profilePanel" hidden>
-        <div class="profile-panel-head"><div class="profile-avatar large">${escapeHtml(initial)}</div><div class="profile-identity"><b>Личный кабинет</b><span title="${email}">${email}</span></div></div>
+        <div class="profile-panel-head"><div class="profile-avatar large" id="profileAvatarPreview">${avatarMarkup}</div><div class="profile-identity"><b>Профиль</b><span title="${email}">${email}</span><button type="button" class="profile-upload-link" id="profileChooseAvatar">Изменить фото</button></div><input id="profileAvatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></div>
         <div class="profile-status"><i></i><span>Аккаунт подключён</span><small>Облачная синхронизация</small></div>
         <div class="profile-details">
           <div><span>Дата регистрации</span><b>${created}</b></div>
@@ -190,6 +193,37 @@
       </section>`;
     const trigger = control.querySelector('#profileTrigger');
     const panel = control.querySelector('#profilePanel');
+    const avatarInput = control.querySelector('#profileAvatarFile');
+    control.querySelector('#profileChooseAvatar').onclick = () => avatarInput.click();
+    avatarInput.onchange = () => {
+      const file = avatarInput.files?.[0];
+      if (!file) return;
+      const feedback = control.querySelector('#profileFeedback');
+      if (!file.type.startsWith('image/')) { feedback.textContent = 'Выбери файл изображения.'; return; }
+      if (file.size > 8 * 1024 * 1024) { feedback.textContent = 'Размер фото должен быть до 8 МБ.'; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 320 / Math.max(image.width, image.height));
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+          const data = canvas.toDataURL('image/jpeg', 0.84);
+          try {
+            localStorage.setItem(avatarKey(currentUser.id), data);
+            const markup = '<img src="' + data + '" alt="Аватар">';
+            control.querySelectorAll('.profile-avatar').forEach(el => { el.innerHTML = markup; });
+            feedback.textContent = 'Фото профиля обновлено на этом устройстве.';
+          } catch (_) { feedback.textContent = 'Не удалось сохранить фото. Попробуй изображение поменьше.'; }
+        };
+        image.onerror = () => { feedback.textContent = 'Не удалось прочитать изображение.'; };
+        image.src = reader.result;
+      };
+      reader.onerror = () => { feedback.textContent = 'Ошибка загрузки фото.'; };
+      reader.readAsDataURL(file);
+    };
     trigger.onclick = () => {
       const open = panel.hidden;
       panel.hidden = !open;

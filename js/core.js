@@ -33,6 +33,7 @@ function issuerLogo(x,small=false){
  const image=google?'<img src="'+google+'" data-fallbacks="'+clean(ddg)+'" alt="'+clean(issuerName(x))+'" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fallbacks){this.src=this.dataset.fallbacks;this.dataset.fallbacks=\'\'}else{this.remove()}">':'';
  return '<span class="issuer-logo'+size+'" title="'+clean(issuerName(x))+'" aria-label="Логотип '+clean(issuerName(x))+'">'+fallback+image+'</span>';
 }
+window.issuerLogo=issuerLogo;window.issuerName=issuerName;
 function isFundInstrument(x){
  const text=[x.SECID,x.SHORTNAME,x.SECNAME,x.companyName].filter(Boolean).join(' ');
  return /БПИФ|ПАЕВОГО?\s+ИНВЕСТИЦИОННОГО\s+ФОНД|ИНВЕСТИЦИОННЫЙ\s+ФОНД|EXCHANGE[ -]?TRADED\s+FUND|\bETF\b/i.test(text);

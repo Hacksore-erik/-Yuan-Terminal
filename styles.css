@@ -1115,3 +1115,6 @@ button,input,select,textarea{max-width:100%}
 
 /* v90: remove manual refresh control from terminal header */
 .topbar #refreshBtn{display:none!important}
+
+/* v90: remove manual refresh control from terminal header */
+.topbar #refreshBtn{display:none!important}

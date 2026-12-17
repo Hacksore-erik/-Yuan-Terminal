@@ -1,0 +1,264 @@
+{
+  "updated": "2026-12-17",
+  "method": "Публичные рейтинговые действия. В карточке показывается самый свежий найденный действующий рейтинг эмитента; шкалы разных агентств не пересчитываются и не усредняются.",
+  "ratings": [
+    {
+      "name": "Газпром",
+      "aliases": [
+        "газпром"
+      ],
+      "ratings": [
+        {
+          "value": "ruAAA",
+          "agency": "Эксперт РА",
+          "date": "2026-05-12",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "Газпром нефть",
+      "aliases": [
+        "газпром нефть"
+      ],
+      "ratings": [
+        {
+          "value": "ruAAA",
+          "agency": "Эксперт РА",
+          "date": "2026-06-16",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "Ростелеком",
+      "aliases": [
+        "ростелеком",
+        "артелеком"
+      ],
+      "ratings": [
+        {
+          "value": "ruAAA",
+          "agency": "Эксперт РА",
+          "date": "2026-10-20",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.company.rt.ru/ir/ratings/credit/"
+        }
+      ]
+    },
+    {
+      "name": "Транснефть",
+      "aliases": [
+        "транснефть"
+      ],
+      "ratings": [
+        {
+          "value": "ruAAA",
+          "agency": "НКР",
+          "date": "2026-10-28",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.ratings.ru/ratings/issuers/"
+        },
+        {
+          "value": "ruAAA",
+          "agency": "Эксперт РА",
+          "date": "2026-08-24",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "ВСМПО-АВИСМА",
+      "aliases": [
+        "всмпо",
+        "ависма"
+      ],
+      "ratings": [
+        {
+          "value": "ruAA",
+          "agency": "Эксперт РА",
+          "date": "2026-04-09",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "ТГК-1",
+      "aliases": [
+        "тгк-1",
+        "тгк 1"
+      ],
+      "ratings": [
+        {
+          "value": "ruAAA",
+          "agency": "Эксперт РА",
+          "date": "2026-03-27",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "Татнефть",
+      "aliases": [
+        "татнефть"
+      ],
+      "ratings": [
+        {
+          "value": "ruAAA",
+          "agency": "Эксперт РА",
+          "date": "2026-03-11",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "Совкомфлот",
+      "aliases": [
+        "совкомфлот"
+      ],
+      "ratings": [
+        {
+          "value": "ruAAA",
+          "agency": "Эксперт РА",
+          "date": "2026-10-02",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "Софтлайн",
+      "aliases": [
+        "софтлайн"
+      ],
+      "ratings": [
+        {
+          "value": "ruA-",
+          "agency": "Эксперт РА",
+          "date": "2026-05-28",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "Группа Астра",
+      "aliases": [
+        "группа астра",
+        "астра групп"
+      ],
+      "ratings": [
+        {
+          "value": "ruAA",
+          "agency": "Эксперт РА",
+          "date": "2026-10-27",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "Группа Позитив",
+      "aliases": [
+        "группа позитив",
+        "positive technologies",
+        "позитив"
+      ],
+      "ratings": [
+        {
+          "value": "ruAA",
+          "agency": "Эксперт РА",
+          "date": "2026-06-11",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "Группа ЛСР",
+      "aliases": [
+        "группа лср",
+        "лср"
+      ],
+      "ratings": [
+        {
+          "value": "ruA-",
+          "agency": "Эксперт РА",
+          "date": "2026-12-03",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "Тандер",
+      "aliases": [
+        "тандер",
+        "магнит"
+      ],
+      "ratings": [
+        {
+          "value": "ruAA+",
+          "agency": "Эксперт РА",
+          "date": "2026-12-10",
+          "outlook": "Развивающийся",
+          "scope": "issuer",
+          "source": "https://www.finmarket.ru/database/creditratings/?id=44"
+        }
+      ]
+    },
+    {
+      "name": "РЖД",
+      "aliases": [
+        "ржд",
+        "российские железные дороги"
+      ],
+      "ratings": [
+        {
+          "value": "AAA.ru",
+          "agency": "НКР",
+          "date": "2026-11-13",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.ratings.ru/ratings/issuers/"
+        }
+      ]
+    },
+    {
+      "name": "Альфа-Банк",
+      "aliases": [
+        "альфа-банк",
+        "альфа банк"
+      ],
+      "ratings": [
+        {
+          "value": "AAA.ru",
+          "agency": "НКР",
+          "date": "2026-10-30",
+          "outlook": "Стабильный",
+          "scope": "issuer",
+          "source": "https://www.ratings.ru/ratings/issuers/"
+        }
+      ]
+    }
+  ]
+}

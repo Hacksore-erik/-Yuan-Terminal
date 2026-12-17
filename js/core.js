@@ -21,6 +21,8 @@ function issuerLogo(x,small=false){
  const ticker=String(x.SECID||'').toUpperCase(),domain=issuerLogoDomains[ticker],size=small?' small':'';
  const initials=(ticker.length>4?ticker.slice(0,3):ticker.slice(0,2))||'•';
  const fallback='<span class="issuer-logo-fallback">'+clean(initials)+'</span>';
+ // Surgutneftegas site favicon is not a clean issuer mark; use a stable ticker monogram.
+ if(ticker==='SNGSP'||ticker==='SNGS')return '<span class="issuer-logo'+size+'" title="'+clean(issuerName(x))+'" aria-label="Логотип '+clean(issuerName(x))+'">'+fallback+'</span>';
  if(ticker==='FIXP'||ticker==='FIXR'){
   const mark='<svg class="fix-price-mark" viewBox="0 0 64 64" role="img" aria-label="Fix Price"><circle cx="32" cy="32" r="29" fill="#0f4193"/><circle cx="32" cy="32" r="23" fill="none" stroke="#8ec30f" stroke-width="3"/><path d="M43 17H23c-5 0-8 3-8 8v22h9V35h16v-8H24v-2h19z" fill="#fff"/><circle cx="43" cy="46" r="3" fill="#8ec30f"/></svg>';
   return '<span class="issuer-logo'+size+' fix-price-logo" title="Fix Price" aria-label="Логотип Fix Price">'+mark+'</span>';

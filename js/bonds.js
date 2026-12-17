@@ -2,7 +2,7 @@
 (()=> {
  const $=id=>document.getElementById(id);
  const API='https://iss.moex.com/iss';
- let rows=[],visible=50,request=0,loading=false,ratingSourceState='loading';
+ let rows=[],visible=50,request=0,loading=false,ratingSourceState='loading',issuerList=[];
  const favKey='idea-scanner-favs';
  const readFav=()=>{try{return JSON.parse(localStorage.getItem(favKey)||'[]')}catch(_){return[]}};
  const num=v=>v===null||v===undefined||v===''?null:(Number.isFinite(Number(v))?Number(v):null);
@@ -29,7 +29,7 @@
    const j=await get(url);if(id!==request)return;
    const securities=table(j,'securities'),mdRows=table(j,'marketdata'),md=new Map(mdRows.map(x=>[x.SECID,x]));
    rows=securities.filter(x=>x.SECID&&String(x.STATUS??'A')!=='D').map(x=>normalize(x,md));try{const ob=table(await get(API+'/engines/stock/markets/bonds/orderbook.json?iss.meta=off'),'orderbook');const best=new Map();for(const q of ob){const v=best.get(q.SECID)||{};if(q.BUYSELL==='B'&&(v.bid===undefined||Number(q.PRICE)>v.bid))v.bid=Number(q.PRICE);if(q.BUYSELL==='S'&&(v.ask===undefined||Number(q.PRICE)<v.ask))v.ask=Number(q.PRICE);best.set(q.SECID,v)}rows=rows.map(x=>{const q=best.get(x.SECID)||{},bid=q.bid??x.bid,ask=q.ask??x.ask;return {...x,bid,ask,spreadPct:bid>0&&ask>0?(ask-bid)/((ask+bid)/2)*100:null}})}catch(_){}
-   const issuerList=[...new Set(rows.map(x=>String(x.issuerName||x.SHORTNAME||x.SECNAME||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));const issuerOptions=$('bondIssuerOptions');if(issuerOptions)issuerOptions.innerHTML=issuerList.map(v=>'<option value="'+safe(v)+'"></option>').join('');$('bondUpdated').textContent='Обновлено '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+   issuerList=[...new Set(rows.map(x=>String(x.issuerName||x.SHORTNAME||x.SECNAME||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));renderIssuerDropdown();$('bondUpdated').textContent='Обновлено '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
    render();updateCoverage();loadRatings();
   }catch(e){$('bondUpdated').textContent='Данные временно недоступны';$('bondRows').innerHTML='<tr><td colspan="20"><div class="bond-error">Не удалось загрузить список облигаций: '+safe(e.message)+'<br><button type="button" id="bondRetry">Повторить запрос</button></div></td></tr>';$('bondRetry')?.addEventListener('click',load)}
   finally{loading=false}
@@ -53,9 +53,13 @@
   $('bondRowsInfo').textContent='Показано '+shown.length+' из '+a.length;$('bondMore').hidden=shown.length>=a.length;
   $('bondRows').querySelectorAll('[data-bond-fav]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.bondFav,list=readFav(),next=list.includes(id)?list.filter(x=>x!==id):[...list,id];localStorage.setItem(favKey,JSON.stringify(next));window.persistWorkspace?.();render()});
  }
+ function renderIssuerDropdown(){const box=$('bondIssuerDropdown'),input=$('bondIssuerSearch');if(!box||!input)return;const q=input.value.trim().toLocaleLowerCase('ru');const matches=issuerList.filter(v=>!q||v.toLocaleLowerCase('ru').includes(q)).slice(0,100);box.innerHTML='<button type="button" class="bond-issuer-option '+(!q?'selected':'')+'" data-issuer-value="">Все эмитенты</button>'+matches.map(v=>'<button type="button" class="bond-issuer-option" data-issuer-value="'+safe(v)+'">'+safe(v)+'</button>').join('')+(matches.length===0?'<span class="bond-issuer-empty">Ничего не найдено</span>':'');}
+ function openIssuerDropdown(){const box=$('bondIssuerDropdown'),input=$('bondIssuerSearch');if(!box||!input)return;renderIssuerDropdown();box.hidden=false;input.setAttribute('aria-expanded','true')}
+ function closeIssuerDropdown(){const box=$('bondIssuerDropdown'),input=$('bondIssuerSearch');if(box)box.hidden=true;if(input)input.setAttribute('aria-expanded','false')}
  function reset(){['bondSearch','bondIssuerSearch','bondYieldMin','bondYieldMax','bondDurationMin','bondDurationMax','bondPriceMin','bondPriceMax','bondTermMin','bondTermMax','bondTurnoverMin','bondCouponMin','bondCouponMax','bondAccruedMin','bondSpreadMax','bondLiquidityMin','bondCouponYieldMin'].forEach(id=>{if($(id))$(id).value='';});if($('bondOfferOnly'))$('bondOfferOnly').value='all';['bondType','bondPrice','bondMaturity','bondCoupon','bondAmort','bondRatingStatus','bondRatingMin','bondSort'].forEach(id=>$(id).value=id==='bondSort'?'yield':'all');$('bondOnlyFav').checked=false;visible=50;render()}
  document.addEventListener('DOMContentLoaded',()=>{if(!location.pathname.endsWith('/bonds.html')&&location.pathname!=='/bonds.html')return;
   ['bondSearch','bondType','bondYieldMin','bondYieldMax','bondPrice','bondMaturity','bondCoupon','bondAmort','bondDurationMin','bondDurationMax','bondRatingStatus','bondRatingMin','bondPriceMin','bondPriceMax','bondTermMin','bondTermMax','bondTurnoverMin','bondCouponMin','bondCouponMax','bondAccruedMin','bondSpreadMax','bondLiquidityMin','bondCouponYieldMin','bondOfferOnly','bondSort','bondOnlyFav'].forEach(id=>$(id)?.addEventListener(id==='bondSearch'||id==='bondYieldMin'||id==='bondYieldMax'?'input':'change',()=>{visible=50;render()}));
+  const issuerInput=$('bondIssuerSearch'),issuerToggle=$('bondIssuerToggle'),issuerDropdown=$('bondIssuerDropdown');issuerInput?.addEventListener('focus',openIssuerDropdown);issuerInput?.addEventListener('input',()=>{openIssuerDropdown();visible=50;render()});issuerToggle?.addEventListener('click',()=>issuerDropdown?.hidden?openIssuerDropdown():closeIssuerDropdown());issuerDropdown?.addEventListener('click',e=>{const option=e.target.closest('[data-issuer-value]');if(!option)return;issuerInput.value=option.dataset.issuerValue||'';closeIssuerDropdown();visible=50;render()});document.addEventListener('click',e=>{if(!e.target.closest('.bond-issuer-picker'))closeIssuerDropdown()});issuerInput?.addEventListener('keydown',e=>{if(e.key==='Escape')closeIssuerDropdown()});
   $('bondReset')?.addEventListener('click',reset);$('bondRefresh')?.addEventListener('click',load);$('bondMore')?.addEventListener('click',()=>{visible+=50;render()});load();
  });
  window.bondScreener={refresh:load,filter:render};

@@ -949,3 +949,84 @@ button,input,select,textarea{max-width:100%}
 .journal-trade-live.positive{background:#eaf7f1;color:#16805e}
 .journal-trade-live.negative{background:#fff0f0;color:#bd4d55}
 .journal-trade-prices{row-gap:9px}
+
+
+/* Trade journal — visual card refresh */
+.journal-section{overflow:hidden}
+.journal-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:7px 2px 21px}
+.journal-hero h2{font-size:clamp(23px,3vw,31px);letter-spacing:-1.1px;margin:8px 0 6px}
+.journal-hero p{color:var(--muted);font-size:11px;line-height:1.6;margin:0;max-width:560px}
+.journal-list{gap:14px;padding-top:16px}
+.journal-trade-card{position:relative;overflow:hidden;border:1px solid #e8edf2;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#fbfcfe 100%);padding:17px;box-shadow:0 9px 24px rgba(24,38,56,.045);transition:transform .18s,border-color .18s,box-shadow .18s}
+.journal-trade-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#aeb8c5}
+.journal-trade-card.is-open:before{background:#356de0}
+.journal-trade-card.is-closed:before{background:#9aa7b6}
+.journal-trade-card.short.is-open:before{background:#d36a70}
+.journal-trade-card:hover{transform:translateY(-2px);border-color:#d6e0ed;box-shadow:0 14px 30px rgba(24,38,56,.075)}
+.journal-card-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.journal-issuer{display:flex;align-items:center;gap:12px;min-width:0}
+.journal-issuer .issuer-logo{width:44px;height:44px;border-radius:13px;background:#f0f4f9;border:1px solid #e7edf4;display:grid;place-items:center;overflow:hidden;flex:none}
+.journal-issuer .issuer-logo img{width:28px;height:28px;object-fit:contain}
+.journal-issuer .issuer-logo .issuer-logo-fallback{font-size:11px;font-weight:800}
+.journal-issuer-copy{min-width:0}
+.journal-trade-title{gap:7px}
+.journal-trade-title>b{font-size:17px;letter-spacing:-.4px}
+.journal-issuer-copy>small{display:block;color:#8b96a4;font-size:10px;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(55vw,420px)}
+.journal-card-result{text-align:right;min-width:112px}
+.journal-card-result>small{display:block;font:8px 'DM Mono',monospace;letter-spacing:.8px;color:#99a4b1}
+.journal-card-result>b{display:block;font:700 22px 'DM Mono',monospace;letter-spacing:-.8px;margin-top:4px;color:#647286}
+.journal-card-result>span{display:block;font:10px 'DM Mono',monospace;margin-top:3px;color:#8793a1}
+.journal-card-result.positive>b,.journal-card-result.positive>span{color:var(--green)}
+.journal-card-result.negative>b,.journal-card-result.negative>span{color:var(--red)}
+.journal-card-result.live>b{color:#356de0}
+.journal-card-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:17px;padding:12px 0;border-top:1px solid #edf1f5;border-bottom:1px solid #edf1f5}
+.journal-card-metrics>div{min-width:0}
+.journal-card-metrics small{display:block;font:8px 'DM Mono',monospace;letter-spacing:.65px;color:#9aa5b1}
+.journal-card-metrics b{display:block;font:600 12px 'DM Mono',monospace;color:#344154;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.journal-level-visual{padding:13px 2px 2px}
+.journal-level-labels{display:flex;justify-content:space-between;gap:8px}
+.journal-level-labels span{font:8px 'DM Mono',monospace;color:#9aa5b1;display:grid;gap:4px}
+.journal-level-labels span:nth-child(2){text-align:center}
+.journal-level-labels span:last-child{text-align:right}
+.journal-level-labels b{font-size:10px;color:#596779}
+.journal-level-track{height:9px;position:relative;margin:14px 4px 9px;border-radius:20px;background:linear-gradient(90deg,#f3dfe0 0%,#f5f0e9 50%,#dcefe8 100%);border:1px solid #edf0f3}
+.journal-level-stop,.journal-level-target{position:absolute;top:-3px;height:13px;width:2px;background:#d36a70;border-radius:2px}
+.journal-level-stop{left:0}
+.journal-level-target{right:0;background:#168b69}
+.journal-level-entry{position:absolute;top:-4px;height:15px;width:2px;background:#7c8ca2}
+.journal-level-current{position:absolute;top:50%;width:13px;height:13px;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:#356de0;box-shadow:0 1px 5px #17243855}
+.journal-level-caption{display:flex;justify-content:space-between;gap:10px;color:#9aa5b1;font-size:9px}
+.journal-level-caption b{font:600 10px 'DM Mono',monospace;color:#526174}
+.journal-quote-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:9px 10px;border-radius:9px;background:#f3f6fa;color:#778598;font-size:9px}
+.journal-quote-status>i{width:7px;height:7px;border-radius:50%;background:#d49b4b;flex:none}
+.journal-quote-status.fresh>i{background:#20a477;box-shadow:0 0 0 3px #20a47718}
+.journal-quote-change{margin-left:auto;font:600 9px 'DM Mono',monospace}
+.journal-closed-summary{display:flex;align-items:center;gap:9px;margin-top:13px;color:#8793a1;font-size:10px}
+.journal-outcome-icon{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#edf3f9;color:#5276aa;font-size:16px}
+.journal-closed-summary>b{margin-left:auto;font:700 11px 'DM Mono',monospace;color:#526174}
+.journal-card-actions{display:flex;justify-content:flex-end;margin-top:12px}
+.journal-card-actions button{min-width:140px;padding:9px 13px;font-size:10px}
+.journal-trade-model{margin-top:10px;color:#8d98a6;font-size:9px}
+@media(max-width:620px){
+ .journal-hero{align-items:flex-start;flex-direction:column;padding-bottom:15px}
+ .journal-hero .primary-btn{width:100%}
+ .journal-trade-card{padding:14px 12px 13px;border-radius:14px}
+ .journal-card-top{align-items:flex-start}
+ .journal-issuer{gap:9px}
+ .journal-issuer .issuer-logo{width:38px;height:38px;border-radius:11px}
+ .journal-issuer .issuer-logo img{width:24px;height:24px}
+ .journal-trade-title>b{font-size:15px}
+ .journal-issuer-copy>small{max-width:45vw;font-size:9px}
+ .trade-direction,.trade-state{font-size:8px;padding:4px 5px}
+ .journal-card-result{min-width:86px}
+ .journal-card-result>b{font-size:18px}
+ .journal-card-result>small{font-size:7px}
+ .journal-card-result>span{font-size:8px}
+ .journal-card-metrics{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:13px;margin-top:13px;padding:12px 0}
+ .journal-card-metrics b{font-size:11px}
+ .journal-level-labels span{font-size:7px}
+ .journal-level-labels b{font-size:9px}
+ .journal-quote-status{font-size:8px;gap:6px}
+ .journal-quote-change{margin-left:0;width:100%}
+ .journal-card-actions button{width:100%}
+}

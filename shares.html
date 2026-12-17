@@ -7,21 +7,7 @@
 <title>Акции · IDEA SCANNER</title></head>
 <body><script>(()=>{if(window.__ideaScannerFallbackInstalled)return;window.__ideaScannerFallbackInstalled=true;document.addEventListener('click',e=>{if(window.__ideaScannerReady)return;const nav=e.target.closest('.nav-item');if(nav){const v=nav.dataset.view;document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===nav));const names={overview:'Обзор рынка',shares:'Акции',bonds:'Облигации',futures:'Фьючерсы',scanner:'Сканер сигналов',watchlist:'Избранное'};const p=document.getElementById('pageName');if(p)p.textContent=names[v]||'Обзор рынка';const sc=document.getElementById('scannerSection'),tb=document.getElementById('marketTabs'),mp=document.querySelector('.market-panel'),stats=document.getElementById('statsGrid');if(sc)sc.classList.toggle('hidden',v!=='scanner');if(tb&&tb.closest('.toolbar'))tb.closest('.toolbar').classList.toggle('hidden',v==='scanner');if(mp)mp.classList.toggle('hidden',v==='scanner');if(stats)stats.classList.toggle('hidden',v==='scanner');if(['shares','bonds','futures'].includes(v)){const t=document.querySelector('[data-market="'+v+'"]');if(t)t.click()}const side=document.getElementById('sidebar');if(side)side.classList.remove('open');}const tab=e.target.closest('.tab[data-market]');if(tab&&!window.__ideaScannerReady){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===tab));}},true);})();</script><div id="bootError" style="display:none;position:sticky;top:0;z-index:9999;background:#fff0f0;color:#8b2635;padding:12px;font:12px system-ui"></div><script>window.addEventListener('error',function(e){var b=document.getElementById('bootError');if(b){b.style.display='block';b.textContent='Ошибка запуска приложения: '+(e.message||'неизвестная ошибка')+' · '+(e.filename||'')+' : '+(e.lineno||'');}});window.addEventListener('unhandledrejection',function(e){var b=document.getElementById('bootError');if(b){b.style.display='block';b.textContent='Ошибка приложения: '+String(e.reason&&e.reason.message||e.reason||'ошибка запроса');}});</script>
 <div class="app-shell">
-<aside class="sidebar" id="sidebar">
-<a class="brand" href="#"><span class="brand-mark">I<span>·</span></span><span><b>IDEA SCANNER</b><small>MOEX MARKET INTELLIGENCE</small></span></a>
-<div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
-<nav class="side-nav">
-<a class="nav-item active" data-view="overview" href="./index.html"><i>◫</i><span>Обзор рынка</span></a>
-<a class="nav-item" data-view="shares" href="./shares.html"><i>↗</i><span>Акции</span><em id="sharesCount">—</em></a>
-<a class="nav-item" data-view="bonds" href="./bonds.html"><i>▤</i><span>Облигации</span></a>
-<a class="nav-item" data-view="futures" href="./futures.html"><i>⌁</i><span>Фьючерсы</span></a>
-<a class="nav-item" data-view="scanner" href="./scanner.html"><i>⌕</i><span>Сканер сигналов</span><span class="nav-dot"></span></a>
-<a class="nav-item" href="./news.html"><i>▤</i><span>Новости компаний</span><em>NEW</em></a>
-<a class="nav-item" data-view="trades" href="./journal.html"><i>▣</i><span>Журнал сделок</span><em id="tradeNavCount">0</em></a>
-<a class="nav-item" data-view="watchlist" href="./watchlist.html"><i>☆</i><span>Избранное</span><em id="watchCount">0</em></a>
-</nav>
-<div class="side-bottom"><div class="connection"><span class="pulse" id="connectionDot"></span><span><b id="connectionText">Подключение к MOEX</b><small>MOEX ISS · публичные данные</small></span></div><div class="side-foot">IDEA SCANNER <span>v1.1</span><br><small>Не является индивидуальной инвестиционной рекомендацией</small></div></div>
-</aside>
+<aside class="sidebar" id="sidebar" aria-label="Основная навигация"></aside>
 <main class="main">
 <header class="topbar"><div class="top-left"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">РОССИЙСКИЙ РЫНОК <span>/</span> <b id="pageName">Акции</b></div></div><div class="top-actions"><div class="market-status"><span class="pulse"></span> <span id="marketStatus">Данные MOEX</span></div><button class="icon-btn" id="refreshBtn" title="Обновить данные">↻</button><div class="avatar">IS</div></div></header>
 <div class="content">
@@ -69,4 +55,4 @@
 <script src="./js/journal.js" defer></script>
 <script src="./js/scanner.js" defer></script>
 <script src="./js/detail.js" defer></script>
-<script src="./js/bootstrap.js" defer></script></body></html>
+<script src="./js/sidebar.js?v=1" defer></script><script src="./js/bootstrap.js" defer></script></body></html>

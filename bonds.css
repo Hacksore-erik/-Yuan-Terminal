@@ -46,3 +46,5 @@ html.bonds-page .welcome{margin-bottom:20px}
 
 /* Bond risk and cash-flow columns */
 .bond-table{min-width:1040px}.bond-table td small{display:block;margin-top:3px;color:#91a0b0;font-size:9px}.bond-table th:nth-child(7),.bond-table td:nth-child(7){min-width:90px}.bond-table th:nth-child(8),.bond-table td:nth-child(8){min-width:85px}.bond-table th:nth-child(9),.bond-table td:nth-child(9){min-width:110px}
+
+.bond-filter-grid input[type=number]{font-variant-numeric:tabular-nums}.bond-filter-grid label{min-width:0}.bond-filter-grid label:focus-within{color:#405f80}

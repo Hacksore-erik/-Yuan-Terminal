@@ -43,7 +43,7 @@
  <label>Купон от, ₽<input id="bondCouponMin" type="number" min="0" step="0.01" placeholder="Без ограничения"></label>
  <label>Купон до, ₽<input id="bondCouponMax" type="number" min="0" step="0.01" placeholder="Без ограничения"></label>
  <label>Сортировка<select id="bondSort"><option value="yield">По доходности</option><option value="turnover">По обороту</option><option value="maturity">По дате погашения</option><option value="price">По цене</option><option value="name">По эмитенту</option><option value="duration">По дюрации</option><option value="rating">По рейтингу</option></select></label>
- </div><div class="bond-filter-foot"><span id="bondFilterCount">Подготовка выборки…</span><label class="bond-fav-only"><input id="bondOnlyFav" type="checkbox"> Только избранные</label></div></div>
+ </div><div class="bond-filter-foot"><span id="bondFilterCount">Подготовка выборки…</span><label class="bond-fav-only"><input id="bondOnlyFav" type="checkbox"> Только избранные</label></div><p class="bond-data-coverage" id="bondDataCoverage">Проверяем доступность дополнительных параметров…</p></div>
  <div class="bond-results-head"><div><span>РЕЗУЛЬТАТЫ СКАНИРОВАНИЯ</span><h3>Подходящие выпуски</h3></div><button id="bondRefresh" type="button">↻ Обновить данные</button></div>
  <div class="bond-table-wrap"><table class="bond-table"><thead><tr><th>ВЫПУСК / ЭМИТЕНТ</th><th>ЦЕНА</th><th>ДОХОДНОСТЬ</th><th>КУПОН</th><th>ПОГАШЕНИЕ</th><th>АМОРТИЗАЦИЯ</th><th>ДЮРАЦИЯ</th><th>РЕЙТИНГ</th><th>ОБОРОТ</th><th></th></tr></thead><tbody id="bondRows"><tr><td colspan="7">Загружаем облигации MOEX…</td></tr></tbody></table></div>
  <div class="bond-results-foot"><span id="bondRowsInfo">—</span><button id="bondMore" type="button">Показать ещё</button></div>

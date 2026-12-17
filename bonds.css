@@ -1,4 +1,6 @@
 /* Dedicated fixed-income terminal */
+.bond-sovereign-mark{width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #cbd9ec;border-radius:11px;background:linear-gradient(145deg,#eaf2fc,#dce8f7);color:#244d7c;font:800 9px 'DM Mono',monospace;letter-spacing:-.4px}.bond-issuer-fallback{width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #e1e8f0;border-radius:11px;background:linear-gradient(145deg,#f3f7fb,#e8eef5);color:#55718f;font-size:12px;font-weight:800}.bond-instrument .issuer-logo{width:34px;height:34px;flex:0 0 34px;border-radius:11px}.bond-instrument .issuer-logo img{width:100%;height:100%;object-fit:contain;padding:5px;border-radius:11px;background:#fff}.bond-instrument .issuer-logo-fallback{font-size:10px}
+
 .bond-terminal{display:none;margin:0 0 28px;color:var(--text,#172334)}
 html.bonds-page .bond-terminal{display:block}
 html.bonds-page .stats-grid,html.bonds-page .overview-dashboard,html.bonds-page .toolbar,html.bonds-page .filter-panel,html.bonds-page .market-layout,html.bonds-page .scanner-section,html.bonds-page .journal-section,html.bonds-page .detail-section{display:none!important}

@@ -183,7 +183,9 @@
         if (event === 'SIGNED_OUT') { currentUser=null; hydratedUser=null; document.documentElement.classList.add('auth-pending'); mountGate(); }
       });
     } catch (err) {
-      const msg=document.getElementById('authMessage'); if(msg)msg.textContent=err.message||'Ошибка подключения';
+      mountGate();
+      const msg=document.getElementById('authMessage');
+      if(msg){msg.textContent=err.message||'Ошибка подключения';msg.className='auth-error';}
     }
   });
 })();

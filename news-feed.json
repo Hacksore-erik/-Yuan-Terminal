@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T23:35:53.888965+00:00",
+  "updatedAt": "2026-12-17T03:34:00.780673+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -932,12 +932,6 @@
           "pubDate": ""
         },
         {
-          "title": "Как законотворцы убивают рынок облигаций",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388068.php",
-          "pubDate": ""
-        },
-        {
           "title": "Вся девальвация рубля за 20 лет уместилась в три месяца. Когда покупать валюту?",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388306.php",
@@ -962,15 +956,21 @@
           "pubDate": ""
         },
         {
+          "title": "Пять мест, где инвестор теряет деньги на налогах — и как это проверить до конца года",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388239.php",
+          "pubDate": ""
+        },
+        {
           "title": "Транснефть - драйверов роста прибыли уже нет",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388182.php",
           "pubDate": ""
         },
         {
-          "title": "Пять мест, где инвестор теряет деньги на налогах — и как это проверить до конца года",
+          "title": "Самые богатые и бедные регионы РФ (полный рейтинг)⁠",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388239.php",
+          "link": "https://smart-lab.ru/blog/1388251.php",
           "pubDate": ""
         },
         {
@@ -1010,13 +1010,55 @@
           "pubDate": ""
         },
         {
+          "title": "Инфляционные ожидания снова растут🔥 Акции и инвестиции",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388491.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Молодежь России сталкивается с кризисом планов. \"Успех = богатство\".",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388571.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Магия цифр! Они близко! И в то же время так далеко....",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388562.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Решил не верить красивым графикам из Ютуба и полез разбираться в тестере MT5",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388565.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Капекс в энергетике: провода вместо роста. Кто платит и почему Россия становится дорогой страной",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388567.php",
+          "pubDate": ""
+        },
+        {
+          "title": "На смартлабе наконец поняли что к чему и начали писать посты по тренду",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388569.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Актуальные новости на 17.12",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388570.php",
+          "pubDate": ""
+        },
+        {
           "title": "Торговые сигналы",
           "description": "",
           "link": "https://smart-lab.ru/blog/tradesignals/",
           "pubDate": ""
         }
       ],
-      "count": 67,
+      "count": 74,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

@@ -97,3 +97,45 @@ html.auth-pending .app-shell{visibility:hidden!important}
 @media(max-width:680px){.auth-gate{display:block;padding:0;overflow-y:auto}.auth-shell{display:flex;min-height:100svh;flex-direction:column;background:#0d1928}.auth-showcase{display:none}.auth-panel{justify-content:center;min-height:100svh;padding:34px 25px 24px}.auth-panel-inner{width:min(100%,420px)}.auth-mobile-brand{display:flex;align-items:center;gap:10px;margin-bottom:54px;color:#f5f8fc;font-size:11px;letter-spacing:.14em}.auth-mobile-brand .auth-mark{width:38px;height:38px;border-radius:12px;font-size:21px}.auth-panel-heading{margin-bottom:30px}.auth-panel-heading h1{font-size:34px}.auth-form{gap:17px}.auth-form input,.auth-submit{height:55px}.auth-security{margin-top:30px}.auth-panel-footer{margin-top:28px}}
 @media(max-width:380px){.auth-panel{padding:26px 19px 20px}.auth-mobile-brand{margin-bottom:42px}.auth-panel-heading h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.auth-gate:before,.auth-gate:after,.auth-showcase-copy,.auth-visual,.auth-panel-inner{animation:none!important}.auth-submit,.auth-submit b,.auth-form input{transition:none!important}}
+
+
+/* Live market chart: progressive draw, gentle upward drift and pulsing endpoint */
+.auth-visual svg>path:nth-of-type(1){
+ opacity:.55;
+ transform-origin:center;
+ animation:authChartArea 5.8s ease-in-out infinite;
+}
+.auth-visual svg>path:nth-of-type(2){
+ stroke-dasharray:1000;
+ stroke-dashoffset:1000;
+ animation:authChartDraw 5.8s cubic-bezier(.45,0,.2,1) infinite;
+}
+.auth-visual svg>circle:first-of-type{
+ transform-box:fill-box;
+ transform-origin:center;
+ animation:authChartPulse 1.65s ease-in-out infinite;
+}
+.auth-visual svg>circle:last-of-type{
+ transform-box:fill-box;
+ transform-origin:center;
+ animation:authChartHalo 1.65s ease-in-out infinite;
+}
+@keyframes authChartDraw{
+ 0%{stroke-dashoffset:1000;opacity:.65}
+ 72%,100%{stroke-dashoffset:0;opacity:1}
+}
+@keyframes authChartArea{
+ 0%{opacity:.08;transform:translateY(7px)}
+ 72%,100%{opacity:.55;transform:translateY(-2px)}
+}
+@keyframes authChartPulse{
+ 0%,100%{opacity:1;transform:scale(1)}
+ 50%{opacity:.45;transform:scale(.72)}
+}
+@keyframes authChartHalo{
+ 0%,100%{opacity:.16;transform:scale(.8)}
+ 50%{opacity:.34;transform:scale(1.35)}
+}
+@media(prefers-reduced-motion:reduce){
+ .auth-visual svg>path,.auth-visual svg>circle{animation:none!important;stroke-dashoffset:0!important}
+}

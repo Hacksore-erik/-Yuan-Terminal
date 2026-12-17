@@ -1,8 +1,8 @@
 /* Dedicated fixed-income terminal */
 .bond-terminal{display:none;margin:0 0 28px;color:var(--text,#172334)}
-body.bonds-page .bond-terminal{display:block}
-body.bonds-page .stats-grid,body.bonds-page .overview-dashboard,body.bonds-page .toolbar,body.bonds-page .filter-panel,body.bonds-page .market-layout,body.bonds-page .scanner-section,body.bonds-page .journal-section,body.bonds-page .detail-section{display:none!important}
-body.bonds-page .welcome{margin-bottom:20px}
+html.bonds-page .bond-terminal{display:block}
+html.bonds-page .stats-grid,html.bonds-page .overview-dashboard,html.bonds-page .toolbar,html.bonds-page .filter-panel,html.bonds-page .market-layout,html.bonds-page .scanner-section,html.bonds-page .journal-section,html.bonds-page .detail-section{display:none!important}
+html.bonds-page .welcome{margin-bottom:20px}
 .bond-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:27px 30px;border:1px solid #dfe7ef;border-radius:22px;background:radial-gradient(circle at 90% 10%,#dce9f7 0,transparent 35%),linear-gradient(120deg,#f9fbfe,#edf3fa)}
 .bond-kicker,.bond-filter-head>div>span,.bond-results-head>div>span{display:block;color:#8192a6;font:700 9px 'DM Mono',monospace;letter-spacing:1.6px}
 .bond-hero h2{margin:9px 0 7px;font-size:30px;letter-spacing:-1.1px;color:#172b43}.bond-hero h2 em{font-style:normal;color:#e05f79}

@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-18T00:36:56.702567+00:00",
+  "updatedAt": "2026-12-18T05:56:24.573098+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Инвесторы на российском рынке осторожничают в ожидании решения ЦБ",
+          "description": "Индекс МосБиржи показывает околонулевую динамику, находясь чуть ниже 2200 пунктов...<a href=\"https://www.finam.ru/publications/item/investory-na-rossiyskom-rynke-ostorozhnichayut-v-ozhidanii-resheniya-tsb-20261218-0813/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/investory-na-rossiyskom-rynke-ostorozhnichayut-v-ozhidanii-resheniya-tsb-20261218-0813/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-18T04:53:45+00:00"
+        },
         {
           "title": "Инфляция и новые санкции продавили индекс МосБиржи под уровень 2200",
           "description": "А завтра инвесторам предстоит оценить решение ЦБ по ключевой ставке...<a href=\"https://www.finam.ru/publications/item/inflyatsiya-i-novye-sanktsii-prodavili-indeks-mosbirzhi-pod-uroven-2200-20261217-2100/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -597,12 +603,6 @@
           "description": "Что решит регулятор? Пройдите наш опрос...<a href=\"https://www.finam.ru/publications/item/stavka-na-pauze-investory-zhdut-verdikta-tsb-20261214-1309/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/stavka-na-pauze-investory-zhdut-verdikta-tsb-20261214-1309/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-14T10:09:28+00:00"
-        },
-        {
-          "title": "Мосбиржа изучает возможность запуска аналога рынков прогнозов",
-          "description": "К концу 2027 года биржа может запустить на срочном рынке событийные контракты...<a href=\"https://www.finam.ru/publications/item/mosbirzha-izuchaet-vozmozhnost-zapuska-analoga-rynkov-prognozov-20261214-1256/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/mosbirzha-izuchaet-vozmozhnost-zapuska-analoga-rynkov-prognozov-20261214-1256/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-14T09:56:53+00:00"
         }
       ],
       "count": 100,
@@ -617,6 +617,72 @@
           "title": "🔥 по комментам",
           "description": "",
           "link": "https://smart-lab.ru/news/list/order_by_comment/desc/",
+          "pubDate": ""
+        },
+        {
+          "title": "Портовый бизнес выступил против законопроекта Минтранса о ветхом флоте, предупредив о рисках дефицита транспортных мощностей, повышения ставок фрахта и сокращения грузооборота — Известия",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389165.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Объем продажи просроченных долгов МФО за 11М 2026 года достиг рекордных ₽127,9 млрд (+23,46% г/г) — Ведомости",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389160.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Яндекс признал ошибочные списания десятков тысяч рублей с карт пользователей и сообщил об устранении сбоя и возврате средств — Ъ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389151.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Минтранс подготовил поправки в закон о такси, предусматривающие отмену доплаты за перевозку детей, квоты на электромобили и упрощение регистрации перевозчиков — Известия",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389147.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Продажи новостроек в российских мегаполисах за 11М 2026 года сократились на 16,8%, в Москве спрос обвалился на 40,9% — РБК Недвижимость",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389138.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Продажи авто с пробегом в ноябре резко упали на 12,8% г/г, что привело к отрицательной динамике вторичного авторынка за весь 2026 год — Автостат",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389137.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Трамп поддержал совместное выдвижение Рубио и Вэнса на следующих президентских выборах",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389135.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Минцифры ужесточит правила онлайн-покупки сим-карт и проведет повторную идентификацию пользователей eSIM — Ъ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389134.php",
+          "pubDate": ""
+        },
+        {
+          "title": "США прорабатывают вопрос организации визита двухпартийной делегации в Москву — конгрессвумен Луна в интервью РИА Новости",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389132.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Выдача кредитных карт в России в ноябре выросла на 32% м/м до 1,97 млн — максимум с сентября 2024 года — ОКБ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389130.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Выручка российских разработчиков ИИ-решений в 2026 году может вырасти на 25% г/г до ₽40,5 млрд — Ъ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389126.php",
           "pubDate": ""
         },
         {
@@ -854,105 +920,9 @@
           "pubDate": ""
         },
         {
-          "title": "📉Акции ВТБ опустились до 53,01 руб (-1,4%) - минимума с 5 октября 2026 года, но инвесторы всё-таки надеются увидеть 87 руб в этом году... или в следующем... или через 2 года",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388896.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Продажи в новостройках РФ за 11 мес 2026 г. упали на 12% г/г, в 2027 году ожидаем снижения числа сделок на 10-15% к 2026 г. — ЦИАН",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388893.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Казахстан готов увеличить транзит российской нефти в Китай через свою территорию на 2,5 млн тонн — Министр энергетики Ерлан Аккенженов",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388892.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Северсталь: В отношении компании и так действовали санкции ЕС. Новый пакет не повлияет на работу",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388887.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Выдачи автокредитов в ноябре 2026 года снизились на 11,1% м/м и на 9% г/г до 95,7 тыс ед — НБКИ",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388879.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Путин: Евросоюз проводит курс на милитаризацию и усиление санкционного давления",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388875.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Глава СПЧ Валерий Фадеев: Обычным россиянам VPN не нужен, сервис должен оставаться инструментом для профессионалов",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388874.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Лидеры ЕС дали зелёный свет дальнейшим переговорам о членстве Украины — The Guardian",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388871.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Украинские колл-центры по мошенничеству крадут миллиарды у европейцев и портят отношения с союзниками — CNN",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388865.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Мосбиржа запустила DataMCP - сервис для ИИ-агентов, предоставляющий точные финансовые данные в машиночитаемом виде — Площадка",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388860.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Аналитики СберИнвестиций подняли прогноз чистой прибыли РусГидро на 2026 год на 4%, тогда как по остальным игрокам прогнозы снижены на 9–60%",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388857.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Капекс в энергетике: провода вместо роста. Кто платит и почему Россия становится дорогой страной",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388567.php",
-          "pubDate": ""
-        },
-        {
           "title": "Молчание в налоговой подорожало в 14 раз с 1 января",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388653.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Почему стоит открыть ПДС до конца 2026 года и сколько можно получить от государства",
-          "description": "",
-          "link": "https://smart-lab.ru/company/t_invest/blog/1388750.php",
-          "pubDate": ""
-        },
-        {
-          "title": "ИИ на бирже: нейросеть не помогает",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388724.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Текущая ситуация на бирже",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388648.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Молодежь России сталкивается с кризисом планов. \"Успех = богатство\".",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388571.php",
           "pubDate": ""
         },
         {
@@ -962,15 +932,15 @@
           "pubDate": ""
         },
         {
-          "title": "Итоги недели. Миф о гении Набиуллиной, курс доллара и нефть",
+          "title": "ИИ на бирже: нейросеть не помогает",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389093.php",
+          "link": "https://smart-lab.ru/blog/1388724.php",
           "pubDate": ""
         },
         {
-          "title": "Акции на 20 лет — без риска? Я проверил 156 лет: убыток в 1 окне из 1 631, но итог — от ×1,4 до ×9,3",
+          "title": "Почему стоит открыть ПДС до конца 2026 года и сколько можно получить от государства",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388730.php",
+          "link": "https://smart-lab.ru/company/t_invest/blog/1388750.php",
           "pubDate": ""
         },
         {
@@ -980,21 +950,33 @@
           "pubDate": ""
         },
         {
-          "title": "Азия. Четверг.",
+          "title": "ОФЗ на все случаи жизни или как сформировать денежную лесенку из ОФЗ",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388577.php",
+          "link": "https://smart-lab.ru/blog/1388682.php",
           "pubDate": ""
         },
         {
-          "title": "На смартлабе наконец поняли что к чему и начали писать посты по тренду",
+          "title": "Итоги недели. Миф о гении Набиуллиной, курс доллара и нефть",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388569.php",
+          "link": "https://smart-lab.ru/blog/1389093.php",
           "pubDate": ""
         },
         {
-          "title": "Ситуация на текущий момент",
+          "title": "Текущая ситуация на бирже",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388641.php",
+          "link": "https://smart-lab.ru/blog/1388648.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Акции на 20 лет — без риска? Я проверил 156 лет: убыток в 1 окне из 1 631, но итог — от ×1,4 до ×9,3",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388730.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Собрал топ-портфель из длинных ОФЗ и надежных корпоратов под пассивный доход! Декабрь",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1388694.php",
           "pubDate": ""
         },
         {
@@ -1004,15 +986,15 @@
           "pubDate": ""
         },
         {
-          "title": "Итоги года от Гуру Хренова",
+          "title": "Ситуация на текущий момент",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389016.php",
+          "link": "https://smart-lab.ru/blog/1388641.php",
           "pubDate": ""
         },
         {
-          "title": "🧲На что копит Магнит?",
+          "title": "Итоги года от Гуру Хренова",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389075.php",
+          "link": "https://smart-lab.ru/blog/1389016.php",
           "pubDate": ""
         },
         {
@@ -1022,9 +1004,21 @@
           "pubDate": ""
         },
         {
+          "title": "🧲На что копит Магнит?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389075.php",
+          "pubDate": ""
+        },
+        {
           "title": "Аналитики ждут снижения ключевой ставки на 0,0 п.п до 14%",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388911.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Азия. Пятница.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389120.php",
           "pubDate": ""
         },
         {
@@ -1034,15 +1028,57 @@
           "pubDate": ""
         },
         {
-          "title": "Будущие 16 лет бюджет России будет дефицитный — прогноз Минфина до 2042 года",
+          "title": "Знакомство с красивыми женщинами должно стать триггером след конфы",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389109.php",
+          "link": "https://smart-lab.ru/blog/1388899.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Про демографию в странах мира, общая тенденция к сокращению численности населения",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389133.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Патрики пустеют, а Москва-Сити не может сдать офисы: что происходит с самыми дорогими локациями страны",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389141.php",
           "pubDate": ""
         },
         {
           "title": "Ожидания по ключевой ставке, консенсус прогноз.",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389111.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Заходи не бойся",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389114.php",
+          "pubDate": ""
+        },
+        {
+          "title": "В преддверии ставки ЦБ.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389125.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Будущие 16 лет бюджет России будет дефицитный — прогноз Минфина до 2042 года",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389109.php",
+          "pubDate": ""
+        },
+        {
+          "title": "1 миллион рублей пассивного дохода за 2026 год",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389123.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Лучшие бумаги недели. Выпуск 797 – обновления для пятницы",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389139.php",
           "pubDate": ""
         },
         {
@@ -1058,7 +1094,7 @@
           "pubDate": ""
         }
       ],
-      "count": 74,
+      "count": 80,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

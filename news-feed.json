@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T21:05:41.562316+00:00",
+  "updatedAt": "2026-12-18T00:36:56.702567+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -932,6 +932,12 @@
           "pubDate": ""
         },
         {
+          "title": "Почему стоит открыть ПДС до конца 2026 года и сколько можно получить от государства",
+          "description": "",
+          "link": "https://smart-lab.ru/company/t_invest/blog/1388750.php",
+          "pubDate": ""
+        },
+        {
           "title": "ИИ на бирже: нейросеть не помогает",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388724.php",
@@ -944,15 +950,21 @@
           "pubDate": ""
         },
         {
-          "title": "Итоги недели. Миф о гении Набиуллиной, курс доллара и нефть",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389093.php",
-          "pubDate": ""
-        },
-        {
           "title": "Молодежь России сталкивается с кризисом планов. \"Успех = богатство\".",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388571.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Лайфхак по инвестированию на 2027 год",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389091.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Итоги недели. Миф о гении Набиуллиной, курс доллара и нефть",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389093.php",
           "pubDate": ""
         },
         {
@@ -965,18 +977,6 @@
           "title": "ОФЗ даёт сигнал на повышение ключевой ставки?!",
           "description": "",
           "link": "https://smart-lab.ru/blog/1388610.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Почему стоит открыть ПДС до конца 2026 года и сколько можно получить от государства",
-          "description": "",
-          "link": "https://smart-lab.ru/company/t_invest/blog/1388750.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Когда пополнять счёт: в шторм или по календарю?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388676.php",
           "pubDate": ""
         },
         {
@@ -1004,15 +1004,21 @@
           "pubDate": ""
         },
         {
-          "title": "Новые санкции ЕС🔥 Акции и инвестиции",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389013.php",
-          "pubDate": ""
-        },
-        {
           "title": "Итоги года от Гуру Хренова",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389016.php",
+          "pubDate": ""
+        },
+        {
+          "title": "🧲На что копит Магнит?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389075.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Новые санкции ЕС🔥 Акции и инвестиции",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389013.php",
           "pubDate": ""
         },
         {
@@ -1028,33 +1034,21 @@
           "pubDate": ""
         },
         {
-          "title": "🧲На что копит Магнит?",
+          "title": "Будущие 16 лет бюджет России будет дефицитный — прогноз Минфина до 2042 года",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389075.php",
+          "link": "https://smart-lab.ru/blog/1389109.php",
           "pubDate": ""
         },
         {
-          "title": "Соцсети: импортозамещение провалилось",
+          "title": "Ожидания по ключевой ставке, консенсус прогноз.",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1388626.php",
+          "link": "https://smart-lab.ru/blog/1389111.php",
           "pubDate": ""
         },
         {
-          "title": "Моё предположение по ставке на завтра",
+          "title": "ВВП США 4.3% — экономический бум или перекос, который держит UST выше 5%",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389044.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Знакомство с красивыми женщинами должно стать триггером след конфы",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1388899.php",
-          "pubDate": ""
-        },
-        {
-          "title": "На чем многострадальный IMOEX падает на этот раз",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389003.php",
+          "link": "https://smart-lab.ru/blog/1389107.php",
           "pubDate": ""
         },
         {
@@ -1064,7 +1058,7 @@
           "pubDate": ""
         }
       ],
-      "count": 75,
+      "count": 74,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

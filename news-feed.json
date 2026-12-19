@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T21:41:39.297260+00:00",
+  "updatedAt": "2026-12-19T00:55:09.976393+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -932,39 +932,15 @@
           "pubDate": ""
         },
         {
-          "title": "Как меня атаковали агрессивные уставшие от жизни и мужиков феминистки😁",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389320.php",
-          "pubDate": ""
-        },
-        {
           "title": "16 стратегий по трейдингу....на чем реально делают деньги в 2026",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389277.php",
           "pubDate": ""
         },
         {
-          "title": "Китайский автопром: я даже не поверил в эти два факта, когда узнал о них",
+          "title": "Как меня атаковали агрессивные уставшие от жизни и мужиков феминистки😁",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389269.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Патрики пустеют, а Москва-Сити не может сдать офисы: что происходит с самыми дорогими локациями страны",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389141.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Газпром - отдайте мне мои деньги 🤬",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389199.php",
-          "pubDate": ""
-        },
-        {
-          "title": "🫧 Как сдувается пузырь, который всем нужен",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389229.php",
+          "link": "https://smart-lab.ru/blog/1389320.php",
           "pubDate": ""
         },
         {
@@ -974,9 +950,33 @@
           "pubDate": ""
         },
         {
+          "title": "Китайский автопром: я даже не поверил в эти два факта, когда узнал о них",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389269.php",
+          "pubDate": ""
+        },
+        {
           "title": "Аэрофлот отчитался за 9 м. 2026 г. — демпферные выплаты выросли в 9 раз, скорректированная прибыль в плюсе. Дивидендная база?",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389599.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Патрики пустеют, а Москва-Сити не может сдать офисы: что происходит с самыми дорогими локациями страны",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389141.php",
+          "pubDate": ""
+        },
+        {
+          "title": "🫧 Как сдувается пузырь, который всем нужен",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389229.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Газпром - отдайте мне мои деньги 🤬",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389199.php",
           "pubDate": ""
         },
         {
@@ -1028,13 +1028,49 @@
           "pubDate": ""
         },
         {
+          "title": "Честный пост про минус",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389657.php",
+          "pubDate": ""
+        },
+        {
+          "title": "О том, как молодёжь разбогатеет на наследстве к 50 годам",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389654.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Проверил акции, которые брокеры советовали на 2026 год: в плюсе 3 из 22, а фонд денежного рынка дал +14,5%",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389649.php",
+          "pubDate": ""
+        },
+        {
+          "title": "17 из 54 ликвидных акций MOEX с RSI ниже 30: что показал скринер на закрытие 18 декабря",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389660.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Рост доходностей. Наталкивает на мысли 📈💭",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389645.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Инфляция за 20 лет",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389651.php",
+          "pubDate": ""
+        },
+        {
           "title": "Торговые сигналы",
           "description": "",
           "link": "https://smart-lab.ru/blog/tradesignals/",
           "pubDate": ""
         }
       ],
-      "count": 70,
+      "count": 76,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

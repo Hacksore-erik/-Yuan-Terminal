@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-19T16:39:49.768887+00:00",
+  "updatedAt": "2026-12-19T19:58:09.936506+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Рынок в субботу не удержался в плюсе",
+          "description": "По итогам торгов индекс МосБиржи просел на 0,09%...<a href=\"https://www.finam.ru/publications/item/rynok-v-subbotu-ne-uderzhalsya-v-plyuse-20261219-1957/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rynok-v-subbotu-ne-uderzhalsya-v-plyuse-20261219-1957/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-19T16:47:27+00:00"
+        },
         {
           "title": "Правительство продлило действие сниженного норматива продаж бензина на бирже",
           "description": "Решение принято для поддержания стабильной ситуации на внутреннем топливном рынке...<a href=\"https://www.finam.ru/publications/item/pravitelstvo-prodlilo-deystvie-snizhennogo-normativa-prodazh-benzina-na-birzhe-20261219-1054/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -597,12 +603,6 @@
           "description": "Шадаев предложил финансировать ее из региональных бюджетов...<a href=\"https://www.finam.ru/publications/item/mintsifry-predlozhilo-prodolzhit-programmu-it-ipoteki-v-regionakh-20261216-0924/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/mintsifry-predlozhilo-prodolzhit-programmu-it-ipoteki-v-regionakh-20261216-0924/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-16T06:18:49+00:00"
-        },
-        {
-          "title": "На российском рынке акций наблюдается коррекция после просадки",
-          "description": "Индексы растут на 0,6%...<a href=\"https://www.finam.ru/publications/item/na-rossiyskom-rynke-aktsiy-nablyudaetsya-korrektsiya-posle-prosadki-20261216-0923/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/na-rossiyskom-rynke-aktsiy-nablyudaetsya-korrektsiya-posle-prosadki-20261216-0923/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-16T06:23:23+00:00"
         }
       ],
       "count": 100,
@@ -932,57 +932,9 @@
           "pubDate": ""
         },
         {
-          "title": "Аэрофлот отчитался за 9 м. 2026 г. — демпферные выплаты выросли в 9 раз, скорректированная прибыль в плюсе. Дивидендная база?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389599.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Руководитель ВЦИОМ Валерий Фёдоров заявил, что у нынешнего поколения молодёжи никогда не будет своего жилья и машины.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389602.php",
-          "pubDate": ""
-        },
-        {
-          "title": "📉 Ключевая ставка – 14%. Цикл снижения подошёл к концу?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389626.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как работал рынок недвижимости Москвы, когда не было нужды “спасать застройщиков”, т.е. до 20-го года?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389696.php",
-          "pubDate": ""
-        },
-        {
           "title": "Рынок ОФЗ становится проблемой для финансовой системы.",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389731.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Баффетт — легенда, которой он не смог бы стать в России",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389715.php",
-          "pubDate": ""
-        },
-        {
-          "title": "ПИФ Аленка Капитал за ноябрь: рывок вниз вместе с индексом Мосбиржи, год видимо будет в минус для пайщиков",
-          "description": "",
-          "link": "https://smart-lab.ru/company/mozgovik/blog/1389619.php",
-          "pubDate": ""
-        },
-        {
-          "title": "О том, как молодёжь разбогатеет на наследстве к 50 годам",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389654.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Пипс Подтяжкин и Лысая Шляпа переобулись",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389669.php",
           "pubDate": ""
         },
         {
@@ -992,7 +944,55 @@
           "pubDate": ""
         },
         {
-          "title": "Мои предположения - итоги 2026 или итоги четверти века...",
+          "title": "Инфляция за 20 лет",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389651.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Как работал рынок недвижимости Москвы, когда не было нужды “спасать застройщиков”, т.е. до 20-го года?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389696.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Баффетт — легенда, которой он не смог бы стать в России",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389715.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Разбор полного исторического цикла индекса ММВБ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389693.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Пипс Подтяжкин и Лысая Шляпа переобулись",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389669.php",
+          "pubDate": ""
+        },
+        {
+          "title": "О том, как молодёжь разбогатеет на наследстве к 50 годам",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389654.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Тимофей у меня спрашивает",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389774.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Где будет дивдоходность выше ключевой ставки? Топ-5 дивидендных акций на 2027 год",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389663.php",
+          "pubDate": ""
+        },
+        {
+          "title": "итоги 2026 или итоги четверти века...",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389655.php",
           "pubDate": ""
@@ -1004,21 +1004,9 @@
           "pubDate": ""
         },
         {
-          "title": "Разбор полного исторического цикла индекса ММВБ",
+          "title": "Зеленский заявил что хочет поединок с Путиным",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389693.php",
-          "pubDate": ""
-        },
-        {
-          "title": "ОФЗ летят в АД! Че купил на этой неделе? 😎 Мой инвест-марафон",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389706.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Почему Набиуллина беспокоится за вкладчиков, чтобы те не разбежались, но не беспокоится за всех остальных граждан страны и экономику в том числе",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389720.php",
+          "link": "https://smart-lab.ru/blog/1389798.php",
           "pubDate": ""
         },
         {
@@ -1028,7 +1016,7 @@
           "pubDate": ""
         }
       ],
-      "count": 69,
+      "count": 67,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

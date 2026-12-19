@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:58:09.936506+00:00",
+  "updatedAt": "2026-12-19T22:56:00.618810+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -920,39 +920,15 @@
           "pubDate": ""
         },
         {
-          "title": "Что ты делаешь прямо сегодня",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389641.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Проверил акции, которые брокеры советовали на 2026 год: в плюсе 3 из 22, а фонд денежного рынка дал +14,5%",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389649.php",
-          "pubDate": ""
-        },
-        {
           "title": "Рынок ОФЗ становится проблемой для финансовой системы.",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389731.php",
           "pubDate": ""
         },
         {
-          "title": "Строить себе дом дешевле раза в 2 !",
+          "title": "Подарок для инвестора или что я купил себе на Новый Год!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389690.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Инфляция за 20 лет",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389651.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как работал рынок недвижимости Москвы, когда не было нужды “спасать застройщиков”, т.е. до 20-го года?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389696.php",
+          "link": "https://smart-lab.ru/blog/1389773.php",
           "pubDate": ""
         },
         {
@@ -962,9 +938,45 @@
           "pubDate": ""
         },
         {
+          "title": "Строить себе дом дешевле раза в 2 !",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389690.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Как работал рынок недвижимости Москвы, когда не было нужды “спасать застройщиков”, т.е. до 20-го года?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389696.php",
+          "pubDate": ""
+        },
+        {
+          "title": "✈️Самолёт: бонд-холдеры будут услышаны",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389807.php",
+          "pubDate": ""
+        },
+        {
           "title": "Разбор полного исторического цикла индекса ММВБ",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389693.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Пресс конференция Набиуллиной: что считаю главным ВЫВОДЫ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389671.php",
+          "pubDate": ""
+        },
+        {
+          "title": "BTC/USD +5%: 2026 года стал рекордным по количеству хакерских атак на Биткоин кошельки",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389679.php",
+          "pubDate": ""
+        },
+        {
+          "title": "О том, как молодёжь разбогатеет на наследстве к 50 годам",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389654.php",
           "pubDate": ""
         },
         {
@@ -974,9 +986,9 @@
           "pubDate": ""
         },
         {
-          "title": "О том, как молодёжь разбогатеет на наследстве к 50 годам",
+          "title": "Вечерний рентген ленты Смартлаба: 4 слепых пятна, о которых молчат авторы.",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389654.php",
+          "link": "https://smart-lab.ru/blog/1389802.php",
           "pubDate": ""
         },
         {
@@ -992,21 +1004,27 @@
           "pubDate": ""
         },
         {
+          "title": "Продать Сбер по 270 выгоднее, чем по 285",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389799.php",
+          "pubDate": ""
+        },
+        {
           "title": "итоги 2026 или итоги четверти века...",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389655.php",
           "pubDate": ""
         },
         {
-          "title": "Как ИИ помог мне найти секретную формулу Великого математика для трейдинга и для выставления стопов",
+          "title": "All animals are equal, but some are more equal than others (C) Балаган",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389764.php",
+          "link": "https://smart-lab.ru/blog/offtop/1389821.php",
           "pubDate": ""
         },
         {
-          "title": "Зеленский заявил что хочет поединок с Путиным",
+          "title": "Мой инвестиционный портфель (120 месяцев инвестирования)",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389798.php",
+          "link": "https://smart-lab.ru/blog/1389822.php",
           "pubDate": ""
         },
         {
@@ -1016,7 +1034,7 @@
           "pubDate": ""
         }
       ],
-      "count": 67,
+      "count": 70,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

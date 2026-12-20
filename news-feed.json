@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T17:54:10.486355+00:00",
+  "updatedAt": "2026-12-20T21:12:25.409238+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -926,6 +926,12 @@
           "pubDate": ""
         },
         {
+          "title": "Никак не ожидал, что эта книга меня настолько поразит!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/reviews/1389894.php",
+          "pubDate": ""
+        },
+        {
           "title": "Конец эпохи транспортных средств с ДВС?",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389854.php",
@@ -938,27 +944,9 @@
           "pubDate": ""
         },
         {
-          "title": "Никак не ожидал, что эта книга меня настолько поразит!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/reviews/1389894.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Не слишком ли много пессимизма ?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389929.php",
-          "pubDate": ""
-        },
-        {
           "title": "Сорос, дай денег!",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389867.php",
-          "pubDate": ""
-        },
-        {
-          "title": "✈️Самолёт: бонд-холдеры будут услышаны",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389807.php",
           "pubDate": ""
         },
         {
@@ -968,9 +956,9 @@
           "pubDate": ""
         },
         {
-          "title": "Как сама жизнь подсказывает верный путь (пост 280, 12+)",
+          "title": "Не слишком ли много пессимизма ?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389849.php",
+          "link": "https://smart-lab.ru/blog/1389929.php",
           "pubDate": ""
         },
         {
@@ -980,9 +968,21 @@
           "pubDate": ""
         },
         {
-          "title": "Вечерний рентген ленты Смартлаба: 4 слепых пятна, о которых молчат авторы.",
+          "title": "Залужный идёт в президенты Украины. Зелёную крысу давят. Беспредел финансовой мафии.",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389802.php",
+          "link": "https://smart-lab.ru/blog/1389902.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Как сама жизнь подсказывает верный путь (пост 280, 12+)",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389849.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Зумеры живут кучерявее всех поколений?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389945.php",
           "pubDate": ""
         },
         {
@@ -992,39 +992,9 @@
           "pubDate": ""
         },
         {
-          "title": "Россия вошла в пятерку лидеров по количеству долларовых миллиардеров .....",
+          "title": "Приходится работать, пока еще дают такую возможность",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389816.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Проблема 2027",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389814.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Смартлаб! Граждане смартлабовцы! Вашу ж душу в три души!🤣",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389834.php",
-          "pubDate": ""
-        },
-        {
-          "title": "\"Пенсионеры\" на Смартлабе!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389937.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Дождались кучи дивидендов, жесть от ЦБ обвалила рынки, ОФЗ дают супердоходность, рост инфляции и другие события рынков за неделю + инфографика",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389850.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Вот почему выросли цены",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389899.php",
+          "link": "https://smart-lab.ru/blog/1389903.php",
           "pubDate": ""
         },
         {
@@ -1034,7 +1004,7 @@
           "pubDate": ""
         }
       ],
-      "count": 70,
+      "count": 65,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

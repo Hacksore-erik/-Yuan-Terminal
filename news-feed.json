@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-20T07:09:41.680059+00:00",
+  "updatedAt": "2026-12-20T13:20:54.658074+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Рынок торгуется у нуля",
+          "description": "Новостной фон геополитический фон остается негативным. Банк России в пятницу также не дал инвесторам позитивных сигналов...<a href=\"https://www.finam.ru/publications/item/rynok-torguetsya-u-nulya-20261220-1302/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rynok-torguetsya-u-nulya-20261220-1302/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-20T08:58:43+00:00"
+        },
         {
           "title": "Рынок в субботу не удержался в плюсе",
           "description": "По итогам торгов индекс МосБиржи просел на 0,09%...<a href=\"https://www.finam.ru/publications/item/rynok-v-subbotu-ne-uderzhalsya-v-plyuse-20261219-1957/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -597,12 +603,6 @@
           "description": "Чистая прибыль упала на 19,7%...<a href=\"https://www.finam.ru/publications/item/vyruchka-banka-sankt-peterburg-po-rsbu-za-11-mesyatsev-snizilas-na-84-20261216-0933/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/vyruchka-banka-sankt-peterburg-po-rsbu-za-11-mesyatsev-snizilas-na-84-20261216-0933/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-16T06:29:01+00:00"
-        },
-        {
-          "title": "Минцифры предложило продолжить программу IT-ипотеки в регионах",
-          "description": "Шадаев предложил финансировать ее из региональных бюджетов...<a href=\"https://www.finam.ru/publications/item/mintsifry-predlozhilo-prodolzhit-programmu-it-ipoteki-v-regionakh-20261216-0924/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/mintsifry-predlozhilo-prodolzhit-programmu-it-ipoteki-v-regionakh-20261216-0924/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-16T06:18:49+00:00"
         }
       ],
       "count": 100,
@@ -617,6 +617,36 @@
           "title": "🔥 по комментам",
           "description": "",
           "link": "https://smart-lab.ru/news/list/order_by_comment/desc/",
+          "pubDate": ""
+        },
+        {
+          "title": "Экспорт нефти из РФ в Китай за 11 мес 2026 г. вырос на 17,5% г/г до 107,37 млн т, в денежном выражении рост на 48,6% г/г до $68,2 млрд — данные Главного таможенного управления (ГТУ) КНР",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389890.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Экспорт удобрений из РФ в Китай за 11 мес 2026 г. вырос на 29,6% до $1,9 млрд — данные Главного таможенного управления КНР",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389888.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Экспорт СПГ из РФ в Китай за 11 мес 2026 г. вырос на 39,9% г/г до 9,4 млн т, в денежном выражении рост на 52,3% г/г до $5,62 млрд — данные Главного таможенного управления (ГТУ) КНР",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389887.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Украинская сторона выдвигает совершенно неприемлемые требования, в частности, они не снимают с повестки членство в НАТО — начальник Главного управления Генштаба ВС России Игорь Костюков",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389885.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Песков: Я совсем недавно узнал и удивился, что Путин написал несколько фраз к гимну, но с другой стороны - самых впечатляющих",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389882.php",
           "pubDate": ""
         },
         {
@@ -890,42 +920,6 @@
           "pubDate": ""
         },
         {
-          "title": "Если повышение ключевой ставки состоится, оно будет краткосрочным (3–4 месяца) и позволит сильнее снизить ставку во втором полугодии 2027 года — Синара",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389435.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина: Инвестиции в стране в рублях продолжают расти, но они обходятся всё дороже",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389433.php",
-          "pubDate": ""
-        },
-        {
-          "title": "СД Норникеля утвердил бюджет на 2027 год в условиях сложной макроэкономической ситуации, санкционного давления, волатильности цен на сырьё и роста налоговой нагрузки — Компания",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389429.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина отказалась отвечать на вопрос о возможности её 4-го срока на посту главы ЦБ, но поблагодарила Путина за высокую оценку её работы",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389425.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина: Потенциала снижения ставки в феврале практически нет",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389424.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Рынок ОФЗ становится проблемой для финансовой системы.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389731.php",
-          "pubDate": ""
-        },
-        {
           "title": "Мой инвестиционный портфель (120 месяцев инвестирования)",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389822.php",
@@ -938,9 +932,15 @@
           "pubDate": ""
         },
         {
-          "title": "Строить себе дом дешевле раза в 2 !",
+          "title": "Конец эпохи транспортных средств с ДВС?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389690.php",
+          "link": "https://smart-lab.ru/blog/1389854.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Индекс RGBI продолжает обновлять минимумы этого года, дальние ОФЗ уже дают доходность в 17,7%",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389906.php",
           "pubDate": ""
         },
         {
@@ -950,21 +950,9 @@
           "pubDate": ""
         },
         {
-          "title": "Баффетт — легенда, которой он не смог бы стать в России",
+          "title": "Залужный идёт в президенты Украины. Зелёную крысу давят. Беспредел финансовой мафии.",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389715.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Разбор полного исторического цикла индекса ММВБ",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389693.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как работал рынок недвижимости Москвы, когда не было нужды “спасать застройщиков”, т.е. до 20-го года?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389696.php",
+          "link": "https://smart-lab.ru/blog/1389902.php",
           "pubDate": ""
         },
         {
@@ -974,15 +962,15 @@
           "pubDate": ""
         },
         {
-          "title": "Вечерний рентген ленты Смартлаба: 4 слепых пятна, о которых молчат авторы.",
+          "title": "Как сама жизнь подсказывает верный путь (пост 280, 12+)",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389802.php",
+          "link": "https://smart-lab.ru/blog/1389849.php",
           "pubDate": ""
         },
         {
-          "title": "Тимофей у меня спрашивает",
+          "title": "Где российские заводы находят резерв для роста. Исследую производительность труда.",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389774.php",
+          "link": "https://smart-lab.ru/blog/1389805.php",
           "pubDate": ""
         },
         {
@@ -992,9 +980,33 @@
           "pubDate": ""
         },
         {
-          "title": "Проблема 2027",
+          "title": "Вечерний рентген ленты Смартлаба: 4 слепых пятна, о которых молчат авторы.",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389814.php",
+          "link": "https://smart-lab.ru/blog/1389802.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Вопрос профессору",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389832.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Тимофей у меня спрашивает",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389774.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Никак не ожидал, что эта книга меня настолько поразит!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/reviews/1389894.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Конец эпохи транспортных средств с ДВС? Комментарии",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389869.php",
           "pubDate": ""
         },
         {
@@ -1010,15 +1022,21 @@
           "pubDate": ""
         },
         {
-          "title": "Вопрос профессору",
+          "title": "Сорос, дай денег!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389832.php",
+          "link": "https://smart-lab.ru/blog/1389867.php",
           "pubDate": ""
         },
         {
-          "title": "Втб инвестиции - жулики",
+          "title": "Дождались кучи дивидендов, жесть от ЦБ обвалила рынки, ОФЗ дают супердоходность, рост инфляции и другие события рынков за неделю + инфографика",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389826.php",
+          "link": "https://smart-lab.ru/blog/1389850.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Крымский мост опять ударили гады...",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389851.php",
           "pubDate": ""
         },
         {
@@ -1028,33 +1046,9 @@
           "pubDate": ""
         },
         {
-          "title": "Топ‑10 стран по ВВП на душу населения в 2026 году: интерпретация данных и ограничения показателя",
+          "title": "Вот почему выросли цены",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389823.php",
-          "pubDate": ""
-        },
-        {
-          "title": "All animals are equal, but some are more equal than others (C) Балаган",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/offtop/1389821.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Про-техническое решение, автомобильная переправа",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389835.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Что происходит. Вообще 2. Оптимистическая версия.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389839.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Переход на ИИС-3",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389820.php",
+          "link": "https://smart-lab.ru/blog/1389899.php",
           "pubDate": ""
         },
         {
@@ -1064,7 +1058,7 @@
           "pubDate": ""
         }
       ],
-      "count": 75,
+      "count": 74,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

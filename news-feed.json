@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-20T13:20:54.658074+00:00",
+  "updatedAt": "2026-12-20T17:54:10.486355+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Рынок на воскресных торгах «вырулил» в плюс",
+          "description": "Индекс МосБиржи подрос на 0,01% - до 2176,56 пункта...<a href=\"https://www.finam.ru/publications/item/rynok-na-voskresnykh-torgakh-vyrulil-v-plyus-20261220-1931/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rynok-na-voskresnykh-torgakh-vyrulil-v-plyus-20261220-1931/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-20T16:31:51+00:00"
+        },
         {
           "title": "Рынок торгуется у нуля",
           "description": "Новостной фон геополитический фон остается негативным. Банк России в пятницу также не дал инвесторам позитивных сигналов...<a href=\"https://www.finam.ru/publications/item/rynok-torguetsya-u-nulya-20261220-1302/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -597,12 +603,6 @@
           "description": "Мишустин отметил успехи фармацевтической отрасли России...<a href=\"https://www.finam.ru/publications/item/rossiya-vyshla-na-polnoe-importozameshchenie-osnovnykh-lekarstvennykh-preparatov-20261216-0945/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/rossiya-vyshla-na-polnoe-importozameshchenie-osnovnykh-lekarstvennykh-preparatov-20261216-0945/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-16T06:35:24+00:00"
-        },
-        {
-          "title": "Выручка «Банка «Санкт-Петербург» по РСБУ за 11 месяцев снизилась на 8,4%",
-          "description": "Чистая прибыль упала на 19,7%...<a href=\"https://www.finam.ru/publications/item/vyruchka-banka-sankt-peterburg-po-rsbu-za-11-mesyatsev-snizilas-na-84-20261216-0933/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/vyruchka-banka-sankt-peterburg-po-rsbu-za-11-mesyatsev-snizilas-na-84-20261216-0933/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-16T06:29:01+00:00"
         }
       ],
       "count": 100,
@@ -926,12 +926,6 @@
           "pubDate": ""
         },
         {
-          "title": "Продать Сбер по 270 выгоднее, чем по 285",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389799.php",
-          "pubDate": ""
-        },
-        {
           "title": "Конец эпохи транспортных средств с ДВС?",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389854.php",
@@ -944,15 +938,21 @@
           "pubDate": ""
         },
         {
-          "title": "Подарок для инвестора или что я купил себе на Новый Год!",
+          "title": "Никак не ожидал, что эта книга меня настолько поразит!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389773.php",
+          "link": "https://smart-lab.ru/blog/reviews/1389894.php",
           "pubDate": ""
         },
         {
-          "title": "Залужный идёт в президенты Украины. Зелёную крысу давят. Беспредел финансовой мафии.",
+          "title": "Не слишком ли много пессимизма ?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389902.php",
+          "link": "https://smart-lab.ru/blog/1389929.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Сорос, дай денег!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389867.php",
           "pubDate": ""
         },
         {
@@ -962,27 +962,15 @@
           "pubDate": ""
         },
         {
+          "title": "Где мы ? Кто мы ?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389909.php",
+          "pubDate": ""
+        },
+        {
           "title": "Как сама жизнь подсказывает верный путь (пост 280, 12+)",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389849.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Где российские заводы находят резерв для роста. Исследую производительность труда.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389805.php",
-          "pubDate": ""
-        },
-        {
-          "title": "💰Есть пенсия!!!!✌️😝",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389795.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Вечерний рентген ленты Смартлаба: 4 слепых пятна, о которых молчат авторы.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389802.php",
           "pubDate": ""
         },
         {
@@ -992,15 +980,9 @@
           "pubDate": ""
         },
         {
-          "title": "Тимофей у меня спрашивает",
+          "title": "Вечерний рентген ленты Смартлаба: 4 слепых пятна, о которых молчат авторы.",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389774.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Никак не ожидал, что эта книга меня настолько поразит!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/reviews/1389894.php",
+          "link": "https://smart-lab.ru/blog/1389802.php",
           "pubDate": ""
         },
         {
@@ -1016,33 +998,27 @@
           "pubDate": ""
         },
         {
+          "title": "Проблема 2027",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389814.php",
+          "pubDate": ""
+        },
+        {
           "title": "Смартлаб! Граждане смартлабовцы! Вашу ж душу в три души!🤣",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389834.php",
           "pubDate": ""
         },
         {
-          "title": "Сорос, дай денег!",
+          "title": "\"Пенсионеры\" на Смартлабе!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389867.php",
+          "link": "https://smart-lab.ru/blog/1389937.php",
           "pubDate": ""
         },
         {
           "title": "Дождались кучи дивидендов, жесть от ЦБ обвалила рынки, ОФЗ дают супердоходность, рост инфляции и другие события рынков за неделю + инфографика",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389850.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Крымский мост опять ударили гады...",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389851.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Экономика России в рамках истории, рассуждения.... Статистика....",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389830.php",
           "pubDate": ""
         },
         {
@@ -1058,7 +1034,7 @@
           "pubDate": ""
         }
       ],
-      "count": 74,
+      "count": 70,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

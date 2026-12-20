@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T22:56:00.618810+00:00",
+  "updatedAt": "2026-12-20T01:44:44.323337+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -926,27 +926,21 @@
           "pubDate": ""
         },
         {
+          "title": "Продать Сбер по 270 выгоднее, чем по 285",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389799.php",
+          "pubDate": ""
+        },
+        {
           "title": "Подарок для инвестора или что я купил себе на Новый Год!",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389773.php",
           "pubDate": ""
         },
         {
-          "title": "Баффетт — легенда, которой он не смог бы стать в России",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389715.php",
-          "pubDate": ""
-        },
-        {
           "title": "Строить себе дом дешевле раза в 2 !",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389690.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как работал рынок недвижимости Москвы, когда не было нужды “спасать застройщиков”, т.е. до 20-го года?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389696.php",
           "pubDate": ""
         },
         {
@@ -962,21 +956,21 @@
           "pubDate": ""
         },
         {
-          "title": "Пресс конференция Набиуллиной: что считаю главным ВЫВОДЫ",
+          "title": "Как работал рынок недвижимости Москвы, когда не было нужды “спасать застройщиков”, т.е. до 20-го года?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389671.php",
+          "link": "https://smart-lab.ru/blog/1389696.php",
           "pubDate": ""
         },
         {
-          "title": "BTC/USD +5%: 2026 года стал рекордным по количеству хакерских атак на Биткоин кошельки",
+          "title": "Баффетт — легенда, которой он не смог бы стать в России",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389679.php",
+          "link": "https://smart-lab.ru/blog/1389715.php",
           "pubDate": ""
         },
         {
-          "title": "О том, как молодёжь разбогатеет на наследстве к 50 годам",
+          "title": "Аналитики ВТБ выбрали топ-10 акций на 2027 год. Что из этого подходит под пассивный доход, а что нет?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389654.php",
+          "link": "https://smart-lab.ru/blog/1389676.php",
           "pubDate": ""
         },
         {
@@ -1004,21 +998,15 @@
           "pubDate": ""
         },
         {
-          "title": "Продать Сбер по 270 выгоднее, чем по 285",
+          "title": "💰Есть пенсия!!!!✌️😝",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389799.php",
+          "link": "https://smart-lab.ru/blog/1389795.php",
           "pubDate": ""
         },
         {
-          "title": "итоги 2026 или итоги четверти века...",
+          "title": "🐔 Черкизово, что с дивидендами? Разбираем отчет за 9М 2026. История выплат и перспективы",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389655.php",
-          "pubDate": ""
-        },
-        {
-          "title": "All animals are equal, but some are more equal than others (C) Балаган",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/offtop/1389821.php",
+          "link": "https://smart-lab.ru/blog/1389667.php",
           "pubDate": ""
         },
         {
@@ -1028,13 +1016,31 @@
           "pubDate": ""
         },
         {
+          "title": "All animals are equal, but some are more equal than others (C) Балаган",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/offtop/1389821.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Переход на ИИС-3",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389820.php",
+          "pubDate": ""
+        },
+        {
+          "title": "«Такого не бывает» случается регулярно: у индекса Мосбиржи 14 дней за 5 сигм с 2013 года, у биткоина ходов больше 10 % в 7 раз больше, чем по формуле",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389825.php",
+          "pubDate": ""
+        },
+        {
           "title": "Торговые сигналы",
           "description": "",
           "link": "https://smart-lab.ru/blog/tradesignals/",
           "pubDate": ""
         }
       ],
-      "count": 70,
+      "count": 71,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

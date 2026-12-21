@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T21:12:25.409238+00:00",
+  "updatedAt": "2026-12-21T00:27:41.767031+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -920,21 +920,9 @@
           "pubDate": ""
         },
         {
-          "title": "Мой инвестиционный портфель (120 месяцев инвестирования)",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389822.php",
-          "pubDate": ""
-        },
-        {
           "title": "Никак не ожидал, что эта книга меня настолько поразит!",
           "description": "",
           "link": "https://smart-lab.ru/blog/reviews/1389894.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Конец эпохи транспортных средств с ДВС?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389854.php",
           "pubDate": ""
         },
         {
@@ -944,9 +932,9 @@
           "pubDate": ""
         },
         {
-          "title": "Сорос, дай денег!",
+          "title": "Конец эпохи транспортных средств с ДВС?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389867.php",
+          "link": "https://smart-lab.ru/blog/1389854.php",
           "pubDate": ""
         },
         {
@@ -962,9 +950,9 @@
           "pubDate": ""
         },
         {
-          "title": "Вопрос профессору",
+          "title": "Сорос, дай денег!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389832.php",
+          "link": "https://smart-lab.ru/blog/1389867.php",
           "pubDate": ""
         },
         {
@@ -974,9 +962,21 @@
           "pubDate": ""
         },
         {
+          "title": "Вопрос профессору",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389832.php",
+          "pubDate": ""
+        },
+        {
           "title": "Как сама жизнь подсказывает верный путь (пост 280, 12+)",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389849.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Тоталитарная секта «Свидетелей неизбежного роста» — религиоведческий и политэкономический разбор культа долевого владения",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389881.php",
           "pubDate": ""
         },
         {
@@ -998,13 +998,49 @@
           "pubDate": ""
         },
         {
+          "title": "🍾Кристалл треснул. Очередной дефолт на рынке облигаций",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389872.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Вот какая главная экономическая проблема в мире на данный момент....",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389979.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Россия не попала в топ-10 самых пьющих стран мира",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389982.php",
+          "pubDate": ""
+        },
+        {
+          "title": "10 лет инвестиций (размышления)",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389975.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Про наш рынок, про лонг и про баланс сил",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389976.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Для всех любителей порассуждать о стране-бензоколонке.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/offtop/1389980.php",
+          "pubDate": ""
+        },
+        {
           "title": "Торговые сигналы",
           "description": "",
           "link": "https://smart-lab.ru/blog/tradesignals/",
           "pubDate": ""
         }
       ],
-      "count": 65,
+      "count": 71,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

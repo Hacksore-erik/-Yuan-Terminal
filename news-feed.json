@@ -1,9 +1,21 @@
 {
-  "updatedAt": "2026-12-21T00:27:41.767031+00:00",
+  "updatedAt": "2026-12-21T06:08:40.915874+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "\"Газпром\" обсудит непрофильные активы - основные события 21 декабря",
+          "description": "ОГК-2 переизберет совет директоров, \"Диасофт\" и В2В-РТС закроют дивидендные реестры...<a href=\"https://www.finam.ru/publications/item/gazprom-obsudit-neprofilnye-aktivy-osnovnye-sobytiya-21-dekabrya-20261221-0900/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/gazprom-obsudit-neprofilnye-aktivy-osnovnye-sobytiya-21-dekabrya-20261221-0900/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-18T16:04:21+00:00"
+        },
+        {
+          "title": "Рынок открыл неделю в минусе, а аутсайдерах «Сегежа» и «Мечел» на фоне жесткости ЦБ",
+          "description": "Индекс МосБиржи утром теряет около 0,6%...<a href=\"https://www.finam.ru/publications/item/rynok-otkryl-nedelyu-v-minuse-a-autsayderakh-segezha-i-mechel-na-fone-zhestkosti-tsb-20261221-0816/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rynok-otkryl-nedelyu-v-minuse-a-autsayderakh-segezha-i-mechel-na-fone-zhestkosti-tsb-20261221-0816/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-21T05:16:00+00:00"
+        },
         {
           "title": "Рынок на воскресных торгах «вырулил» в плюс",
           "description": "Индекс МосБиржи подрос на 0,01% - до 2176,56 пункта...<a href=\"https://www.finam.ru/publications/item/rynok-na-voskresnykh-torgakh-vyrulil-v-plyus-20261220-1931/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -591,18 +603,6 @@
           "description": "Леонид Марков стал генеральным директором «Делимобиля»...<a href=\"https://www.finam.ru/publications/item/vinchentso-trani-vernulsya-na-post-predsedatelya-soveta-direktorov-delimobilya-20261216-1003/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/vinchentso-trani-vernulsya-na-post-predsedatelya-soveta-direktorov-delimobilya-20261216-1003/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-16T06:14:23+00:00"
-        },
-        {
-          "title": "«Авито» и «Дом.РФ» готовят пилот эскроу-сервиса для частного домостроения в Московской области",
-          "description": "Данная платформа сведет заказчика, застройщика, банк и технадзор в один контур...<a href=\"https://www.finam.ru/publications/item/avito-i-domrf-gotovyat-pilot-eskrou-servisa-dlya-chastnogo-domostroeniya-v-moskovskoy-oblasti-20261216-0958/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/avito-i-domrf-gotovyat-pilot-eskrou-servisa-dlya-chastnogo-domostroeniya-v-moskovskoy-oblasti-20261216-0958/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-16T06:58:44+00:00"
-        },
-        {
-          "title": "Россия вышла на полное импортозамещение основных лекарственных препаратов",
-          "description": "Мишустин отметил успехи фармацевтической отрасли России...<a href=\"https://www.finam.ru/publications/item/rossiya-vyshla-na-polnoe-importozameshchenie-osnovnykh-lekarstvennykh-preparatov-20261216-0945/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/rossiya-vyshla-na-polnoe-importozameshchenie-osnovnykh-lekarstvennykh-preparatov-20261216-0945/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-16T06:35:24+00:00"
         }
       ],
       "count": 100,
@@ -617,6 +617,102 @@
           "title": "🔥 по комментам",
           "description": "",
           "link": "https://smart-lab.ru/news/list/order_by_comment/desc/",
+          "pubDate": ""
+        },
+        {
+          "title": "Экономисты расценивают итоги заседания ЦБ как «ястребиное» сохранение ставки. Теперь возобновление цикла снижения эксперты ожидают не ранее весны или середины года — Ведомости",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390044.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Эксперты не ожидают существенного роста ставок по вкладам в ближайшие месяцы, несмотря на жесткий сигнал ЦБ о возможном повышении ключевой ставки — Известия",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390043.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Россия намерена расширить поставки СПГ в Азию в 2027 году на фоне мирового дефицита в 85 млн т и запрета на экспорт в ЕС — Известия",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390037.php",
+          "pubDate": ""
+        },
+        {
+          "title": "ЦБ предложил ужесточить правила кредитования под залог ипотечных квартир. Банки могут сократить доступные суммы займов и повысить требования к заемщикам — Известия",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390031.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Украина рискует остаться без нового кредита ЕС на €45 млрд из-за разногласий внутри блока. При этом союзники Киева рассматривают альтернативный механизм финансирования в обход несогласных государств",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390024.php",
+          "pubDate": ""
+        },
+        {
+          "title": "📉 Индекс деловой активности МСП в ноябре снизился с 53,4 до 48,9 пункта. Инвестиционная активность опустилась до минимума за шесть лет",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390023.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Темпы роста продуктовой розницы в России в 2026 году замедлятся до минимальных с 2021 года 7,2%, лидерами по динамике продаж станут дискаунтеры — прогноз Infoline",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390019.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Экспортные цены на российские удобрения в 2027 году могут снизиться на 8–14% при сохранении высокой рентабельности производителей и росте поставок — прогноз ЦЦИ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390017.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Цены на сталь в России в 2027 году могут вырасти не более чем на 5%. Потенциал восстановления рынка ограничен слабым спросом и сложностями с экспортом — Ъ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390014.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Макрон может усилить поддержку Украины в последние месяцы своих полномочий — Le Journal du Dimanche",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390011.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Рубль может ослабнуть до ₽85–90 за доллар в I кв 2027 года и до ₽93 к концу года на фоне изменения бюджетного правила и снижения цен на нефть — аналитики Альфа-Банка",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390010.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Экспорт российского дизтоплива в 2027 году может превысить 900 тыс. тонн в месяц, но останется существенно ниже докризисных объемов — Ъ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390008.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Банки в этом году вдвое увеличили количество крупных сделок по приобретению технологических компаний, став наиболее активными покупателями на рынке M&A — Ъ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390006.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Банки могут столкнуться с дополнительными расходами в размере ₽200 млн в год при оплате услуг ЖКХ цифровыми рублями — Ъ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390005.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Вэнс намерен баллотироваться на пост президента США и начал готовить почву для предвыборной кампании — Politico",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390003.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Марин Ле Пен пообещала продолжить поставки оружия Украине в случае победы на выборах, хотя ранее выступала против дальнейшей финансовой помощи",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390001.php",
           "pubDate": ""
         },
         {
@@ -824,102 +920,6 @@
           "pubDate": ""
         },
         {
-          "title": "Япония в ноябре нарастила импорт СПГ до 4,951 млн тонн (+5% г/г, +16% м/м) - максимум с августа. За 11м2026 импорт снизился на 6%, до 54,9 млн тонн, а поставки из РФ упали на 11% г/г, до 4,7 млн тонн",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389487.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Рубио перестал отвечать на звонки Зеленского после его высказываний в адрес Трампа, а негативную реакцию выразили и ключевые переговорщики США - Уиткофф и Кушнер — Politico",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389478.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина: Поздравляю Вас с Новым годом! Желаю добра и счастья!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389473.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина: Граждане РФ заинтересованы в крепком рубле. Чем стабильнее у нас рост цен - тем стабильнее курс рубля",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389472.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина: Продажи бумаг, принадлежащих недружественным нерезидентам, не оказывают никакого влияния на фондовый рынок",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389469.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина: Мы не против льготной ипотеки, но она должна быть адресной и не приводить к росту ставок для всех",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389462.php",
-          "pubDate": ""
-        },
-        {
-          "title": "РуссНефть ожидает снижения добычи нефти в 2026 году на 7%, до 5,7 млн тонн (в 2025 году - 6,15 млн тонн) — Старший вице-президент по добыче и геологии Александр Малышев",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389460.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Силуанов: Около 3 трлн рублей поступит в федеральный бюджет в 2026 году в результате обеления экономики и изменений налогового законодательства",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389458.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина: Совсем неуместно говорить о каком-то пике дефолтов. Да, уровень дефолтов подрос, но это скорее возврат к средним историческим уровням",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389457.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Главным словом 2026 года можно назвать слово «тревога» — гендиректор ВЦИОМ Валерий Федоров",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389451.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Экспортные ж/д перевозки минеральных удобрений в ноябре снизились на 3% г/г, до 3,7 млн тонн. За 11м2026 на экспорт отгружено 41,1 млн тонн (годом ранее - 39,2 млн тонн)",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389449.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина: ЦБ поддерживает выкуп акций у миноритариев при принудительном делистинге компаний",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389446.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина: Никакого чрезмерного охлаждения кредитования нет. Корпоративный кредит растет достаточно высокими темпами и идёт по верхней границе нашего прогнозного диапазона",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389444.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина: Любая возможность восстановления платежеспособности должника - это лучше, чем банкротство",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389440.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Заботкин: Возможно потребуется перекалибровка длинного цикла снижения ставки",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389438.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Набиуллина: В перспективе мы видим снижение ставки, но по мере того как добьемся снижения инфляции",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389436.php",
-          "pubDate": ""
-        },
-        {
           "title": "Никак не ожидал, что эта книга меня настолько поразит!",
           "description": "",
           "link": "https://smart-lab.ru/blog/reviews/1389894.php",
@@ -944,6 +944,12 @@
           "pubDate": ""
         },
         {
+          "title": "Мой портфель облигаций на 21 декабря 2026. Что изменилось за месяц? Покупки и планы на январь",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390016.php",
+          "pubDate": ""
+        },
+        {
           "title": "Не слишком ли много пессимизма ?",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389929.php",
@@ -956,15 +962,9 @@
           "pubDate": ""
         },
         {
-          "title": "Залужный идёт в президенты Украины. Зелёную крысу давят. Беспредел финансовой мафии.",
+          "title": "Маша хочет....",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389902.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Вопрос профессору",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389832.php",
+          "link": "https://smart-lab.ru/blog/1389971.php",
           "pubDate": ""
         },
         {
@@ -974,9 +974,9 @@
           "pubDate": ""
         },
         {
-          "title": "Тоталитарная секта «Свидетелей неизбежного роста» — религиоведческий и политэкономический разбор культа долевого владения",
+          "title": "Залужный идёт в президенты Украины. Зелёную крысу давят. Беспредел финансовой мафии.",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1389881.php",
+          "link": "https://smart-lab.ru/blog/1389902.php",
           "pubDate": ""
         },
         {
@@ -989,6 +989,12 @@
           "title": "Конец эпохи транспортных средств с ДВС? Комментарии",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389869.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Азия. Понедельник.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389994.php",
           "pubDate": ""
         },
         {
@@ -1016,21 +1022,45 @@
           "pubDate": ""
         },
         {
+          "title": "Провожаем дорогого брата Кирилла в монастырь Шаолиня",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389977.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Черепахи Ричарда Денниса: 23 новичка по объявлению и правило 20 дней. Можно ли научить трейдингу?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389986.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Государство уже предлагает почти 18% годовых. Берём?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1389990.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Итоги 2026 года без сказок брокерских стратегий. Кого тянули как сову на глобус, а кто реально выжил на Мосбирже.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390007.php",
+          "pubDate": ""
+        },
+        {
+          "title": "энто не обязательно знать каждому",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390009.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Средние доходности облигаций в зависимости от кредитного рейтинга. От B- до AA+",
+          "description": "",
+          "link": "https://smart-lab.ru/company/ivolga_capital/blog/1389993.php",
+          "pubDate": ""
+        },
+        {
           "title": "10 лет инвестиций (размышления)",
           "description": "",
           "link": "https://smart-lab.ru/blog/1389975.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Про наш рынок, про лонг и про баланс сил",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1389976.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Для всех любителей порассуждать о стране-бензоколонке.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/offtop/1389980.php",
           "pubDate": ""
         },
         {
@@ -1040,7 +1070,7 @@
           "pubDate": ""
         }
       ],
-      "count": 71,
+      "count": 76,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

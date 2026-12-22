@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T22:42:16.185486+00:00",
+  "updatedAt": "2026-12-22T03:33:36.301326+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -944,21 +944,9 @@
           "pubDate": ""
         },
         {
-          "title": "Прогнозы от брокеров оказались дешевле бумаги, на которой их публиковали",
+          "title": "Уже выше 18%! 10 самых-самых ОФЗ под пассивный доход",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390291.php",
-          "pubDate": ""
-        },
-        {
-          "title": "RENI отчиталась за 9 м. 2026 г. — инвестиционная часть в минусе, но прибыль вышла в плюс. Портфель растёт, а скоро гашение казначеек",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390421.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Главный инструмент на случай, если ЦБ в 2027 году начнёт повышать ставку",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390045.php",
+          "link": "https://smart-lab.ru/blog/1390454.php",
           "pubDate": ""
         },
         {
@@ -968,15 +956,27 @@
           "pubDate": ""
         },
         {
-          "title": "Черкизово покупает Останкино: удачная сделка или слишком дорогая покупка?",
+          "title": "RENI отчиталась за 9 м. 2026 г. — инвестиционная часть в минусе, но прибыль вышла в плюс. Портфель растёт, а скоро гашение казначеек",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390020.php",
+          "link": "https://smart-lab.ru/blog/1390421.php",
           "pubDate": ""
         },
         {
-          "title": "Немного о психологии в трейдинге и своих ошибках.",
+          "title": "Прогнозы от брокеров оказались дешевле бумаги, на которой их публиковали",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390080.php",
+          "link": "https://smart-lab.ru/blog/1390291.php",
+          "pubDate": ""
+        },
+        {
+          "title": "ОФЗ-ПД пробили 18% и обогнали весь первый эшелон до AA-",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390166.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Главный инструмент на случай, если ЦБ в 2027 году начнёт повышать ставку",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390045.php",
           "pubDate": ""
         },
         {
@@ -1034,9 +1034,27 @@
           "pubDate": ""
         },
         {
+          "title": "Нищеброды, обьединятесь!!!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390480.php",
+          "pubDate": ""
+        },
+        {
           "title": "Спустя почти 3 года купил сегодня акции на всю котлету",
           "description": "",
           "link": "https://smart-lab.ru/blog/1390473.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Новогодний мастермайнд: Озон, Мосбиржа, Промомед, Самараэнерго и B2B-РТС. Конспект с таймкодами и слайдами",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390472.php",
+          "pubDate": ""
+        },
+        {
+          "title": "ЦБ дал трейдерам дорожную карту?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390476.php",
           "pubDate": ""
         },
         {
@@ -1046,7 +1064,7 @@
           "pubDate": ""
         }
       ],
-      "count": 72,
+      "count": 75,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

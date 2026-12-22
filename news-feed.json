@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-22T17:53:00.143790+00:00",
+  "updatedAt": "2026-12-22T22:49:16.089379+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Швейцария расширила список антироссийских санкций вслед за ЕС",
+          "description": "В список были добавлены 16 физических лиц и 110 юридических...<a href=\"https://www.finam.ru/publications/item/shveytsariya-rasshirila-spisok-antirossiyskikh-sanktsiy-vsled-za-es-20261222-2229/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/shveytsariya-rasshirila-spisok-antirossiyskikh-sanktsiy-vsled-za-es-20261222-2229/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-22T19:29:53+00:00"
+        },
         {
           "title": "Сырьевой рынок поддержал российские индексы",
           "description": "Геополитика и нефть - два кита биржевого роста во вторник...<a href=\"https://www.finam.ru/publications/item/syrevoy-rynok-podderzhal-rossiyskie-indeksy-20261222-2043/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -597,12 +603,6 @@
           "description": "Минфин может изменить формулу выплат...<a href=\"https://www.finam.ru/publications/item/dempfernye-vyplaty-npz-v-rossii-vyrosli-v-23-raza-za-11-mesyatsev-podschital-reuters-20261218-1347/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/dempfernye-vyplaty-npz-v-rossii-vyrosli-v-23-raza-za-11-mesyatsev-podschital-reuters-20261218-1347/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-18T10:47:41+00:00"
-        },
-        {
-          "title": "Восстановление инвестиционной активности, как отмечает ЦБ, продолжается",
-          "description": "Во втором полугодии 2026 года российская экономика при этом растет умеренными темпами...<a href=\"https://www.finam.ru/publications/item/vosstanovlenie-investitsionnoy-aktivnosti-kak-otmechaet-tsb-prodolzhaetsya-20261218-1349/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/vosstanovlenie-investitsionnoy-aktivnosti-kak-otmechaet-tsb-prodolzhaetsya-20261218-1349/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-18T10:49:47+00:00"
         }
       ],
       "count": 100,
@@ -617,6 +617,42 @@
           "title": "🔥 по комментам",
           "description": "",
           "link": "https://smart-lab.ru/news/list/order_by_comment/desc/",
+          "pubDate": ""
+        },
+        {
+          "title": "Несмотря на налоговые поправки последних лет бизнес продолжает получать прибыль, а значит, инвестиционный ресурс в экономике сохраняется — Минфин",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391020.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Трамп обвинил Нетаньяху в попытках саботировать работу нового правительства Израиля",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391015.php",
+          "pubDate": ""
+        },
+        {
+          "title": "ФАС предложила ввести бессрочную надбавку 4% к грузовым тарифам РЖД с 1 марта 2027 г. — Ъ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391013.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Количество сформированных ЗПИФов в России в 2026 г. сократилось на 20%, до 445 — Ъ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391010.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Администрация Трампа рассчитывает, что российские удары по энергетике и городам зимой вынудят Украину пойти на уступки Москве — NYT",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391008.php",
+          "pubDate": ""
+        },
+        {
+          "title": "S&P понизило кредитный рейтинг Nvidia с AA до AA- и установило негативный прогноз",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391006.php",
           "pubDate": ""
         },
         {
@@ -884,51 +920,21 @@
           "pubDate": ""
         },
         {
-          "title": "Аналитики Альфа-Капитала допускают рост доллара до 100 руб. к концу 2027 года в негативном сценарии из-за стагфляции и низких цен на нефть",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390793.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Суд отказал межрегиональному управлению Росимущества по взысканию с Норникеля 3,56 млрд руб за пользование объектами Норильской железной дороги — Ъ",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390792.php",
-          "pubDate": ""
-        },
-        {
-          "title": "📈Акции Русгидро к середине дня прибавляют 3,2%, возможно, в связи с Днём Энергетика! Всех сопричастных - с праздником!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390788.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Типичная ипотечная \"вторичка\" - квартира в доме 1970-х годов, то есть возрастом около 50 лет — исследование Домклик",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390785.php",
-          "pubDate": ""
-        },
-        {
-          "title": "21 декабря инвесторы на СПБ Бирже заключили рекордные 945,9 тыс сделок с неоактивами (+45,1% к предыдущему рекорду) — площадка",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390780.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Замглавы Минстроя: Наша задача - не допустить банкротств тех девелоперов, которые совершили ошибки в своих оценках того, что происходит и будет происходить на горизонте трех-четырех лет",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390776.php",
-          "pubDate": ""
-        },
-        {
           "title": "УРОВНИ ПРОБОЯ.",
           "description": "",
           "link": "https://smart-lab.ru/blog/1390740.php",
           "pubDate": ""
         },
         {
-          "title": "Уже выше 18%! 10 самых-самых ОФЗ под пассивный доход",
+          "title": "Продаю на Авито и зарабатываю до 150 000 руб в месяц, но назвать это бизнесом язык не поворачивается",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390454.php",
+          "link": "https://smart-lab.ru/blog/1390958.php",
+          "pubDate": ""
+        },
+        {
+          "title": "⚡ Таблица долга рынка облигаций – 3 кв. 2026 г.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390982.php",
           "pubDate": ""
         },
         {
@@ -944,27 +950,15 @@
           "pubDate": ""
         },
         {
-          "title": "Свежая таблица корпоративных облигаций",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390518.php",
-          "pubDate": ""
-        },
-        {
           "title": "Все об ИИС-2026",
           "description": "",
           "link": "https://smart-lab.ru/blog/1390555.php",
           "pubDate": ""
         },
         {
-          "title": "Роснефть - а в чем инвестиционная идея?",
+          "title": "Измeнeниe пoвeдeния неуехавших poccиян",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390631.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как «аргентинская система» и эскроу разрушат экономику и фондовый рынок",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390506.php",
+          "link": "https://smart-lab.ru/blog/1390787.php",
           "pubDate": ""
         },
         {
@@ -974,15 +968,27 @@
           "pubDate": ""
         },
         {
-          "title": "Норникель - чего ждать инвесторам в 2027 году?",
+          "title": "Свежая таблица корпоративных облигаций",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390921.php",
+          "link": "https://smart-lab.ru/blog/1390518.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Как «аргентинская система» и эскроу разрушат экономику и фондовый рынок",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390506.php",
           "pubDate": ""
         },
         {
           "title": "Азия. Вторник.",
           "description": "",
           "link": "https://smart-lab.ru/blog/1390487.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Хуже уже не будет, но это не точно🔥 Акции и инвестиции",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390964.php",
           "pubDate": ""
         },
         {
@@ -998,21 +1004,15 @@
           "pubDate": ""
         },
         {
-          "title": "Хуже уже не будет, но это не точно🔥 Акции и инвестиции",
+          "title": "Ситуация на текущий момент",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390964.php",
+          "link": "https://smart-lab.ru/blog/1390565.php",
           "pubDate": ""
         },
         {
           "title": "Нищеброды, обьединятесь!!!",
           "description": "",
           "link": "https://smart-lab.ru/blog/1390480.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Ситуация на текущий момент",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390565.php",
           "pubDate": ""
         },
         {
@@ -1028,33 +1028,21 @@
           "pubDate": ""
         },
         {
-          "title": "Что нужно для роста рынка",
+          "title": "Закинул в ИИ портфель Александра Шадрина, и вот что вышло",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390470.php",
+          "link": "https://smart-lab.ru/blog/1391024.php",
           "pubDate": ""
         },
         {
-          "title": "🔞18+. ОФЗ теперь не для слабонервных",
+          "title": "Дно пройдено Реинвестировал дивиденды",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390556.php",
+          "link": "https://smart-lab.ru/blog/1391022.php",
           "pubDate": ""
         },
         {
-          "title": "В стране, где по мнению одного (не)авторитетного канадца кроме лопат и кирок ничего не производят, а по мнению другой авторитетной тетки печально что гвозди не делают ....",
+          "title": "Из-за Силы Байкала движение похоже",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390479.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Начало обвала XAU/USD: Процентная ставка и пробой вниз линии поддержки давят на золото",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390571.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Спустя почти 3 года купил сегодня акции на всю котлету",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390473.php",
+          "link": "https://smart-lab.ru/blog/1391026.php",
           "pubDate": ""
         },
         {
@@ -1064,7 +1052,7 @@
           "pubDate": ""
         }
       ],
-      "count": 75,
+      "count": 73,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

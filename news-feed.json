@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T22:49:16.089379+00:00",
+  "updatedAt": "2026-12-23T03:09:14.648348+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -926,15 +926,15 @@
           "pubDate": ""
         },
         {
-          "title": "Продаю на Авито и зарабатываю до 150 000 руб в месяц, но назвать это бизнесом язык не поворачивается",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390958.php",
-          "pubDate": ""
-        },
-        {
           "title": "⚡ Таблица долга рынка облигаций – 3 кв. 2026 г.",
           "description": "",
           "link": "https://smart-lab.ru/blog/1390982.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Продаю на Авито и зарабатываю до 150 000 руб в месяц, но назвать это бизнесом язык не поворачивается",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390958.php",
           "pubDate": ""
         },
         {
@@ -950,6 +950,12 @@
           "pubDate": ""
         },
         {
+          "title": "Почему в юане издержки сжирают много дневного хода, а вечером в миксе вас порвет на стопах",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390620.php",
+          "pubDate": ""
+        },
+        {
           "title": "Все об ИИС-2026",
           "description": "",
           "link": "https://smart-lab.ru/blog/1390555.php",
@@ -962,21 +968,15 @@
           "pubDate": ""
         },
         {
-          "title": "Почему в юане издержки сжирают много дневного хода, а вечером в миксе вас порвет на стопах",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390620.php",
-          "pubDate": ""
-        },
-        {
           "title": "Свежая таблица корпоративных облигаций",
           "description": "",
           "link": "https://smart-lab.ru/blog/1390518.php",
           "pubDate": ""
         },
         {
-          "title": "Как «аргентинская система» и эскроу разрушат экономику и фондовый рынок",
+          "title": "Ритейл: кому опасно давать в долг?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390506.php",
+          "link": "https://smart-lab.ru/blog/1390775.php",
           "pubDate": ""
         },
         {
@@ -998,21 +998,15 @@
           "pubDate": ""
         },
         {
+          "title": "Как «аргентинская система» и эскроу разрушат экономику и фондовый рынок",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390506.php",
+          "pubDate": ""
+        },
+        {
           "title": "Портфель на 21 декабря 2026 г. Самая длинная ночь...",
           "description": "",
           "link": "https://smart-lab.ru/blog/1390719.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Ситуация на текущий момент",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390565.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Нищеброды, обьединятесь!!!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390480.php",
           "pubDate": ""
         },
         {
@@ -1022,9 +1016,21 @@
           "pubDate": ""
         },
         {
+          "title": "Ситуация на текущий момент",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390565.php",
+          "pubDate": ""
+        },
+        {
           "title": "Минус 2,6 млн рублей на акциях. Итоги 2026 года",
           "description": "",
           "link": "https://smart-lab.ru/blog/1390698.php",
+          "pubDate": ""
+        },
+        {
+          "title": "🔞18+. ОФЗ теперь не для слабонервных",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1390556.php",
           "pubDate": ""
         },
         {
@@ -1034,9 +1040,15 @@
           "pubDate": ""
         },
         {
-          "title": "Дно пройдено Реинвестировал дивиденды",
+          "title": "Ох уж эти радиолюбители!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391022.php",
+          "link": "https://smart-lab.ru/blog/1391036.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Умер Клинт Иствуд",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391046.php",
           "pubDate": ""
         },
         {
@@ -1046,13 +1058,31 @@
           "pubDate": ""
         },
         {
+          "title": "«Три белых солдата» на золоте: я проверил 82 фигуры на H4 с 2015 года. Продолжение — одна свеча и +0,1 %",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391037.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Дно пройдено Реинвестировал дивиденды",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391022.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Германия ждет сигнала от России для начала переговоров по Украине",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391032.php",
+          "pubDate": ""
+        },
+        {
           "title": "Торговые сигналы",
           "description": "",
           "link": "https://smart-lab.ru/blog/tradesignals/",
           "pubDate": ""
         }
       ],
-      "count": 73,
+      "count": 78,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

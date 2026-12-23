@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T17:19:37.922193+00:00",
+  "updatedAt": "2026-12-23T22:03:59.467502+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -606,9 +606,9 @@
         }
       ],
       "count": 100,
-      "endpoint": "https://www.finam.ru/analysis/conews/rsspoint/",
-      "stale": false,
-      "error": ""
+      "stale": true,
+      "error": "https://www.finam.ru/analysis/conews/rsspoint/ → <urlopen error timed out>",
+      "endpoint": "https://www.finam.ru/analysis/conews/rsspoint/"
     },
     "smartlab": {
       "ok": true,
@@ -617,6 +617,54 @@
           "title": "🔥 по комментам",
           "description": "",
           "link": "https://smart-lab.ru/news/list/order_by_comment/desc/",
+          "pubDate": ""
+        },
+        {
+          "title": "Перемирие между Россией и Украиной вступило в силу на католическое Рождество и продлится до 26 декабря",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391579.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Трамп попросил Россию воздержаться от эскалации на Украине перед рождественским перемирием — Axios",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391575.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Украина предложила США продлить прекращение огня после 8 января — Зеленский",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391563.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Трамп заявил, что не планирует наносить удар по Ирану в ближайшее время, но не исключил такую возможность — N12",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391557.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Путин проводит встречу с крупным бизнесом — ТАСС",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391556.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Администрация Трампа обсуждает планы возможной военной операции на Кубе в начале 2027 г. — The Intercept",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391551.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Рост цен на бензин в России замедлился до 0,4% за неделю на фоне восстановления работы НПЗ — Bloomberg",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391545.php",
+          "pubDate": ""
+        },
+        {
+          "title": "ВТБ трудится не покладая рук, чтобы Россия была великой морской державой — Костин",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391542.php",
           "pubDate": ""
         },
         {
@@ -872,51 +920,9 @@
           "pubDate": ""
         },
         {
-          "title": "Песков: Сегодня вечером Путин проведет встречу с представителями крупного бизнеса, выступят Потанин, Ким и Гурьев",
+          "title": "💰 Сальдирование убытков – Новые правила экономии на налогах",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391345.php",
-          "pubDate": ""
-        },
-        {
-          "title": "ТГК-2 заказала оценку рыночной стоимости Костромской ТЭЦ-1, Костромской ТЭЦ-2, районной котельной №2 и Костромских тепловых сетей для возможной сделки по отчуждению имущества",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391344.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Текущие темпы роста цен вернутся к 4% в 1п 2027г, годовая инфляция - к концу 2027г — глава департамента ЦБ Андрей Ганган",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391343.php",
-          "pubDate": ""
-        },
-        {
-          "title": "В фокусе внимания ЦБ в ближайшие месяцы будут устойчивая инфляция, инфляционные ожидания, масштаб выбытия мощностей — директор департамента ДКП Андрей Ганган",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391339.php",
-          "pubDate": ""
-        },
-        {
-          "title": "ЦБ РФ в декабре, помимо ужесточения сигнала, обсуждал сохранение его в нейтральной формулировке — глава департамента Андрей Ганган",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391337.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Песков: Рождественское перемирие состоится, если Украина будет придерживаться его условий",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391333.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Песков: В любом случае России нужно будет договариваться с Европой, а Европе - с Россией. Будет это напрямую или с посредничеством - неважно",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391332.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Депутаты Андрей Макаров, Ирина Яровая и Петр Толстой заняли первые три строчки в рейтинге полезности депутатов Госдумы",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391328.php",
+          "link": "https://smart-lab.ru/blog/1391521.php",
           "pubDate": ""
         },
         {
@@ -926,21 +932,9 @@
           "pubDate": ""
         },
         {
-          "title": "💵 Доходности длинных ОФЗ подросли до 18% годовых. Собираем «вторую зарплату» от Минфина",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1390997.php",
-          "pubDate": ""
-        },
-        {
           "title": "Топ десять кидков в 2026 году",
           "description": "",
           "link": "https://smart-lab.ru/blog/1391125.php",
-          "pubDate": ""
-        },
-        {
-          "title": "💰 Сальдирование убытков – Новые правила экономии на налогах",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391521.php",
           "pubDate": ""
         },
         {
@@ -956,15 +950,15 @@
           "pubDate": ""
         },
         {
-          "title": "Instaforex списала $25927.49 прибыли, за стократное увеличение депозита за 5 дней.",
+          "title": "Ситуация вокруг окончания СВО - единственный движущий фактор индекса IMOEX в этом году",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391002.php",
+          "link": "https://smart-lab.ru/blog/1391234.php",
           "pubDate": ""
         },
         {
-          "title": "ДВМП: про дивиденды можно забыть до 2030 года?!",
+          "title": "Экономика войны: почему военные расходы не разгоняют ВВП, а обогащают картели через инфляцию и госдолг",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391137.php",
+          "link": "https://smart-lab.ru/blog/1391570.php",
           "pubDate": ""
         },
         {
@@ -974,9 +968,15 @@
           "pubDate": ""
         },
         {
-          "title": "Ситуация вокруг окончания СВО - единственный движущий фактор индекса IMOEX в этом году",
+          "title": "2,5 миллиона рублей пассивного дохода",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391234.php",
+          "link": "https://smart-lab.ru/blog/1391049.php",
+          "pubDate": ""
+        },
+        {
+          "title": "ДВМП: про дивиденды можно забыть до 2030 года?!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391137.php",
           "pubDate": ""
         },
         {
@@ -992,15 +992,15 @@
           "pubDate": ""
         },
         {
-          "title": "ДОМ.РФ: треть стоимости акции дивидендами за полтора года?",
-          "description": "",
-          "link": "https://smart-lab.ru/company/mozgovik/blog/1391027.php",
-          "pubDate": ""
-        },
-        {
           "title": "Магнит изобрёл машину времени, и его акции вернулись в 2009 год",
           "description": "",
           "link": "https://smart-lab.ru/blog/1391422.php",
+          "pubDate": ""
+        },
+        {
+          "title": "ДОМ.РФ: треть стоимости акции дивидендами за полтора года?",
+          "description": "",
+          "link": "https://smart-lab.ru/company/mozgovik/blog/1391027.php",
           "pubDate": ""
         },
         {
@@ -1010,51 +1010,21 @@
           "pubDate": ""
         },
         {
-          "title": "Это локальный отскок",
+          "title": "Технари! Что скажите? Зеркальный уровень в паре \"рубль доллар\" устоял или всё таки прогнулся под изменчивый мир?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1390996.php",
+          "link": "https://smart-lab.ru/blog/1391581.php",
           "pubDate": ""
         },
         {
-          "title": "Кто на смартлабе дает вменяемые прогнозы как я?",
+          "title": "Банковский вклад под 15% (без плясок с бубном и преферанса с куртизанками)",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391003.php",
+          "link": "https://smart-lab.ru/blog/1391580.php",
           "pubDate": ""
         },
         {
-          "title": "Россия богаче Германии",
+          "title": "Перемирие между Россией и Украиной вступило в силу на католическое Рождество и продлится до 26 декабря",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391099.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Настоящие дармоеды",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391193.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как там моя пенсия в 23 года?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391286.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как инфоцыгане обманывают хомяков.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391269.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Я инвестировал 5 000 рублей в месяц и вот что получилось через 5 лет",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391107.php",
-          "pubDate": ""
-        },
-        {
-          "title": "2 285 сделок бота за 51 день: +$16 150. Убираю три лучших дня, остаётся $100",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391120.php",
+          "link": "https://smart-lab.ru/blog/news/1391579.php",
           "pubDate": ""
         },
         {
@@ -1064,7 +1034,7 @@
           "pubDate": ""
         }
       ],
-      "count": 75,
+      "count": 70,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

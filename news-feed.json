@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-24T16:45:07.102038+00:00",
+  "updatedAt": "2026-12-24T21:39:25.230900+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Уровень 2200 по IMOEX остался недосягаемым",
+          "description": "Торги сегодня проходили вяло, обороты упали до летнего минимума...<a href=\"https://www.finam.ru/publications/item/uroven-2200-po-imoex-ostalsya-nedosyagaemym-20261224-2100/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/uroven-2200-po-imoex-ostalsya-nedosyagaemym-20261224-2100/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-24T17:18:57+00:00"
+        },
         {
           "title": "Набсовет ВТБ одобрил новую стратегию развития банка на 2027-2029 годы",
           "description": "Презентация новой стратегии запланирована на первый квартал 2027 год...<a href=\"https://www.finam.ru/publications/item/nabsovet-vtb-odobril-novuyu-strategiyu-razvitiya-banka-na-2027-2029-gody-20261224-1939/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -597,12 +603,6 @@
           "description": "В этом году прогнозируется объем около 100 млрд рублей...<a href=\"https://www.finam.ru/publications/item/investitsii-severstali-v-2027-godu-budut-nizhe-urovnya-tekushchego-goda-20261221-2057/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/investitsii-severstali-v-2027-godu-budut-nizhe-urovnya-tekushchego-goda-20261221-2057/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-21T17:57:01+00:00"
-        },
-        {
-          "title": "Конец года без ралли",
-          "description": "Индекс МосБиржи у минимумов...<a href=\"https://www.finam.ru/publications/item/konets-goda-bez-ralli-20261221-2034/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/konets-goda-bez-ralli-20261221-2034/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-21T17:34:43+00:00"
         }
       ],
       "count": 100,
@@ -617,6 +617,60 @@
           "title": "🔥 по комментам",
           "description": "",
           "link": "https://smart-lab.ru/news/list/order_by_comment/desc/",
+          "pubDate": ""
+        },
+        {
+          "title": "Илон Маск обвинил Украину в нарушении договоренностей по Starlink",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392094.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Прибыль восьми крупнейших западных нефтекомпаний может вырасти более чем вдвое, до $218 млрд в 2026 г. — The Guardian",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392084.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Посол Ирана: Тегеран намерен прорвать морскую блокаду США в ближайшие дни или недели",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392083.php",
+          "pubDate": ""
+        },
+        {
+          "title": "НРД подал в Арбитражный суд заявление о включении в третью очередь реестра требований кредиторов Евротранса",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392080.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Сбер: в 2026 г. доля облигаций в портфелях клиентов составила 47 %, фондов — 26 %. Доля акций за год снизилась с 36 % до 27 % — РБК",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392076.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Путин связал усиление критики Трампа со стороны Зеленского с победой демократов на выборах в Конгресс США",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392065.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Китай ограничивает экспорт микродвигателей для украинских дронов — FT",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392060.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Китай стал одним из основных направлений экспорта российских алмазов после 2022 года — Rapaport",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392058.php",
+          "pubDate": ""
+        },
+        {
+          "title": "США рассматривают различные варианты действий в отношении Кубы — Пентагон",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392057.php",
           "pubDate": ""
         },
         {
@@ -866,87 +920,9 @@
           "pubDate": ""
         },
         {
-          "title": "Национальная товарная биржа (НТБ) с 24 декабря полностью переводит допуск к торгам и клирингу на спот-рынке сахара в электронный формат — Площадка",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391879.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Татнефть может начать поэтапный ввод завода глубокой переработки зерна в Татарстане с 2029 года — Министр сельского хозяйства и продовольствия республики Марат Зяббаров",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391869.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Российская экономика может потерять почти 10 рублей на каждый рубль выплат российским правообладателям в 2027–2031 годах из-за обязательных платежей за контент для обучения ИИ - АБД",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391868.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Чистая прибыль Совкомбанка по РСБУ за 11 мес 2026 г. выросла в 3,3 раза г/г до ₽102,58 млрд, прибыль ВТБ увеличилась на 25% г/г до ₽429,47 млрд",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391866.php",
-          "pubDate": ""
-        },
-        {
-          "title": "В ООО «О’КЕЙ» сменился гендиректор: Андрей Кришнёв покидает пост 29 декабря, его должность сроком на пять лет занимает Евгений Джумаев (с 30 декабря) — Раскрытие",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391851.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Шохин: Бизнес на встрече с Путиным обсуждал ключевую ставку, но ответ Центрального банка понятен - низкая инфляция для вас будет лучше",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391850.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Динамика устойчивых ценовых индикаторов по месячной корзине в декабре–январе станет для ЦБ ключевым ориентиром при определении базового или проинфляционного сценария перед заседанием — РенКап",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391842.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Середина зимы еще не наступила, а запасы газа в европейских ПХГ уже опустились ниже 55% — Газпром",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391837.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Банковский сектор РФ в ноябре: корпоративное кредитование продолжило расти высокими темпами (+1,5% м/м, +12,9% г/г), розничное - ускорилось, чистая прибыль ₽369 млрд (+18,3% м/м) — Обзор ЦБ РФ",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391836.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Бесплатный аналог TradingView - MOEX, криптобиржи, Nasdaq",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391576.php",
-          "pubDate": ""
-        },
-        {
-          "title": "💰 Сальдирование убытков – Новые правила экономии на налогах",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391521.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Экономика войны: почему военные расходы не разгоняют ВВП, а обогащают картели через инфляцию и госдолг",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391570.php",
-          "pubDate": ""
-        },
-        {
           "title": "Печатаю на 44 млн в год, но всё, на чём заработал, пришлось продать",
           "description": "",
           "link": "https://smart-lab.ru/blog/1391686.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Объём ФНБ в ноябре 2026 г. снизился из-за падения фондового рынка и сокращения стоимости золота, не помогло даже ослабление рубля",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391522.php",
           "pubDate": ""
         },
         {
@@ -956,9 +932,27 @@
           "pubDate": ""
         },
         {
+          "title": "📈 ТОП-10 флоатеров для неквалов",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392064.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Нефтегазовые доходы в ноябре 2026 г. — второй месяц подряд в плюсе из-за цен на сырьё, но в декабре параметры изменятся. Демпферные выплаты впечатляют!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392056.php",
+          "pubDate": ""
+        },
+        {
           "title": "⚡️ НАЛОГИ — 2027. Что изменится для физических лиц?",
           "description": "",
           "link": "https://smart-lab.ru/blog/1391786.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Что они прогнозировали на 2026 год? Чей прогноз самый провальный?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392006.php",
           "pubDate": ""
         },
         {
@@ -968,15 +962,21 @@
           "pubDate": ""
         },
         {
-          "title": "Когда КЛВЗ Кристалл продавали за 110 млн - обошлись без нас. А как оценили в 8 млрд - сразу позвали на IPO",
+          "title": "10 облигаций с доходностью до 19% и погашением до 31 декабря 2027 г.",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391526.php",
+          "link": "https://smart-lab.ru/blog/1392043.php",
           "pubDate": ""
         },
         {
-          "title": "Праздничная мясорубка на Мосбирже 2027",
+          "title": "Рубль под давлением: где я прячу валютную часть портфеля",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391760.php",
+          "link": "https://smart-lab.ru/blog/1391942.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Глобальный инвестор: Узбекистан. Начало (#3). Часть 1",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391947.php",
           "pubDate": ""
         },
         {
@@ -986,27 +986,21 @@
           "pubDate": ""
         },
         {
+          "title": "Праздничная мясорубка на Мосбирже 2027",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1391760.php",
+          "pubDate": ""
+        },
+        {
           "title": "Ситуация на текущий момент",
           "description": "",
           "link": "https://smart-lab.ru/blog/1391629.php",
           "pubDate": ""
         },
         {
-          "title": "Гaзoвaя плитa для Гaзпpoмa",
+          "title": "Скучный день, депрессивный год🔥 Акции и инвестиции",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391533.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Невероятные приключения итальянца в России",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391916.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Технари! Что скажите? Зеркальный уровень в паре \"рубль доллар\" устоял или всё таки прогнулся под изменчивый мир?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391581.php",
+          "link": "https://smart-lab.ru/blog/1392032.php",
           "pubDate": ""
         },
         {
@@ -1016,39 +1010,33 @@
           "pubDate": ""
         },
         {
-          "title": "Феномен удержания аудитории ритейл-ресерча Мозговика при отрицательной альфе",
+          "title": "Показываю, что купил под пассивный доход в декабре. Пополнение портфеля 100 000, за год 1,2 млн. Вторая часть",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391817.php",
+          "link": "https://smart-lab.ru/blog/1391601.php",
           "pubDate": ""
         },
         {
-          "title": "Банковский вклад под 15% (без плясок с бубном и преферанса с куртизанками)",
+          "title": "Информационный ШУМ и случайные колебания рынка VS Прагматичная инвестиционная стратегия. Weekly #126",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391580.php",
+          "link": "https://smart-lab.ru/company/mozgovik/blog/1392024.php",
           "pubDate": ""
         },
         {
-          "title": "Весной муж звал меня в облигации под 30%, а я оставила деньги на вкладе. Подвели итоги года",
+          "title": "Самое время потихоньку подводить итоги и настраиваться на праздники.",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391742.php",
+          "link": "https://smart-lab.ru/blog/1391712.php",
           "pubDate": ""
         },
         {
-          "title": "Мартынову нравится физформа П. Дурова и Г. Грефа. Да как же он еще не протестил физформу А. Миллера???",
+          "title": "Немного Питера",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391986.php",
+          "link": "https://smart-lab.ru/blog/1392069.php",
           "pubDate": ""
         },
         {
-          "title": "Доллар 138 рублей. О чем говорят 35 лет?",
+          "title": "Агроспикер Виталий Шамаев: рентабельность выращивания зерновых культур отрицательная...",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1391835.php",
-          "pubDate": ""
-        },
-        {
-          "title": "🔥10 самых перспективных акций РФ на 1-е полугодие 2027 по мнению брокеров",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1391701.php",
+          "link": "https://smart-lab.ru/blog/1392099.php",
           "pubDate": ""
         },
         {
@@ -1058,7 +1046,7 @@
           "pubDate": ""
         }
       ],
-      "count": 74,
+      "count": 72,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

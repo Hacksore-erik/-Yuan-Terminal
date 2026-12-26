@@ -1,9 +1,21 @@
 {
-  "updatedAt": "2026-12-26T14:44:58.637225+00:00",
+  "updatedAt": "2026-12-26T19:08:27.065202+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Вечером инвесторы решили прикупить акции \"Аэрофлота\"",
+          "description": "Суббота на российском рынке закрылась в плюсе...<a href=\"https://www.finam.ru/publications/item/vecherom-investory-reshili-prikupit-aktsii-aeroflota-20261226-1934/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/vecherom-investory-reshili-prikupit-aktsii-aeroflota-20261226-1934/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-26T16:29:03+00:00"
+        },
+        {
+          "title": "«Газпром» сообщил о новом рекорде",
+          "description": "Компания обновила абсолютный исторический рекорд суточных поставок российского газа в Армению...<a href=\"https://www.finam.ru/publications/item/gazprom-soobshchil-o-novom-rekorde-20261226-1759/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/gazprom-soobshchil-o-novom-rekorde-20261226-1759/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-26T14:57:00+00:00"
+        },
         {
           "title": "Какие квартиры покупали в ипотеку в России в 2026 году",
           "description": "По данным «Домклик», на новостройки пришлось 52% сделок, на готовое жилье - 48%...<a href=\"https://www.finam.ru/publications/item/kakie-kvartiry-pokupali-v-ipoteku-v-rossii-v-2026-godu-20261226-1230/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -591,18 +603,6 @@
           "description": "Приняты решения о предоставлении Мьянме и Никарагуа статуса государств – наблюдателей при ЕАЭС...<a href=\"https://www.finam.ru/publications/item/strany-eaes-reshili-nachat-peregovory-o-zone-svobodnoy-torgovli-s-pakistanom-20261222-2024/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/strany-eaes-reshili-nachat-peregovory-o-zone-svobodnoy-torgovli-s-pakistanom-20261222-2024/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-22T17:24:46+00:00"
-        },
-        {
-          "title": "ЦБ обновил правила проведения общих собраний акционеров",
-          "description": "Они с нового года упростят дистанционные собрания и расширят права миноритариев...<a href=\"https://www.finam.ru/publications/item/tsb-obnovil-pravila-provedeniya-obshchikh-sobraniy-aktsionerov-20261222-1943/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/tsb-obnovil-pravila-provedeniya-obshchikh-sobraniy-aktsionerov-20261222-1943/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-22T16:43:17+00:00"
-        },
-        {
-          "title": "«РусГидро», «Россети» и «ДОМ.РФ» возглавили попытку роста на рынке",
-          "description": "Индекс МосБиржи вечером прибавляет около 1%...<a href=\"https://www.finam.ru/publications/item/rusgidro-rosseti-i-domrf-vozglavili-popytku-rosta-na-rynke-20261222-1936/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/rusgidro-rosseti-i-domrf-vozglavili-popytku-rosta-na-rynke-20261222-1936/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-22T16:36:27+00:00"
         }
       ],
       "count": 100,
@@ -617,6 +617,24 @@
           "title": "🔥 по комментам",
           "description": "",
           "link": "https://smart-lab.ru/news/list/order_by_comment/desc/",
+          "pubDate": ""
+        },
+        {
+          "title": "Рябков: Возобновление авиасообщения между РФ и США стало бы серьезным шагом и четкой демонстрацией налаживающегося взаимодействия и возрождения доверия на межгосударственном уровне",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392745.php",
+          "pubDate": ""
+        },
+        {
+          "title": "24 декабря Газпром обновил абсолютный исторический рекорд суточных поставок российского газа в Армению — компания",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392743.php",
+          "pubDate": ""
+        },
+        {
+          "title": "При Правительстве создан Координационный совет по развитию фондового рынка во главе с Силуановым — постановление",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392742.php",
           "pubDate": ""
         },
         {
@@ -902,63 +920,9 @@
           "pubDate": ""
         },
         {
-          "title": "Путин: Мы с основными вызовами и проблемами справились",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392426.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Матвиенко: У нас самая прозрачная и демократичная избирательная система в мире",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392423.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Русал в 2000-е отказался от французской технологии электролиза Aluminium Pechiney, чтобы не попасть в технологическое рабство, и построил первый завод на собственной технологии РА-300 — Виктор Манн",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392422.php",
-          "pubDate": ""
-        },
-        {
           "title": "Точка перелома в долговом анализе- когда не нужно гадать",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392624.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Лучше фондов денежного рынка и защита от жесткого ЦБ. Это полный разбор ОФЗ-ПК 29021 с плавающим купоном под квартальных пассивный доход",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392683.php",
-          "pubDate": ""
-        },
-        {
-          "title": "❗ Новые блокировки счетов и налоговые претензии (декабрь 2026 г.)",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392600.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как мой режим дня подвергается сезонности - выявил устойчивые закономерности и нашел им объяснение",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392628.php",
-          "pubDate": ""
-        },
-        {
-          "title": "🚀 ТОП-10 облигаций с плавающим купоном и рейтингом AA. Выплаты до 17% годовых",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392614.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Дивидендный календарь на январь нового 2027 года. Смотрим, какие дивиденды, сколько, от кого и когда ждать",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392673.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Прочитал все 10 дел ЦБ об инсайде и манипуляциях за 2026 год. В пяти человек торговал против своих же",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392609.php",
           "pubDate": ""
         },
         {
@@ -968,21 +932,51 @@
           "pubDate": ""
         },
         {
+          "title": "Как так?🤔🙄 и такое можно?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392713.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Грааль не в графиках. Как удвоить профит",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392706.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Лучше фондов денежного рынка и защита от жесткого ЦБ. Это полный разбор ОФЗ-ПК 29021 с плавающим купоном под квартальных пассивный доход",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392683.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Как мой режим дня подвергается сезонности - выявил устойчивые закономерности и нашел им объяснение",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392628.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Квартира опоздала на полгода? Заплатят только за первые сто дней",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392693.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Почему Путин не сможет запустить новый инвестцикл",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392712.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Дивидендный календарь на январь нового 2027 года. Смотрим, какие дивиденды, сколько, от кого и когда ждать",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392673.php",
+          "pubDate": ""
+        },
+        {
           "title": "Самые частые вопросы о пенсионных накоплениях и ПДС. Отвечаю на всё-всё-всё",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392670.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Инфляция к середине декабря — темпы ускоряются, мы выше обновлённой траектории уровня среднесрочного прогноза ЦБ по годовой инфляции",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392596.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Сказ о том как Шадрин бежал в Узбекистан",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392587.php",
           "pubDate": ""
         },
         {
@@ -992,15 +986,9 @@
           "pubDate": ""
         },
         {
-          "title": "Прогнозы прогнозистов",
+          "title": "Денежный поток...",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392526.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как так?🤔🙄 и такое можно?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392713.php",
+          "link": "https://smart-lab.ru/blog/1392664.php",
           "pubDate": ""
         },
         {
@@ -1010,21 +998,27 @@
           "pubDate": ""
         },
         {
-          "title": "📉Итоги дня в ВДО 🔥Переломный момент?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392615.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Денежный поток...",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392664.php",
-          "pubDate": ""
-        },
-        {
           "title": "Портфель недвижимости на 1,5 млн рублей. Состав, последние покупки под пассивный доход, планы и новости на 26 декабря",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392640.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Рыночная цена - это лохотрон",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392730.php",
+          "pubDate": ""
+        },
+        {
+          "title": "🛢 Иран теряет контроль над ситуацией на рынке нефти!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392729.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Проверяем прогнозы брокеров: как повели себя 32 акции из их рекомендаций в 2026 году",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392687.php",
           "pubDate": ""
         },
         {
@@ -1046,27 +1040,21 @@
           "pubDate": ""
         },
         {
+          "title": "Я переобулся... продолжение.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392753.php",
+          "pubDate": ""
+        },
+        {
           "title": "Оценка завершения конфликта на Украине",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392648.php",
           "pubDate": ""
         },
         {
-          "title": "Рыночная цена - это лохотрон",
+          "title": "Я «усыновила» пиксель NASA. Что здесь интересно с точки зрения бизнеса",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392730.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Гиперинфляция или плановая экономика? Прогноз Вьюгина на 2027 год.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392677.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Адептам одной стрелочки посвящается",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392689.php",
+          "link": "https://smart-lab.ru/blog/1392758.php",
           "pubDate": ""
         },
         {
@@ -1076,7 +1064,7 @@
           "pubDate": ""
         }
       ],
-      "count": 77,
+      "count": 75,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-26T01:29:42.832063+00:00",
+  "updatedAt": "2026-12-26T07:46:15.746398+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Средняя пенсия неработающих россиян достигла почти 26 тысяч рублей",
+          "description": "Самую высокую пенсию неработающие граждане в ноябре получали на Чукотке...<a href=\"https://www.finam.ru/publications/item/srednyaya-pensiya-nerabotayushchikh-rossiyan-dostigla-pochti-26-tysyach-rubley-20261226-0914/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/srednyaya-pensiya-nerabotayushchikh-rossiyan-dostigla-pochti-26-tysyach-rubley-20261226-0914/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-26T05:34:11+00:00"
+        },
         {
           "title": "Акционеры «Роснефти» утвердили дивиденды за 9 месяцев в размере 9,44 рубля на акцию",
           "description": "Дата закрытия дивидендного реестра – 12 января 2027 года...<a href=\"https://www.finam.ru/publications/item/aktsionery-rosnefti-utverdili-dividendy-za-9-mesyatsev-v-razmere-944-rublya-na-aktsiyu-20261225-2221/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -597,12 +603,6 @@
           "description": "Объем сохранен на уровне 2026 года...<a href=\"https://www.finam.ru/publications/item/limit-finansirovaniya-investprogrammy-gazproma-na-2027-god-sostavit-11-trln-rubley-20261222-1905/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/limit-finansirovaniya-investprogrammy-gazproma-na-2027-god-sostavit-11-trln-rubley-20261222-1905/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-22T16:05:42+00:00"
-        },
-        {
-          "title": "Продавцы Ozon получили 13,7 млрд рублей выплат по страховке от «Ингосстраха»",
-          "description": "Это общая сумма выплат продавцам за ущерб на восьми объектах...<a href=\"https://www.finam.ru/publications/item/prodavtsy-ozon-poluchili-137-mlrd-rubley-vyplat-po-strakhovke-ot-ingosstrakha-20261222-1844/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/prodavtsy-ozon-poluchili-137-mlrd-rubley-vyplat-po-strakhovke-ot-ingosstrakha-20261222-1844/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-22T15:37:30+00:00"
         }
       ],
       "count": 100,
@@ -938,21 +938,21 @@
           "pubDate": ""
         },
         {
+          "title": "Точка перелома в долговом анализе- когда не нужно гадать",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392624.php",
+          "pubDate": ""
+        },
+        {
           "title": "Мосбиржа - комиссии вместо процентов",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392303.php",
           "pubDate": ""
         },
         {
-          "title": "Высокая ставка и дорогая ипотека: что будет с рынком жилья в 2027 году",
+          "title": "❗ Новые блокировки счетов и налоговые претензии (декабрь 2026 г.)",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392163.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Инфляция к середине декабря — темпы ускоряются, мы выше обновлённой траектории уровня среднесрочного прогноза ЦБ по годовой инфляции",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392596.php",
+          "link": "https://smart-lab.ru/blog/1392600.php",
           "pubDate": ""
         },
         {
@@ -968,21 +968,15 @@
           "pubDate": ""
         },
         {
-          "title": "Годы ухода за родителями — это стаж. Но в 2028-м их уже не запишут",
+          "title": "Инфляция к середине декабря — темпы ускоряются, мы выше обновлённой траектории уровня среднесрочного прогноза ЦБ по годовой инфляции",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392314.php",
+          "link": "https://smart-lab.ru/blog/1392596.php",
           "pubDate": ""
         },
         {
-          "title": "ВОЛАТИЛЬНОСТЬ - полезное из КВИКА",
+          "title": "Прочитал все 10 дел ЦБ об инсайде и манипуляциях за 2026 год. В пяти человек торговал против своих же",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392291.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Азия. Пятница.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392115.php",
+          "link": "https://smart-lab.ru/blog/1392609.php",
           "pubDate": ""
         },
         {
@@ -998,15 +992,15 @@
           "pubDate": ""
         },
         {
-          "title": "Лучший портфель акций под пассивный доход на 25 декабря. 3,097 млн рублей. Новые покупки",
+          "title": "⁉️ Длинные ОФЗ: историческая возможность или ловушка?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392130.php",
+          "link": "https://smart-lab.ru/blog/1392414.php",
           "pubDate": ""
         },
         {
-          "title": "Какую сумму считать сбережениями, а какую не считать? И сколько нужно, чтобы жить на пассивный доход?",
+          "title": "Прогнозы прогнозистов",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392204.php",
+          "link": "https://smart-lab.ru/blog/1392526.php",
           "pubDate": ""
         },
         {
@@ -1016,13 +1010,67 @@
           "pubDate": ""
         },
         {
+          "title": "мамба завтра вверх? алкотрейдеров нафиг",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392637.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Сколько наличных держать дома на случай сбоя карт",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392660.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Конец грузинского социализма. Газ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392661.php",
+          "pubDate": ""
+        },
+        {
+          "title": "ВТБ привлёк 374,9 млрд ₽ по 87 ₽ за акцию, на вечерних торгах цена достигла 54,42 ₽",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392636.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Оценка завершения конфликта на Украине",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392648.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Один и тот же трейдер проходит проп-челлендж в 28% или в 62% случаев. Разница в одной привычке",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392666.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Легальная крипта по 282-ФЗ: что частный инвестор получает от посредника из реестра ЦБ и чем за это платит",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392634.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Январский эффект: малые компании обгоняют крупных в январе? Я проверил 100 январей: до 1982 года — 49 раз из 55, за последние 11 — только 4",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392647.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Обновление кредитных рейтингов в ВДО и розничных облигациях",
+          "description": "",
+          "link": "https://smart-lab.ru/company/ivolga_capital/blog/1392651.php",
+          "pubDate": ""
+        },
+        {
           "title": "Торговые сигналы",
           "description": "",
           "link": "https://smart-lab.ru/blog/tradesignals/",
           "pubDate": ""
         }
       ],
-      "count": 68,
+      "count": 76,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

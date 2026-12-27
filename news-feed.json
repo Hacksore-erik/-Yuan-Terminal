@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2026-12-27T16:29:00.670348+00:00",
+  "updatedAt": "2026-12-27T20:57:01.871666+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "В отсутствие негатива рынок слегка подрос",
+          "description": "Рынок входит в предпраздничное настроение...<a href=\"https://www.finam.ru/publications/item/v-otsutstvie-negativa-rynok-slegka-podros-20261227-2047/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/v-otsutstvie-negativa-rynok-slegka-podros-20261227-2047/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-27T17:47:17+00:00"
+        },
         {
           "title": "Воскресные торги стартовали с умеренным позитивом",
           "description": "В 10.25 мск Индекс МосБиржи подрастает на 0,11% - до 2207,46 п....<a href=\"https://www.finam.ru/publications/item/voskresnye-torgi-startovali-s-umerennym-pozitivom-20261227-1027/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -597,12 +603,6 @@
           "description": "По данным газеты «Ведомости», ТМК нужны рассрочка уплаты налогов и реструктуризация долгов...<a href=\"https://www.finam.ru/publications/item/aktsii-tmk-padayut-na-6-posle-soobshcheniy-ob-obrashchenii-za-gospodderzhkoy-v-minfin-20261223-0810/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/aktsii-tmk-padayut-na-6-posle-soobshcheniy-ob-obrashchenii-za-gospodderzhkoy-v-minfin-20261223-0810/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-23T05:03:03+00:00"
-        },
-        {
-          "title": "Швейцария расширила список антироссийских санкций вслед за ЕС",
-          "description": "В список были добавлены 16 физических лиц и 110 юридических...<a href=\"https://www.finam.ru/publications/item/shveytsariya-rasshirila-spisok-antirossiyskikh-sanktsiy-vsled-za-es-20261222-2229/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/shveytsariya-rasshirila-spisok-antirossiyskikh-sanktsiy-vsled-za-es-20261222-2229/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-22T19:29:53+00:00"
         }
       ],
       "count": 100,
@@ -920,6 +920,12 @@
           "pubDate": ""
         },
         {
+          "title": "Вы не получите в ОФЗ столько, сколько видите",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392864.php",
+          "pubDate": ""
+        },
+        {
           "title": "Много ли человеку капитала нужно?🤔 Важное перед Новым годом!",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392822.php",
@@ -932,45 +938,9 @@
           "pubDate": ""
         },
         {
-          "title": "Вы не получите в ОФЗ столько, сколько видите",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392864.php",
-          "pubDate": ""
-        },
-        {
-          "title": "🥶Замерзающая Европа, или сможет ли Газпром заработать на росте цен?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392840.php",
-          "pubDate": ""
-        },
-        {
           "title": "Инвесторы словили панику в ОФЗ, средняя ставка по банковским по вкладам повысилась, а аукционы РЕПО продолжают поддерживать банковскую систему",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392891.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как я использовал ИИ и при чём тут Сбербанк и Т-Банк",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392781.php",
-          "pubDate": ""
-        },
-        {
-          "title": "F.I.R.E. и депозит несовместимы",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392786.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Таблица умножения ВВП, редакция 2026 года",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392832.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Обновление Quant-Terminal (замена Trading-View) -- теперь терминал с AI напарником !",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392780.php",
           "pubDate": ""
         },
         {
@@ -980,9 +950,15 @@
           "pubDate": ""
         },
         {
-          "title": "📉 Купил АЛРОСЫ на 100 тысяч, а осталось 33 тысячи. Топ-10 неудачников индекса Мосбиржи",
+          "title": "🥶Замерзающая Европа, или сможет ли Газпром заработать на росте цен?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392768.php",
+          "link": "https://smart-lab.ru/blog/1392840.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Таблица умножения ВВП, редакция 2026 года",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392832.php",
           "pubDate": ""
         },
         {
@@ -992,9 +968,27 @@
           "pubDate": ""
         },
         {
-          "title": "Кадр дня — НАСА по случаю Рождества опубликовало снимок скопления молодых звезд",
+          "title": "Лимон или ананас?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392756.php",
+          "link": "https://smart-lab.ru/blog/1392919.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Пpeдлoжeниe квapтиp в Mocквe yлeтeлo в...",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392934.php",
+          "pubDate": ""
+        },
+        {
+          "title": "OsEngine дальше будут развивать не люди. Итоги 2026. Часть 1",
+          "description": "",
+          "link": "https://smart-lab.ru/company/os_engine/blog/1392831.php",
+          "pubDate": ""
+        },
+        {
+          "title": "+1352% без пополнений. Итоги спекулятивного портфеля за 4,5 года",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392884.php",
           "pubDate": ""
         },
         {
@@ -1004,9 +998,9 @@
           "pubDate": ""
         },
         {
-          "title": "OsEngine дальше будут развивать не люди. Итоги 2026. Часть 1",
+          "title": "Что стало бы со 100 000 ₽ в акциях ВТБ за 18 лет с реинвестированием дивидендов?",
           "description": "",
-          "link": "https://smart-lab.ru/company/os_engine/blog/1392831.php",
+          "link": "https://smart-lab.ru/blog/1392924.php",
           "pubDate": ""
         },
         {
@@ -1022,9 +1016,9 @@
           "pubDate": ""
         },
         {
-          "title": "Новый пост...",
+          "title": "В Сербии на первое жильё после рождения ребёнка дают до 1,75 млн рублей на наши деньги",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392856.php",
+          "link": "https://smart-lab.ru/blog/1392913.php",
           "pubDate": ""
         },
         {
@@ -1040,7 +1034,7 @@
           "pubDate": ""
         }
       ],
-      "count": 71,
+      "count": 70,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:48:02.845698+00:00",
+  "updatedAt": "2026-12-27T02:19:23.214102+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -944,15 +944,15 @@
           "pubDate": ""
         },
         {
-          "title": "Самые частые вопросы о пенсионных накоплениях и ПДС. Отвечаю на всё-всё-всё",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392670.php",
-          "pubDate": ""
-        },
-        {
           "title": "Дивидендный календарь на январь нового 2027 года. Смотрим, какие дивиденды, сколько, от кого и когда ждать",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392673.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Самые частые вопросы о пенсионных накоплениях и ПДС. Отвечаю на всё-всё-всё",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392670.php",
           "pubDate": ""
         },
         {
@@ -992,27 +992,15 @@
           "pubDate": ""
         },
         {
-          "title": "🛢 Иран теряет контроль над ситуацией на рынке нефти!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392729.php",
-          "pubDate": ""
-        },
-        {
           "title": "Рыночная цена - это лохотрон",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392730.php",
           "pubDate": ""
         },
         {
-          "title": "📉 Купил АЛРОСЫ на 100 тысяч, а осталось 33 тысячи. Топ-10 неудачников индекса Мосбиржи",
+          "title": "🛢 Иран теряет контроль над ситуацией на рынке нефти!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392768.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Банковский сектор 11 мес. 2026 г. - на пути к рекордной прибыли и потенциально проблемному 2027 году",
-          "description": "",
-          "link": "https://smart-lab.ru/company/mozgovik/blog/1392740.php",
+          "link": "https://smart-lab.ru/blog/1392729.php",
           "pubDate": ""
         },
         {
@@ -1022,9 +1010,15 @@
           "pubDate": ""
         },
         {
-          "title": "Crypto / BTCUSD / Target Price",
+          "title": "Банковский сектор 11 мес. 2026 г. - на пути к рекордной прибыли и потенциально проблемному 2027 году",
           "description": "",
-          "link": "https://smart-lab.ru/blog/tradesignals/1392794.php",
+          "link": "https://smart-lab.ru/company/mozgovik/blog/1392740.php",
+          "pubDate": ""
+        },
+        {
+          "title": "📉 Купил АЛРОСЫ на 100 тысяч, а осталось 33 тысячи. Топ-10 неудачников индекса Мосбиржи",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392768.php",
           "pubDate": ""
         },
         {
@@ -1034,13 +1028,37 @@
           "pubDate": ""
         },
         {
+          "title": "Crypto / BTCUSD / Target Price",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/tradesignals/1392794.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Ракетные технологии в Tех Анализе Российского MOEX",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392796.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Госбабло- вечный двигатель рынка ...",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392795.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Офисы пустеют: кто заплатит за рекордную стройку и стоит ли покупать коммерческую недвижимость сейчас",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392797.php",
+          "pubDate": ""
+        },
+        {
           "title": "Торговые сигналы",
           "description": "",
           "link": "https://smart-lab.ru/blog/tradesignals/",
           "pubDate": ""
         }
       ],
-      "count": 71,
+      "count": 74,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

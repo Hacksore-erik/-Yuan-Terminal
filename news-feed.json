@@ -1,9 +1,21 @@
 {
-  "updatedAt": "2026-12-27T02:19:23.214102+00:00",
+  "updatedAt": "2026-12-27T09:15:37.539536+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Воскресные торги стартовали с умеренным позитивом",
+          "description": "В 10.25 мск Индекс МосБиржи подрастает на 0,11% - до 2207,46 п....<a href=\"https://www.finam.ru/publications/item/voskresnye-torgi-startovali-s-umerennym-pozitivom-20261227-1027/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/voskresnye-torgi-startovali-s-umerennym-pozitivom-20261227-1027/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-27T07:27:34+00:00"
+        },
+        {
+          "title": "Названы самые высокооплачиваемые рабочие профессии в России",
+          "description": "По итогам января-ноября 2026 года первое место в рейтинге заняли сварщики со средним зарплатным предложением 221 822 рубля в месяц...<a href=\"https://www.finam.ru/publications/item/nazvany-samye-vysokooplachivaemye-rabochie-professii-v-rossii-20261227-1000/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/nazvany-samye-vysokooplachivaemye-rabochie-professii-v-rossii-20261227-1000/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-27T06:38:17+00:00"
+        },
         {
           "title": "Вечером инвесторы решили прикупить акции \"Аэрофлота\"",
           "description": "Суббота на российском рынке закрылась в плюсе...<a href=\"https://www.finam.ru/publications/item/vecherom-investory-reshili-prikupit-aktsii-aeroflota-20261226-1934/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -591,18 +603,6 @@
           "description": "В список были добавлены 16 физических лиц и 110 юридических...<a href=\"https://www.finam.ru/publications/item/shveytsariya-rasshirila-spisok-antirossiyskikh-sanktsiy-vsled-za-es-20261222-2229/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/shveytsariya-rasshirila-spisok-antirossiyskikh-sanktsiy-vsled-za-es-20261222-2229/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-22T19:29:53+00:00"
-        },
-        {
-          "title": "Сырьевой рынок поддержал российские индексы",
-          "description": "Геополитика и нефть - два кита биржевого роста во вторник...<a href=\"https://www.finam.ru/publications/item/syrevoy-rynok-podderzhal-rossiyskie-indeksy-20261222-2043/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/syrevoy-rynok-podderzhal-rossiyskie-indeksy-20261222-2043/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-22T17:32:20+00:00"
-        },
-        {
-          "title": "Страны ЕАЭС решили начать переговоры о зоне свободной торговли с Пакистаном",
-          "description": "Приняты решения о предоставлении Мьянме и Никарагуа статуса государств – наблюдателей при ЕАЭС...<a href=\"https://www.finam.ru/publications/item/strany-eaes-reshili-nachat-peregovory-o-zone-svobodnoy-torgovli-s-pakistanom-20261222-2024/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/strany-eaes-reshili-nachat-peregovory-o-zone-svobodnoy-torgovli-s-pakistanom-20261222-2024/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-22T17:24:46+00:00"
         }
       ],
       "count": 100,
@@ -938,21 +938,15 @@
           "pubDate": ""
         },
         {
-          "title": "Лучше фондов денежного рынка и защита от жесткого ЦБ. Это полный разбор ОФЗ-ПК 29021 с плавающим купоном под квартальных пассивный доход",
+          "title": "Квартира опоздала на полгода? Заплатят только за первые сто дней",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392683.php",
+          "link": "https://smart-lab.ru/blog/1392693.php",
           "pubDate": ""
         },
         {
-          "title": "Дивидендный календарь на январь нового 2027 года. Смотрим, какие дивиденды, сколько, от кого и когда ждать",
+          "title": "Офисы пустеют: кто заплатит за рекордную стройку и стоит ли покупать коммерческую недвижимость сейчас",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392673.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Самые частые вопросы о пенсионных накоплениях и ПДС. Отвечаю на всё-всё-всё",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392670.php",
+          "link": "https://smart-lab.ru/blog/1392797.php",
           "pubDate": ""
         },
         {
@@ -962,15 +956,15 @@
           "pubDate": ""
         },
         {
-          "title": "Квартира опоздала на полгода? Заплатят только за первые сто дней",
+          "title": "Обновление Quant-Terminal (замена Trading-View) -- теперь терминал с AI напарником !",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392693.php",
+          "link": "https://smart-lab.ru/blog/1392780.php",
           "pubDate": ""
         },
         {
-          "title": "Проверяем прогнозы брокеров: как повели себя 32 акции из их рекомендаций в 2026 году",
+          "title": "🎅Кому – новогодняя суета… А кто-то продолжает наводить суету на рынке ВДО",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392687.php",
+          "link": "https://smart-lab.ru/blog/1392752.php",
           "pubDate": ""
         },
         {
@@ -980,15 +974,27 @@
           "pubDate": ""
         },
         {
+          "title": "F.I.R.E. и депозит несовместимы",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392786.php",
+          "pubDate": ""
+        },
+        {
           "title": "Вот такая вот",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392702.php",
           "pubDate": ""
         },
         {
-          "title": "Денежный поток...",
+          "title": "📉 Купил АЛРОСЫ на 100 тысяч, а осталось 33 тысячи. Топ-10 неудачников индекса Мосбиржи",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392664.php",
+          "link": "https://smart-lab.ru/blog/1392768.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Банковский сектор 11 мес. 2026 г. - на пути к рекордной прибыли и потенциально проблемному 2027 году",
+          "description": "",
+          "link": "https://smart-lab.ru/company/mozgovik/blog/1392740.php",
           "pubDate": ""
         },
         {
@@ -1004,27 +1010,15 @@
           "pubDate": ""
         },
         {
-          "title": "Портфель недвижимости на 1,5 млн рублей. Состав, последние покупки под пассивный доход, планы и новости на 26 декабря",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392640.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Банковский сектор 11 мес. 2026 г. - на пути к рекордной прибыли и потенциально проблемному 2027 году",
-          "description": "",
-          "link": "https://smart-lab.ru/company/mozgovik/blog/1392740.php",
-          "pubDate": ""
-        },
-        {
-          "title": "📉 Купил АЛРОСЫ на 100 тысяч, а осталось 33 тысячи. Топ-10 неудачников индекса Мосбиржи",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392768.php",
-          "pubDate": ""
-        },
-        {
           "title": "Каким по вашему мнению будет 2027 год?",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392792.php",
+          "pubDate": ""
+        },
+        {
+          "title": "2026 год переместил нас в другую реальность",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392806.php",
           "pubDate": ""
         },
         {
@@ -1034,21 +1028,33 @@
           "pubDate": ""
         },
         {
+          "title": "Госбабло - вечный двигатель рынка...",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392795.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Мир готовится к новой реальности, когда сила будет главным доводом",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1392811.php",
+          "pubDate": ""
+        },
+        {
           "title": "Ракетные технологии в Tех Анализе Российского MOEX",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392796.php",
           "pubDate": ""
         },
         {
-          "title": "Госбабло- вечный двигатель рынка ...",
+          "title": "Итоги 2026. Инвестиция в автомобиль.",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392795.php",
+          "link": "https://smart-lab.ru/blog/1392808.php",
           "pubDate": ""
         },
         {
-          "title": "Офисы пустеют: кто заплатит за рекордную стройку и стоит ли покупать коммерческую недвижимость сейчас",
+          "title": "Мой прогноз нефти на 2026г",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392797.php",
+          "link": "https://smart-lab.ru/blog/1392805.php",
           "pubDate": ""
         },
         {
@@ -1058,7 +1064,7 @@
           "pubDate": ""
         }
       ],
-      "count": 74,
+      "count": 75,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

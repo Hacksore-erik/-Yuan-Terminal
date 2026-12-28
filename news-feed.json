@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T20:57:01.871666+00:00",
+  "updatedAt": "2026-12-28T00:51:04.006308+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -926,6 +926,12 @@
           "pubDate": ""
         },
         {
+          "title": "Очень грамотная статья о состоянии российской экономики из-за дорогих кредитов",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/copypaste/1392861.php",
+          "pubDate": ""
+        },
+        {
           "title": "Много ли человеку капитала нужно?🤔 Важное перед Новым годом!",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392822.php",
@@ -944,9 +950,9 @@
           "pubDate": ""
         },
         {
-          "title": "Очень грамотная статья о состоянии российской экономики из-за дорогих кредитов",
+          "title": "Таблица умножения ВВП, редакция 2026 года",
           "description": "",
-          "link": "https://smart-lab.ru/blog/copypaste/1392861.php",
+          "link": "https://smart-lab.ru/blog/1392832.php",
           "pubDate": ""
         },
         {
@@ -956,21 +962,9 @@
           "pubDate": ""
         },
         {
-          "title": "Таблица умножения ВВП, редакция 2026 года",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392832.php",
-          "pubDate": ""
-        },
-        {
           "title": "Шорсы. Тимофей говорит, что нищеброды ненавидят богатых и их деньги.",
           "description": "",
           "link": "https://smart-lab.ru/blog/1392890.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Лимон или ананас?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392919.php",
           "pubDate": ""
         },
         {
@@ -980,21 +974,9 @@
           "pubDate": ""
         },
         {
-          "title": "OsEngine дальше будут развивать не люди. Итоги 2026. Часть 1",
+          "title": "Лимон или ананас?",
           "description": "",
-          "link": "https://smart-lab.ru/company/os_engine/blog/1392831.php",
-          "pubDate": ""
-        },
-        {
-          "title": "+1352% без пополнений. Итоги спекулятивного портфеля за 4,5 года",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392884.php",
-          "pubDate": ""
-        },
-        {
-          "title": "🚀 Ралли Санта-Клауса стартовало! Рубль укрепился, инфляция жестит, доходность ОФЗ рухнула. Воскресный инвестдайджест",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392803.php",
+          "link": "https://smart-lab.ru/blog/1392919.php",
           "pubDate": ""
         },
         {
@@ -1004,27 +986,21 @@
           "pubDate": ""
         },
         {
-          "title": "Каким по вашему мнению будет 2027 год?",
+          "title": "+1352% без пополнений. Итоги спекулятивного портфеля за 4,5 года",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392792.php",
+          "link": "https://smart-lab.ru/blog/1392884.php",
           "pubDate": ""
         },
         {
-          "title": "B PФ oбнapyжeн гopoд миллиoнepoв",
+          "title": "OsEngine дальше будут развивать не люди. Итоги 2026. Часть 1",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392847.php",
+          "link": "https://smart-lab.ru/company/os_engine/blog/1392831.php",
           "pubDate": ""
         },
         {
-          "title": "В Сербии на первое жильё после рождения ребёнка дают до 1,75 млн рублей на наши деньги",
+          "title": "Реальная инфляция на продукты достигла 20,6% за год",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1392913.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Был снова в Глобусе (пост 285, 12+)",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1392888.php",
+          "link": "https://smart-lab.ru/blog/1392938.php",
           "pubDate": ""
         },
         {
@@ -1034,7 +1010,7 @@
           "pubDate": ""
         }
       ],
-      "count": 70,
+      "count": 66,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

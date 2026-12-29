@@ -1,9 +1,21 @@
 {
-  "updatedAt": "2026-12-29T17:33:56.305828+00:00",
+  "updatedAt": "2026-12-29T22:51:25.325180+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Инвесткомпания Д8 вышла из капитала «Циана»",
+          "description": "Ранее D8 владела 5,84% голосующих акций «Циана»...<a href=\"https://www.finam.ru/publications/item/investkompaniya-d8-vyshla-iz-kapitala-tsiana-20261229-2146/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/investkompaniya-d8-vyshla-iz-kapitala-tsiana-20261229-2146/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-29T18:41:45+00:00"
+        },
+        {
+          "title": "МосБиржа вернула утраченные позиции",
+          "description": "Рынок выдохнул. Перемирие и Минфин вытащили его в плюс...<a href=\"https://www.finam.ru/publications/item/mosbirzha-vernula-utrachennye-pozitsii-20261229-2103/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/mosbirzha-vernula-utrachennye-pozitsii-20261229-2103/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-29T18:03:05+00:00"
+        },
         {
           "title": "«Самолет» заключил соглашение о санации с банками на 441,5 млрд рублей",
           "description": "Срок действия соглашения составляет 4 года с момента вступления в силу решения суда...<a href=\"https://www.finam.ru/publications/item/samolet-zaklyuchil-soglashenie-o-sanatsii-s-bankami-na-4415-mlrd-rubley-20261229-2013/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -591,18 +603,6 @@
           "description": "Прогноз по рейтингу «стабильный»...<a href=\"https://www.finam.ru/publications/item/ekspert-ra-podtverdil-kreditnyy-reyting-khedkhanter-na-urovne-ruaa-20261225-1306/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/ekspert-ra-podtverdil-kreditnyy-reyting-khedkhanter-na-urovne-ruaa-20261225-1306/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-25T10:06:40+00:00"
-        },
-        {
-          "title": "Совет директоров «Башинформсвязи» рекомендовал дивиденды по «префам» за 9 месяцев в 0,412 рубля на акцию",
-          "description": "В качестве даты закрытия реестра для получения дивидендов было предложено установить 13 января 2027 года...<a href=\"https://www.finam.ru/publications/item/sovet-direktorov-bashinformsvyazi-rekomendoval-dividendy-po-prefam-za-9-mesyatsev-v-0412-rublya-na-aktsiyu-20261225-1247/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/sovet-direktorov-bashinformsvyazi-rekomendoval-dividendy-po-prefam-za-9-mesyatsev-v-0412-rublya-na-aktsiyu-20261225-1247/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-25T09:33:56+00:00"
-        },
-        {
-          "title": "\"Автоваз\" в январе 2027 года повысит цены на LADA в среднем на 1%",
-          "description": "При этом компания снизит цены на LADA Largus и LADA Aura...<a href=\"https://www.finam.ru/publications/item/avtovaz-v-yanvare-2027-goda-povysit-tseny-na-lada-v-srednem-na-1-20261225-1222/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/avtovaz-v-yanvare-2027-goda-povysit-tseny-na-lada-v-srednem-na-1-20261225-1222/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-25T09:17:57+00:00"
         }
       ],
       "count": 100,
@@ -617,6 +617,36 @@
           "title": "🔥 по комментам",
           "description": "",
           "link": "https://smart-lab.ru/news/list/order_by_comment/desc/",
+          "pubDate": ""
+        },
+        {
+          "title": "Глава МИД Украины Сибига заявил, что удар США по Кубе отвлекает внимание от Украины",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394029.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Минфин не допустит роста расходов сверх плана при исполнении бюджета в 2027 г. — Силуанов",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394027.php",
+          "pubDate": ""
+        },
+        {
+          "title": "📉 Китайский фондовый рынок может завершить 2026 г. падением более чем на 20 % — худший результат с 2008 г., без учёта пандемии — FT",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394013.php",
+          "pubDate": ""
+        },
+        {
+          "title": "SpaceX запросила разрешение на запуск лунной спутниковой сети из 605 аппаратов Lunarlink — Bloomberg",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394005.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Сенаторы-демократы США потребовали от Трампа отказаться от дальнейших военных действий против Кубы",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394002.php",
           "pubDate": ""
         },
         {
@@ -890,45 +920,9 @@
           "pubDate": ""
         },
         {
-          "title": "Экспорт нефти и нефтепродуктов из стран Персидского залива на неделе 19-25 декабря снизился до 17,5 млн б/с - это 83% от доконфликтного уровня (неделей ранее было 18,8 млн б/с) — Эйлер",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393829.php",
-          "pubDate": ""
-        },
-        {
-          "title": "ДжетЛенд выполнил требование Банка России о смене гендиректора",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393828.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Axios обозначил 5 ключевых вопросов, которые встанут перед рынками в 2027 году",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393824.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Матвиенко: Надо верить в себя, верить в свою страну, верить в свое будущее, верить в нашу победу, она обязательно будет",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393814.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Трамп, похоже, настроен более агрессивно в отношении Кубы и стремится к смене режима, в отличие от Рубио, который призывает к терпению и утверждает, что режим падет под тяжестью санкций — AXIOS",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393810.php",
-          "pubDate": ""
-        },
-        {
           "title": "Все о ПДС-2026",
           "description": "",
           "link": "https://smart-lab.ru/blog/1393519.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Все ошиблись. Что аналитики обещают на 2027 год и чему из этого верить",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393449.php",
           "pubDate": ""
         },
         {
@@ -938,21 +932,15 @@
           "pubDate": ""
         },
         {
-          "title": "О том, насколько огромен разрыв в доходах между странами мира и какое место в этом рейтинге занимают Россия",
+          "title": "Меня засосала опасная трясина",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1393489.php",
+          "link": "https://smart-lab.ru/blog/1393822.php",
           "pubDate": ""
         },
         {
-          "title": "ОФЗ 26254 — самая лучшая длинная ОФЗ-ПД под пассивный доход! Новый выпуск у меня в портфеле",
+          "title": "Реальные \"Миллиарды\" - как Стив Коэн обыграл прокуратуру",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1393441.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Черкизово - цена экспансии",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393590.php",
+          "link": "https://smart-lab.ru/blog/1393933.php",
           "pubDate": ""
         },
         {
@@ -962,9 +950,15 @@
           "pubDate": ""
         },
         {
-          "title": "Путин подписал закон о переводе пенсионных накоплений в ПДС",
+          "title": "Черкизово - цена экспансии",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1393483.php",
+          "link": "https://smart-lab.ru/blog/1393590.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Глобальный инвестор: Узбекистан. Начало (#3). Часть 4",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1393634.php",
           "pubDate": ""
         },
         {
@@ -974,15 +968,27 @@
           "pubDate": ""
         },
         {
+          "title": "🔥 Главный итог года - Россия теряет рынок нефти! Увы😔",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1393798.php",
+          "pubDate": ""
+        },
+        {
+          "title": "💰 До 27% дивидендами в 2027 году. Десять акций под пассивный доход: подборка от Сбера",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1393699.php",
+          "pubDate": ""
+        },
+        {
           "title": "Азия. Вторник.",
           "description": "",
           "link": "https://smart-lab.ru/blog/1393505.php",
           "pubDate": ""
         },
         {
-          "title": "Меня засосала опасная трясина",
+          "title": "ВТБ - полная шлачина! Итоги 2026 года: самый худший год за всё время",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1393822.php",
+          "link": "https://smart-lab.ru/blog/1393958.php",
           "pubDate": ""
         },
         {
@@ -1004,57 +1010,39 @@
           "pubDate": ""
         },
         {
-          "title": "Все овощи одинаково бесполезны",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393838.php",
-          "pubDate": ""
-        },
-        {
-          "title": "ВТБ - полная шлачина! Итоги 2026 года: самый худший год за всё время",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393958.php",
-          "pubDate": ""
-        },
-        {
           "title": "Новогоднее ралли с отрицательным ростом🔥 Акции и инвестиции",
           "description": "",
           "link": "https://smart-lab.ru/blog/1393946.php",
           "pubDate": ""
         },
         {
-          "title": "Общество взрослеет, или Как выпендриваются сорокалетние дядьки.",
+          "title": "Все овощи одинаково бесполезны",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1393559.php",
+          "link": "https://smart-lab.ru/blog/1393838.php",
           "pubDate": ""
         },
         {
-          "title": "Опа-опа в минусе Европа: Разбор причин предстоящего обвала EUR/USD",
+          "title": "Барыга-спекулянт - это профессия. Инвестор - тот кто не хочет работать",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1393781.php",
+          "link": "https://smart-lab.ru/blog/1394003.php",
           "pubDate": ""
         },
         {
-          "title": "Балаган! Ты НЕ ПРАВ!",
+          "title": "Сколько ОФЗ можно купить, если продать весь Сбербанк? Считаем пассивный доход",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1393531.php",
+          "link": "https://smart-lab.ru/blog/1393512.php",
           "pubDate": ""
         },
         {
-          "title": "🏛 Банк Росси увеличит продажи валюты",
+          "title": "Разумное потребление: не покупать то, что дорожает",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1393797.php",
+          "link": "https://smart-lab.ru/blog/1394031.php",
           "pubDate": ""
         },
         {
-          "title": "ИИ – это гениальный конвейер гипотез с автокоррекцией. Мир на пороге невиданной никогда ранее технологической революции.",
+          "title": "О сколько нам прогнозов чудных готовят брокерские аналитики (ошиблись в 25 раз)",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1393486.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Глобальный инвестор: Узбекистан. Начало (#3). Часть 4",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393634.php",
+          "link": "https://smart-lab.ru/blog/1394034.php",
           "pubDate": ""
         },
         {
@@ -1064,7 +1052,7 @@
           "pubDate": ""
         }
       ],
-      "count": 75,
+      "count": 73,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

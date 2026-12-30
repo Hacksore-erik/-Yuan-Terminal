@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T22:51:25.325180+00:00",
+  "updatedAt": "2026-12-30T03:17:08.861628+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -932,15 +932,15 @@
           "pubDate": ""
         },
         {
-          "title": "Меня засосала опасная трясина",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393822.php",
-          "pubDate": ""
-        },
-        {
           "title": "Реальные \"Миллиарды\" - как Стив Коэн обыграл прокуратуру",
           "description": "",
           "link": "https://smart-lab.ru/blog/1393933.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Меня засосала опасная трясина",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1393822.php",
           "pubDate": ""
         },
         {
@@ -980,27 +980,21 @@
           "pubDate": ""
         },
         {
-          "title": "Азия. Вторник.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1393505.php",
-          "pubDate": ""
-        },
-        {
           "title": "ВТБ - полная шлачина! Итоги 2026 года: самый худший год за всё время",
           "description": "",
           "link": "https://smart-lab.ru/blog/1393958.php",
           "pubDate": ""
         },
         {
-          "title": "Проверил все свои прогнозы в Mozgovik Research в 2026 году - польза точно была!",
-          "description": "",
-          "link": "https://smart-lab.ru/company/mozgovik/blog/1393691.php",
-          "pubDate": ""
-        },
-        {
           "title": "💼Возвращение спустя два года! Снова покупаю любимую компанию.",
           "description": "",
           "link": "https://smart-lab.ru/company/mozgovik/blog/1393782.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Проверил все свои прогнозы в Mozgovik Research в 2026 году - польза точно была!",
+          "description": "",
+          "link": "https://smart-lab.ru/company/mozgovik/blog/1393691.php",
           "pubDate": ""
         },
         {
@@ -1016,15 +1010,21 @@
           "pubDate": ""
         },
         {
+          "title": "Барыга-спекулянт - это профессия. Инвестор - тот кто не хочет работать",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394003.php",
+          "pubDate": ""
+        },
+        {
           "title": "Все овощи одинаково бесполезны",
           "description": "",
           "link": "https://smart-lab.ru/blog/1393838.php",
           "pubDate": ""
         },
         {
-          "title": "Барыга-спекулянт - это профессия. Инвестор - тот кто не хочет работать",
+          "title": "Магнит продает недвижимость своему мажоритарию. Зачем?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394003.php",
+          "link": "https://smart-lab.ru/blog/1393987.php",
           "pubDate": ""
         },
         {
@@ -1040,9 +1040,39 @@
           "pubDate": ""
         },
         {
+          "title": "Что можно купить по цене Lada Largus",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394039.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Магнит продаст недвижимость (потом её аренда) и Магнит Альянс?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394044.php",
+          "pubDate": ""
+        },
+        {
           "title": "О сколько нам прогнозов чудных готовят брокерские аналитики (ошиблись в 25 раз)",
           "description": "",
           "link": "https://smart-lab.ru/blog/1394034.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Самолёт 441 461 815 771,54р. Чё то многовато?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394042.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Про импичмент Трампа и замену",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394049.php",
+          "pubDate": ""
+        },
+        {
+          "title": "США ударили по Кубе. Я проверил 23 военных шока с 1973 года: через месяц Nasdaq был выше в 19 случаях, но нефтяные шоки били месяцами",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394050.php",
           "pubDate": ""
         },
         {
@@ -1052,7 +1082,7 @@
           "pubDate": ""
         }
       ],
-      "count": 73,
+      "count": 78,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

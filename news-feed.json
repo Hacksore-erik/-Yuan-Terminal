@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T23:55:54.421865+00:00",
+  "updatedAt": "2026-12-31T05:37:09.014179+00:00",
   "sources": {
     "finam": {
       "ok": true,
@@ -932,12 +932,6 @@
           "pubDate": ""
         },
         {
-          "title": "Текущая ситуация на бирже (предновогодняя)",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394150.php",
-          "pubDate": ""
-        },
-        {
           "title": "Сколько принесли разные облигации и ОФЗ в 2026 году",
           "description": "",
           "link": "https://smart-lab.ru/company/alfa_investments/blog/1394451.php",
@@ -950,9 +944,21 @@
           "pubDate": ""
         },
         {
-          "title": "ИИ за минуту вычислил, что покупателем доли Фролова в Астре стал Борис Нуралиев (1С)",
+          "title": "Большой сырьевой передел: зачем Трампу кубинский кобальт и как Вашингтон выдавливает Китай с рынков металлов",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394291.php",
+          "link": "https://smart-lab.ru/blog/1394561.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Текущая ситуация на бирже (предновогодняя)",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394150.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Инфоцыгане и прочие селфисъёмщики терпят крах",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394325.php",
           "pubDate": ""
         },
         {
@@ -974,18 +980,6 @@
           "pubDate": ""
         },
         {
-          "title": "Акции ПАО ГК Самолет снова идут на взлет: Подписание соглашений о санации с четырьмя российскими банками и другие причины роста курса SMLT",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394387.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Инфоцыгане и прочие селфисъёмщики терпят крах",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394325.php",
-          "pubDate": ""
-        },
-        {
           "title": "С наступающим Новым годом!🔥 Акции и инвестиции",
           "description": "",
           "link": "https://smart-lab.ru/blog/1394485.php",
@@ -995,12 +989,6 @@
           "title": "2026. алго. итоги. +128%",
           "description": "",
           "link": "https://smart-lab.ru/blog/1394274.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как инфоцыган - \"патриот\" Евгений Черных ездил в Турцию получать ВНЖ.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394219.php",
           "pubDate": ""
         },
         {
@@ -1016,9 +1004,21 @@
           "pubDate": ""
         },
         {
+          "title": "Как инфоцыган - \"патриот\" Евгений Черных ездил в Турцию получать ВНЖ.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394219.php",
+          "pubDate": ""
+        },
+        {
           "title": "ЗаяЦЪ поздравляет жителей Смартлаба с Новым Годом и подводит итоги года!)....",
           "description": "",
           "link": "https://smart-lab.ru/blog/1394519.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Торги в праздники.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394524.php",
           "pubDate": ""
         },
         {
@@ -1034,9 +1034,27 @@
           "pubDate": ""
         },
         {
+          "title": "Азия. Четверг.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394596.php",
+          "pubDate": ""
+        },
+        {
+          "title": "🎄 Дивиденды января. Ну вот, опять богатеть",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394599.php",
+          "pubDate": ""
+        },
+        {
           "title": "Нефть лонг? Который живёт на крыше: Решение будет принято завтра на совещании в Вашингтоне.",
           "description": "",
           "link": "https://smart-lab.ru/blog/1394589.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Результат за год",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394595.php",
           "pubDate": ""
         },
         {
@@ -1052,13 +1070,25 @@
           "pubDate": ""
         },
         {
+          "title": "Золото вытесняет доллар из резервов: доля металла в ЗВР мира достигла максимума за 30 лет",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394586.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Две нейросети ошиблись в прибыли «Лукойла» на два триллиона. Как спрашивать, чтобы не сочиняли",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394587.php",
+          "pubDate": ""
+        },
+        {
           "title": "Торговые сигналы",
           "description": "",
           "link": "https://smart-lab.ru/blog/tradesignals/",
           "pubDate": ""
         }
       ],
-      "count": 74,
+      "count": 79,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

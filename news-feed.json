@@ -1,9 +1,21 @@
 {
-  "updatedAt": "2026-12-31T13:29:54.335826+00:00",
+  "updatedAt": "2026-12-31T20:41:22.824870+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "На \"СПб Бирже\" преобладают покупки",
+          "description": "Лидируют бумаги ВТБ, «Полюса», «Т-Технологий»...<a href=\"https://www.finam.ru/publications/item/na-spb-birzhe-preobladayut-pokupki-20261231-2050/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/na-spb-birzhe-preobladayut-pokupki-20261231-2050/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-31T17:50:57+00:00"
+        },
+        {
+          "title": "Путин разрешил \"Газпрому\" сделки с акциями подконтрольных компаний",
+          "description": "С 2022 года совершить такие сделки можно только со специального разрешения президента РФ...<a href=\"https://www.finam.ru/publications/item/putin-razreshil-gazpromu-sdelki-s-aktsiyami-podkontrolnykh-kompaniy-20261231-1928/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/putin-razreshil-gazpromu-sdelki-s-aktsiyami-podkontrolnykh-kompaniy-20261231-1928/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2026-12-31T16:28:38+00:00"
+        },
         {
           "title": "Акции в начале торгов на \"СПб Бирже\" преимущественно растут",
           "description": "Торги на Мосбирже сегодня не проводятся из-за праздников...<a href=\"https://www.finam.ru/publications/item/aktsii-v-nachale-torgov-na-spb-birzhe-preimushchestvenno-rastut-20261231-1121/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -591,18 +603,6 @@
           "description": "С 1 апреля 2027 года она составит 0,8% от суммы...<a href=\"https://www.finam.ru/publications/item/tsb-ustanovil-komissiyu-dlya-bankov-pri-popolnenii-scheta-nalichnymi-cherez-storonniy-bankomat-20261228-1432/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/tsb-ustanovil-komissiyu-dlya-bankov-pri-popolnenii-scheta-nalichnymi-cherez-storonniy-bankomat-20261228-1432/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-28T11:29:58+00:00"
-        },
-        {
-          "title": "Мосбиржа проводит дискретный аукцион по дешевеющим акциям «Фикс Прайса»",
-          "description": "Окончание ДА и и возобновление торгов запланировано на 14:14 мск...<a href=\"https://www.finam.ru/publications/item/mosbirzha-provodit-diskretnyy-auktsion-po-desheveyushchim-aktsiyam-fiks-praysa-20261228-1405/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/mosbirzha-provodit-diskretnyy-auktsion-po-desheveyushchim-aktsiyam-fiks-praysa-20261228-1405/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-28T11:05:11+00:00"
-        },
-        {
-          "title": "Новые серийные самолеты МС-21 и «Суперджет» впервые поднялись в воздух",
-          "description": "Оба самолета полностью оснащены российскими системами и агрегатами...<a href=\"https://www.finam.ru/publications/item/novye-seriynye-samolety-ms-21-i-superdzhet-vpervye-podnyalis-v-vozdukh-20261228-1350/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/novye-seriynye-samolety-ms-21-i-superdzhet-vpervye-podnyalis-v-vozdukh-20261228-1350/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-28T10:43:39+00:00"
         }
       ],
       "count": 100,
@@ -920,51 +920,21 @@
           "pubDate": ""
         },
         {
-          "title": "Исповедь лудомана",
+          "title": "Фьючерс на корпоративные облигации: что нужно знать до первой сделки",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394503.php",
+          "link": "https://smart-lab.ru/blog/1394707.php",
           "pubDate": ""
         },
         {
-          "title": "Лучшие российские активы 2026 года",
+          "title": "Совет по повышению капитализации фондового рынка провёл первое заседание",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394448.php",
+          "link": "https://smart-lab.ru/blog/1394566.php",
           "pubDate": ""
         },
         {
-          "title": "Сколько принесли разные облигации и ОФЗ в 2026 году",
+          "title": "Письмо Деду Морозу",
           "description": "",
-          "link": "https://smart-lab.ru/company/alfa_investments/blog/1394451.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Большой сырьевой передел: зачем Трампу кубинский кобальт и как Вашингтон выдавливает Китай с рынков металлов",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394561.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Сравнил комиссии 35 российских брокеров и собрал 3 млн отзывов: сколько реально стоит сделка на 100 000 ₽ и 1 000 000 ₽ в 2027 году",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394552.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Торги в праздники.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394524.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Шел девятнадцатый год торговли...",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394518.php",
-          "pubDate": ""
-        },
-        {
-          "title": "📉 Итоги 2026 года – Падало вообще всё",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394556.php",
+          "link": "https://smart-lab.ru/blog/1394682.php",
           "pubDate": ""
         },
         {
@@ -980,27 +950,15 @@
           "pubDate": ""
         },
         {
-          "title": "Азия. Четверг.",
+          "title": "Итоги 2026 года. Призрак Шадрина",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394596.php",
+          "link": "https://smart-lab.ru/blog/1394750.php",
           "pubDate": ""
         },
         {
-          "title": "С наступающим Новым годом!🔥 Акции и инвестиции",
+          "title": "BTC/USD +7,4%: Биткоин провожает 2026 год в плюсе",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394485.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Индекс Мосбиржи впервые в истории падает три года подряд",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394544.php",
-          "pubDate": ""
-        },
-        {
-          "title": "ЗаяЦЪ поздравляет жителей Смартлаба с Новым Годом и подводит итоги года!)....",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394519.php",
+          "link": "https://smart-lab.ru/blog/1394643.php",
           "pubDate": ""
         },
         {
@@ -1010,21 +968,69 @@
           "pubDate": ""
         },
         {
+          "title": "На что завтра будут тратить деньги?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394662.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Нефть Brent +4,5%: Трамп готов снова атаковать Иран",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394625.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Поздравляю смартлаб с наступающим 2027 годом!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394752.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Азия. Четверг.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394596.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Поздравляю Вас с наступающим Новым годом!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394723.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Итоги года - инвестиции в убыток, как я потерял/потратил деньги в 2026 году!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394651.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Заседание продолжается, господа присяжные заседатели! Некролог отца. С наступающим 2027 новым годом!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394620.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Валютная интрига 2026 разрешилась. Какие дивиденды ждем по префам Сургутнефтегаза?",
+          "description": "",
+          "link": "https://smart-lab.ru/company/mozgovik/blog/1394727.php",
+          "pubDate": ""
+        },
+        {
+          "title": "🎄 Дивиденды января. Ну вот, опять богатеть",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394599.php",
+          "pubDate": ""
+        },
+        {
           "title": "Зачем 31 декабря показывают фильмы СССР?",
           "description": "",
           "link": "https://smart-lab.ru/blog/1394670.php",
           "pubDate": ""
         },
         {
-          "title": "Заседание продолжается, господа присяжные заседатели! С наступающим 2027 новым годом!",
+          "title": "Вышла на 148 000 ₽ пассивного дохода в месяц к 34 годам. Но так ли он пассивен?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394620.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Не получится продать Жигуль в США?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394693.php",
+          "link": "https://smart-lab.ru/blog/1394719.php",
           "pubDate": ""
         },
         {
@@ -1034,27 +1040,15 @@
           "pubDate": ""
         },
         {
-          "title": "Итоги года на сегодня....",
+          "title": "Началось 48-часовое новогоднее перемирие между Россией и Украиной. Режим прекращения огня должен действовать с 00:01 31 декабря до 00:01 2 января",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394581.php",
+          "link": "https://smart-lab.ru/blog/news/1394578.php",
           "pubDate": ""
         },
         {
-          "title": "Однушка в Москве за 14 млн или вклад: что выходит в месяц и на сколько квартира должна дорожать за год",
+          "title": "Не получится продать Жигуль в США?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394658.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Итоги года на срочном рынке ❤️",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394657.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Я уже синячю . Вышел в кеш .",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394605.php",
+          "link": "https://smart-lab.ru/blog/1394693.php",
           "pubDate": ""
         },
         {
@@ -1064,7 +1058,7 @@
           "pubDate": ""
         }
       ],
-      "count": 75,
+      "count": 74,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

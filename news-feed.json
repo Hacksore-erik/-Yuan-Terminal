@@ -1,9 +1,21 @@
 {
-  "updatedAt": "2027-01-01T08:55:52.881662+00:00",
+  "updatedAt": "2027-01-01T17:13:50.914230+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Путин разрешил сделки с пакетами акций двух \"дочек\" \"Россетей\" у фонда Prosperity Capital",
+          "description": "Речь об акциях \"Россети Центр\" и \"Россети Центр и Приволжье\"...<a href=\"https://www.finam.ru/publications/item/putin-razreshil-sdelki-s-paketami-aktsiy-dvukh-dochek-rossetey-u-fonda-prosperity-capital-20270101-1941/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/putin-razreshil-sdelki-s-paketami-aktsiy-dvukh-dochek-rossetey-u-fonda-prosperity-capital-20270101-1941/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2027-01-01T16:41:48+00:00"
+        },
+        {
+          "title": "\"НОВАТЭК\" с января начнет поставки СПГ в Турцию",
+          "description": "Объем отгрузок планируется небольшим, однако есть перспективы роста...<a href=\"https://www.finam.ru/publications/item/novatek-s-yanvarya-nachnet-postavki-spg-v-turtsiyu-20270101-1233/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/novatek-s-yanvarya-nachnet-postavki-spg-v-turtsiyu-20270101-1233/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2027-01-01T09:33:51+00:00"
+        },
         {
           "title": "На первых торгах года на \"СПБ Бирже\" нет единой динамики",
           "description": "Торги на Мосбирже сегодня не проводятся по случаю празднования Нового года...<a href=\"https://www.finam.ru/publications/item/na-pervykh-torgakh-goda-na-spb-birzhe-net-edinoy-dinamiki-20270101-1101/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -591,18 +603,6 @@
           "description": "Удешевление нефти в 2027 сократит экспортную выручку и нефтегазовые доходы российского бюджета...<a href=\"https://www.finam.ru/publications/item/sber-ozhidaet-chto-tsena-nefti-urals-dlya-rascheta-nalogov-v-2027-godu-snizitsya-do-565-20261228-1556/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/sber-ozhidaet-chto-tsena-nefti-urals-dlya-rascheta-nalogov-v-2027-godu-snizitsya-do-565-20261228-1556/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-28T12:56:35+00:00"
-        },
-        {
-          "title": "«Транснефть» подала иск, затребовав у «Славнефти» почти 2,3 млрд рублей",
-          "description": "Основания исковых требований пока не приводятся...<a href=\"https://www.finam.ru/publications/item/transneft-podala-isk-zatrebovav-u-slavnefti-pochti-23-mlrd-rubley-20261228-1445/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/transneft-podala-isk-zatrebovav-u-slavnefti-pochti-23-mlrd-rubley-20261228-1445/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-28T11:45:33+00:00"
-        },
-        {
-          "title": "Акционеры \"Татнефти\" одобрили дивиденды за 9 месяцев",
-          "description": "Дата закрытия реестра для получения выплат - 10 января...<a href=\"https://www.finam.ru/publications/item/aktsionery-tatnefti-odobrili-dividendy-za-9-mesyatsev-20261228-1436/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/aktsionery-tatnefti-odobrili-dividendy-za-9-mesyatsev-20261228-1436/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-28T11:33:38+00:00"
         }
       ],
       "count": 100,
@@ -1065,9 +1065,9 @@
         }
       ],
       "count": 75,
-      "endpoint": "https://smart-lab.ru/news/",
-      "stale": false,
-      "error": ""
+      "stale": true,
+      "error": "https://smart-lab.ru/mobile/allnews/ → HTML fallback: не найдены ссылки на публикации | https://smart-lab.ru/mobile/news/ → <urlopen error timed out> | https://smart-lab.ru/allnews/rss/ → <urlopen error timed out> | https://smart-lab.ru/news/ → <urlopen error timed out> | https://smart-lab.ru/allnews/ → <urlopen error timed out> | https://smart-lab.ru/news/rss/ → <urlopen error timed out>",
+      "endpoint": "https://smart-lab.ru/news/"
     }
   }
 }

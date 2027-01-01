@@ -1,11 +1,17 @@
 {
-  "updatedAt": "2027-01-01T01:41:13.423972+00:00",
+  "updatedAt": "2027-01-01T08:55:52.881662+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
         {
-          "title": "На \"СПб Бирже\" преобладают покупки",
+          "title": "На первых торгах года на \"СПБ Бирже\" нет единой динамики",
+          "description": "Торги на Мосбирже сегодня не проводятся по случаю празднования Нового года...<a href=\"https://www.finam.ru/publications/item/na-pervykh-torgakh-goda-na-spb-birzhe-net-edinoy-dinamiki-20270101-1101/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/na-pervykh-torgakh-goda-na-spb-birzhe-net-edinoy-dinamiki-20270101-1101/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2027-01-01T08:01:10+00:00"
+        },
+        {
+          "title": "На \"СПБ Бирже\" преобладают покупки",
           "description": "Лидируют бумаги ВТБ, «Полюса», «Т-Технологий»...<a href=\"https://www.finam.ru/publications/item/na-spb-birzhe-preobladayut-pokupki-20261231-2050/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/na-spb-birzhe-preobladayut-pokupki-20261231-2050/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-31T17:50:57+00:00"
@@ -597,12 +603,6 @@
           "description": "Дата закрытия реестра для получения выплат - 10 января...<a href=\"https://www.finam.ru/publications/item/aktsionery-tatnefti-odobrili-dividendy-za-9-mesyatsev-20261228-1436/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/aktsionery-tatnefti-odobrili-dividendy-za-9-mesyatsev-20261228-1436/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-28T11:33:38+00:00"
-        },
-        {
-          "title": "ЦБ установил комиссию для банков при пополнении счета наличными через сторонний банкомат",
-          "description": "С 1 апреля 2027 года она составит 0,8% от суммы...<a href=\"https://www.finam.ru/publications/item/tsb-ustanovil-komissiyu-dlya-bankov-pri-popolnenii-scheta-nalichnymi-cherez-storonniy-bankomat-20261228-1432/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/tsb-ustanovil-komissiyu-dlya-bankov-pri-popolnenii-scheta-nalichnymi-cherez-storonniy-bankomat-20261228-1432/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-28T11:29:58+00:00"
         }
       ],
       "count": 100,
@@ -920,21 +920,9 @@
           "pubDate": ""
         },
         {
-          "title": "Письмо Деду Морозу",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394682.php",
-          "pubDate": ""
-        },
-        {
           "title": "Итоги 2026 года. Призрак Шадрина",
           "description": "",
           "link": "https://smart-lab.ru/blog/1394750.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Фьючерс на корпоративные облигации: что нужно знать до первой сделки",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394707.php",
           "pubDate": ""
         },
         {
@@ -944,39 +932,15 @@
           "pubDate": ""
         },
         {
-          "title": "На что завтра будут тратить деньги?",
+          "title": "Фьючерс на корпоративные облигации: что нужно знать до первой сделки",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394662.php",
+          "link": "https://smart-lab.ru/blog/1394707.php",
           "pubDate": ""
         },
         {
-          "title": "Итоги года: депрессия полная, но перспективы светлые. Почему?",
+          "title": "Письмо Деду Морозу",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394601.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Выходной пост про деньги. «Настоящий мужчина» не позволит женщине самостоятельно оплатить счет в ресторане.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394702.php",
-          "pubDate": ""
-        },
-        {
-          "title": "XPT/USD +5%: Платина объявила старт предновогоднего ралли",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394666.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Нефть Brent +4,5%: Трамп готов снова атаковать Иран",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394625.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Итоги года - инвестиции в убыток, как я потерял/потратил деньги в 2026 году!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394651.php",
+          "link": "https://smart-lab.ru/blog/1394682.php",
           "pubDate": ""
         },
         {
@@ -986,9 +950,33 @@
           "pubDate": ""
         },
         {
-          "title": "Азия. Четверг.",
+          "title": "Итоги года - инвестиции в убыток, как я потерял/потратил деньги в 2026 году!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394596.php",
+          "link": "https://smart-lab.ru/blog/1394651.php",
+          "pubDate": ""
+        },
+        {
+          "title": "На что завтра будут тратить деньги?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394662.php",
+          "pubDate": ""
+        },
+        {
+          "title": "XPT/USD +5%: Платина объявила старт предновогоднего ралли",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394666.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Выходной пост про деньги. «Настоящий мужчина» не позволит женщине самостоятельно оплатить счет в ресторане.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394702.php",
+          "pubDate": ""
+        },
+        {
+          "title": "С Наступающим Новым годом, Друзья!!! Желаем Вам увидеть индекс Мосбиржи по 7000 пунктов в 2027-м, получить дивиденды от Газпрома из прибыли 2022-2026 гг. и продать акции ВТБ по 1360 рублей за штуку",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/news/1394687.php",
           "pubDate": ""
         },
         {
@@ -998,9 +986,9 @@
           "pubDate": ""
         },
         {
-          "title": "Заседание продолжается, господа присяжные заседатели! Некролог отца. С наступающим 2027 новым годом!",
+          "title": "С праздником дорогие друзья!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394620.php",
+          "link": "https://smart-lab.ru/blog/1394776.php",
           "pubDate": ""
         },
         {
@@ -1010,51 +998,33 @@
           "pubDate": ""
         },
         {
-          "title": "С Новым Годом ! Пожелания !",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394770.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Новый рекорд 2027ого! Почти!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394796.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Больших успехов в 2027",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394795.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Да нахуй Все пошли",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394801.php",
-          "pubDate": ""
-        },
-        {
           "title": "С НОВЫМ 2027 ГОДОМ!",
           "description": "",
           "link": "https://smart-lab.ru/blog/1394394.php",
           "pubDate": ""
         },
         {
-          "title": "Новогодний пост!",
+          "title": "С Новым Годом ! Пожелания !",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394790.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Здрасти! Все могут подумать что я сплю.... Но я же не сплю!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394800.php",
+          "link": "https://smart-lab.ru/blog/1394770.php",
           "pubDate": ""
         },
         {
           "title": "Патскажите! Шо делать?\"",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394803.php",
+          "link": "https://smart-lab.ru/blog/offtop/1394803.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Сон в новогоднюю ночь.... (Судьба компании Самолёт?!!!).....",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394809.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Золото. Первый прогноз. Недельное",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394804.php",
           "pubDate": ""
         },
         {
@@ -1064,13 +1034,37 @@
           "pubDate": ""
         },
         {
+          "title": "💼 Итоги 66 месяцев инвестиций — сильнее отдалился от 10 млн. Портфель 9,816 млн рублей. Отрицательная",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394807.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Читатель предложил судить ИИ двумя мерами — точностью и рублями. Итог 2026: у Claude 65% верных решений, у GPT 49%, но в рублях впереди GPT. Обезьяна угадала 57% — и последняя по деньгам",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394811.php",
+          "pubDate": ""
+        },
+        {
+          "title": "⚡ОАЭ и Саудиты при поддержке США в новогоднюю ночь атаковали Иран",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394815.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Здрасти! Все могут подумать что я сплю.... Но я же не сплю!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/offtop/1394800.php",
+          "pubDate": ""
+        },
+        {
           "title": "Торговые сигналы",
           "description": "",
           "link": "https://smart-lab.ru/blog/tradesignals/",
           "pubDate": ""
         }
       ],
-      "count": 76,
+      "count": 75,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""

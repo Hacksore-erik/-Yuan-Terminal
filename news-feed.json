@@ -1,9 +1,15 @@
 {
-  "updatedAt": "2027-01-01T17:13:50.914230+00:00",
+  "updatedAt": "2027-01-01T22:46:40.866343+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "На «СПб Бирже» 1 января покупали «НОВАТЭК» и «Сбер», продавали ВТБ",
+          "description": "В целом котировки российских бумаг демонстрируют смешанную динамику...<a href=\"https://www.finam.ru/publications/item/na-spb-birzhe-1-yanvarya-pokupali-novatek-i-sber-prodavali-vtb-20270101-2009/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/na-spb-birzhe-1-yanvarya-pokupali-novatek-i-sber-prodavali-vtb-20270101-2009/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2027-01-01T17:09:06+00:00"
+        },
         {
           "title": "Путин разрешил сделки с пакетами акций двух \"дочек\" \"Россетей\" у фонда Prosperity Capital",
           "description": "Речь об акциях \"Россети Центр\" и \"Россети Центр и Приволжье\"...<a href=\"https://www.finam.ru/publications/item/putin-razreshil-sdelki-s-paketami-aktsiy-dvukh-dochek-rossetey-u-fonda-prosperity-capital-20270101-1941/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -597,12 +603,6 @@
           "description": "Эти вопросы совет директоров обсудит 29 декабря...<a href=\"https://www.finam.ru/publications/item/aktsii-evraza-rastut-pochti-na-20-na-planakh-delistinga-i-vykupa-20261228-1559/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/aktsii-evraza-rastut-pochti-na-20-na-planakh-delistinga-i-vykupa-20261228-1559/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-28T12:52:51+00:00"
-        },
-        {
-          "title": "«Сбер» ожидает, что цена нефти Urals для расчета налогов в 2027 году снизится до $56,5",
-          "description": "Удешевление нефти в 2027 сократит экспортную выручку и нефтегазовые доходы российского бюджета...<a href=\"https://www.finam.ru/publications/item/sber-ozhidaet-chto-tsena-nefti-urals-dlya-rascheta-nalogov-v-2027-godu-snizitsya-do-565-20261228-1556/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/sber-ozhidaet-chto-tsena-nefti-urals-dlya-rascheta-nalogov-v-2027-godu-snizitsya-do-565-20261228-1556/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-28T12:56:35+00:00"
         }
       ],
       "count": 100,
@@ -920,123 +920,45 @@
           "pubDate": ""
         },
         {
-          "title": "Итоги 2026 года. Призрак Шадрина",
+          "title": "Записки мыслей на 2027 год",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394750.php",
+          "link": "https://smart-lab.ru/blog/1394863.php",
           "pubDate": ""
         },
         {
-          "title": "Мой Рюкзак #70: Оказалось, что тяжелым был этот год, а не прошлый",
+          "title": "Чем умнее ИИ, тем меньше у человека стимулов развивать собственный интеллект😢 Я много читал по",
           "description": "",
-          "link": "https://smart-lab.ru/company/mozgovik/blog/1394768.php",
+          "link": "https://smart-lab.ru/blog/1394850.php",
           "pubDate": ""
         },
         {
-          "title": "Фьючерс на корпоративные облигации: что нужно знать до первой сделки",
+          "title": "Как реагировать на посты о пузыре в недвижимости РФ",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394707.php",
+          "link": "https://smart-lab.ru/blog/1394874.php",
           "pubDate": ""
         },
         {
-          "title": "Письмо Деду Морозу",
+          "title": "Получаю 148 000 ₽ от аренды двух квартир в Москве. Сколько остаётся чистыми?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394682.php",
+          "link": "https://smart-lab.ru/blog/1394827.php",
           "pubDate": ""
         },
         {
-          "title": "Поздравляю смартлаб с наступающим 2027 годом!",
+          "title": "Мой прогноз на 2026 год сбылся! Читаем прогноз на 2027!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394752.php",
+          "link": "https://smart-lab.ru/blog/1394847.php",
           "pubDate": ""
         },
         {
-          "title": "Итоги года - инвестиции в убыток, как я потерял/потратил деньги в 2026 году!",
+          "title": "Кино на уикенд!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394651.php",
+          "link": "https://smart-lab.ru/blog/1394862.php",
           "pubDate": ""
         },
         {
-          "title": "На что завтра будут тратить деньги?",
+          "title": "Мои итоги года и декабря",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394662.php",
-          "pubDate": ""
-        },
-        {
-          "title": "XPT/USD +5%: Платина объявила старт предновогоднего ралли",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394666.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Выходной пост про деньги. «Настоящий мужчина» не позволит женщине самостоятельно оплатить счет в ресторане.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394702.php",
-          "pubDate": ""
-        },
-        {
-          "title": "С Наступающим Новым годом, Друзья!!! Желаем Вам увидеть индекс Мосбиржи по 7000 пунктов в 2027-м, получить дивиденды от Газпрома из прибыли 2022-2026 гг. и продать акции ВТБ по 1360 рублей за штуку",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/news/1394687.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Поздравляю Вас с наступающим Новым годом!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394723.php",
-          "pubDate": ""
-        },
-        {
-          "title": "С праздником дорогие друзья!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394776.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Валютная интрига 2026 разрешилась. Какие дивиденды ждем по префам Сургутнефтегаза?",
-          "description": "",
-          "link": "https://smart-lab.ru/company/mozgovik/blog/1394727.php",
-          "pubDate": ""
-        },
-        {
-          "title": "С НОВЫМ 2027 ГОДОМ!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394394.php",
-          "pubDate": ""
-        },
-        {
-          "title": "С Новым Годом ! Пожелания !",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394770.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Патскажите! Шо делать?\"",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/offtop/1394803.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Сон в новогоднюю ночь.... (Судьба компании Самолёт?!!!).....",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394809.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Золото. Первый прогноз. Недельное",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394804.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Газпрому разрешили",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394787.php",
-          "pubDate": ""
-        },
-        {
-          "title": "💼 Итоги 66 месяцев инвестиций — сильнее отдалился от 10 млн. Портфель 9,816 млн рублей. Отрицательная",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394807.php",
+          "link": "https://smart-lab.ru/blog/1394902.php",
           "pubDate": ""
         },
         {
@@ -1046,15 +968,87 @@
           "pubDate": ""
         },
         {
-          "title": "⚡ОАЭ и Саудиты при поддержке США в новогоднюю ночь атаковали Иран",
+          "title": "Сколько денег нужно, чтобы жить на дивиденды: расчёт и таблица",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394815.php",
+          "link": "https://smart-lab.ru/blog/1394820.php",
           "pubDate": ""
         },
         {
-          "title": "Здрасти! Все могут подумать что я сплю.... Но я же не сплю!",
+          "title": "Живем, славяне!🤣🤣🤣",
           "description": "",
-          "link": "https://smart-lab.ru/blog/offtop/1394800.php",
+          "link": "https://smart-lab.ru/blog/1394838.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Итоги алготрейдинга за 2026 г.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394821.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Что подорожало с Нового Года",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394837.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Пару фактов про дом семьи Макалистеров (Один Дома)",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394890.php",
+          "pubDate": ""
+        },
+        {
+          "title": "МОИ итоги 2026 года",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394871.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Зодиакальный гороскоп на год Огненной Козы",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394856.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Пузырь недвижимости в России начал лопаться",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394861.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Начало эпохи электрокаров?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394899.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Новые налоги на олигархов и их известные компании - уже скоро....",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394907.php",
+          "pubDate": ""
+        },
+        {
+          "title": "🎄 Ёлочка 2027 Академа Томска - мне нравится! Артхаус, который мы заслужили.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394904.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Мэттью Макконахи назвали возможным кандидатом в президенты США",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394906.php",
+          "pubDate": ""
+        },
+        {
+          "title": "⚡Иран должен быть наказан - Трамп",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394905.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Обновление Quant-Terminal (замена Trading View) -- Новый раздел Облигации и новые функции ИИ",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394909.php",
           "pubDate": ""
         },
         {
@@ -1064,10 +1058,10 @@
           "pubDate": ""
         }
       ],
-      "count": 75,
-      "stale": true,
-      "error": "https://smart-lab.ru/mobile/allnews/ → HTML fallback: не найдены ссылки на публикации | https://smart-lab.ru/mobile/news/ → <urlopen error timed out> | https://smart-lab.ru/allnews/rss/ → <urlopen error timed out> | https://smart-lab.ru/news/ → <urlopen error timed out> | https://smart-lab.ru/allnews/ → <urlopen error timed out> | https://smart-lab.ru/news/rss/ → <urlopen error timed out>",
-      "endpoint": "https://smart-lab.ru/news/"
+      "count": 74,
+      "endpoint": "https://smart-lab.ru/news/",
+      "stale": false,
+      "error": ""
     }
   }
 }

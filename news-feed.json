@@ -1,9 +1,39 @@
 {
-  "updatedAt": "2027-01-02T03:09:14.229932+00:00",
+  "updatedAt": "2027-01-02T10:26:25.660916+00:00",
   "sources": {
     "finam": {
       "ok": true,
       "items": [
+        {
+          "title": "Вылеты из аэропортов России в Иран, Ирак и Израиль запрещены",
+          "description": "Введены частичные ограничения на использование воздушного пространства Катара и ОАЭ...<a href=\"https://www.finam.ru/publications/item/vylety-iz-aeroportov-rossii-v-iran-irak-i-izrail-zapreshcheny-20270102-1212/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/vylety-iz-aeroportov-rossii-v-iran-irak-i-izrail-zapreshcheny-20270102-1212/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2027-01-02T09:12:36+00:00"
+        },
+        {
+          "title": "Российские авиакомпании за 11 месяцев 2026 года снизили перевозки пассажиров на 5,8%",
+          "description": "Показатель составил 95,1 млн человек...<a href=\"https://www.finam.ru/publications/item/rossiyskie-aviakompanii-za-11-mesyatsev-2026-goda-snizili-perevozki-passazhirov-na-58-20270102-1207/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rossiyskie-aviakompanii-za-11-mesyatsev-2026-goda-snizili-perevozki-passazhirov-na-58-20270102-1207/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2027-01-02T09:07:51+00:00"
+        },
+        {
+          "title": "Российские акции в субботу на «СПБ Бирже» торгуются разнонаправленно",
+          "description": "Обыкновенные акции «Сбера» растут на 0,36%, акции ВТБ снижаются на 0,48%...<a href=\"https://www.finam.ru/publications/item/rossiyskie-aktsii-v-subbotu-na-spb-birzhe-torguyutsya-raznonapravlenno-20270102-1106/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rossiyskie-aktsii-v-subbotu-na-spb-birzhe-torguyutsya-raznonapravlenno-20270102-1106/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2027-01-02T08:06:54+00:00"
+        },
+        {
+          "title": "Россия более чем на 30 лет обеспечена запасами золота",
+          "description": "Россия располагает утвержденной минерально-сырьевой базой золота в объеме 16,7 тысячи тонн...<a href=\"https://www.finam.ru/publications/item/rossiya-bolee-chem-na-30-let-obespechena-zapasami-zolota-20270102-1047/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/rossiya-bolee-chem-na-30-let-obespechena-zapasami-zolota-20270102-1047/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2027-01-02T07:47:25+00:00"
+        },
+        {
+          "title": "«Аэрофлот» корректирует расписание ряда рейсов в связи с закрытием воздушного пространства Ирана и Ирака",
+          "description": "Скорректированы маршруты полетов рейсов в/из Дубай, Абу-Даби, Мале и Сейшелы...<a href=\"https://www.finam.ru/publications/item/aeroflot-korrektiruet-raspisanie-ryada-reysov-v-svyazi-s-zakrytiem-vozdushnogo-prostranstva-irana-i-iraka-20270102-0909/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
+          "link": "https://www.finam.ru/publications/item/aeroflot-korrektiruet-raspisanie-ryada-reysov-v-svyazi-s-zakrytiem-vozdushnogo-prostranstva-irana-i-iraka-20270102-0909/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
+          "pubDate": "2027-01-02T06:09:18+00:00"
+        },
         {
           "title": "На «СПб Бирже» 1 января покупали «НОВАТЭК» и «Сбер», продавали ВТБ",
           "description": "В целом котировки российских бумаг демонстрируют смешанную динамику...<a href=\"https://www.finam.ru/publications/item/na-spb-birzhe-1-yanvarya-pokupali-novatek-i-sber-prodavali-vtb-20270101-2009/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
@@ -573,36 +603,6 @@
           "description": "Окончание дискретного аукциона и возобновление торгов ожидается в 16.55 мск...<a href=\"https://www.finam.ru/publications/item/mosbirzha-provodit-diskretnyy-auktsion-po-aktsiyam-evraza-20261228-1632/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
           "link": "https://www.finam.ru/publications/item/mosbirzha-provodit-diskretnyy-auktsion-po-aktsiyam-evraza-20261228-1632/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
           "pubDate": "2026-12-28T13:30:08+00:00"
-        },
-        {
-          "title": "«Сбер» ожидает замедления роста реальных зарплат в России до 2,3% в 2027 году",
-          "description": "В 2028-2029 годах рост составит 2,0–2,2%...<a href=\"https://www.finam.ru/publications/item/sber-ozhidaet-zamedleniya-rosta-realnykh-zarplat-v-rossii-do-23-v-2027-godu-20261228-1631/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/sber-ozhidaet-zamedleniya-rosta-realnykh-zarplat-v-rossii-do-23-v-2027-godu-20261228-1631/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-28T13:31:04+00:00"
-        },
-        {
-          "title": "По прогнозу «Сбера», рубль к концу 2027 года ослабнет до 87,6 за доллар",
-          "description": "Валюты в страну поступит меньше...<a href=\"https://www.finam.ru/publications/item/po-prognozu-sbera-rubl-k-kontsu-2027-goda-oslabnet-do-876-za-dollar-20261228-1625/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/po-prognozu-sbera-rubl-k-kontsu-2027-goda-oslabnet-do-876-za-dollar-20261228-1625/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-28T13:25:40+00:00"
-        },
-        {
-          "title": "«Сбер» ждет ускорения роста ВВП России с 0,9% в 2026 году до 1,4% в 2027-м",
-          "description": "Инвестиции в основной капитал вырастут на 0,8% в 2027 после спада на 7,4% в 2026-м...<a href=\"https://www.finam.ru/publications/item/sber-zhdet-uskoreniya-rosta-vvp-rossii-s-09-v-2026-godu-do-14-v-2027-m-20261228-1620/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/sber-zhdet-uskoreniya-rosta-vvp-rossii-s-09-v-2026-godu-do-14-v-2027-m-20261228-1620/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-28T13:20:52+00:00"
-        },
-        {
-          "title": "Российский экспорт в 2027 году сократится сильнее импорта, прогнозирует «Сбер»",
-          "description": "Профицит торгового баланса сократится с $136 млрд в 2026 году до $112 млрд в 2027-м...<a href=\"https://www.finam.ru/publications/item/rossiyskiy-eksport-v-2027-godu-sokratitsya-silnee-importa-prognoziruet-sber-20261228-1615/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/rossiyskiy-eksport-v-2027-godu-sokratitsya-silnee-importa-prognoziruet-sber-20261228-1615/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-28T13:15:20+00:00"
-        },
-        {
-          "title": "Акции \"Евраза\" растут почти на 20% на планах делистинга и выкупа",
-          "description": "Эти вопросы совет директоров обсудит 29 декабря...<a href=\"https://www.finam.ru/publications/item/aktsii-evraza-rastut-pochti-na-20-na-planakh-delistinga-i-vykupa-20261228-1559/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns\" title=\"Далее\" target=\"_blank\"/>",
-          "link": "https://www.finam.ru/publications/item/aktsii-evraza-rastut-pochti-na-20-na-planakh-delistinga-i-vykupa-20261228-1559/?utm_source=rss&utm_medium=new_compaigns&news_to_finamb=new_compaigns",
-          "pubDate": "2026-12-28T12:52:51+00:00"
         }
       ],
       "count": 100,
@@ -926,15 +926,9 @@
           "pubDate": ""
         },
         {
-          "title": "Мои итоги года и декабря",
+          "title": "🎬 10 лучших фильмов про рынки, риск, и жадность",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394902.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Получаю 148 000 ₽ от аренды двух квартир в Москве. Сколько остаётся чистыми?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394827.php",
+          "link": "https://smart-lab.ru/blog/1394959.php",
           "pubDate": ""
         },
         {
@@ -944,27 +938,21 @@
           "pubDate": ""
         },
         {
+          "title": "Мои итоги года и декабря",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394902.php",
+          "pubDate": ""
+        },
+        {
           "title": "Обновление Quant-Terminal (замена Trading View) -- Новый раздел Облигации и новые функции ИИ",
           "description": "",
           "link": "https://smart-lab.ru/blog/1394909.php",
           "pubDate": ""
         },
         {
-          "title": "Мой прогноз на 2026 год сбылся! Читаем прогноз на 2027!",
+          "title": "Начало эпохи электрокаров?",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394847.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Как реагировать на посты о пузыре в недвижимости РФ",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394874.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Кино на уикенд!",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394862.php",
+          "link": "https://smart-lab.ru/blog/copypaste/1394899.php",
           "pubDate": ""
         },
         {
@@ -974,33 +962,27 @@
           "pubDate": ""
         },
         {
-          "title": "🎄 С Новым годом, товарищи инвесторы!",
+          "title": "Как реагировать на посты о пузыре в недвижимости РФ",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394818.php",
+          "link": "https://smart-lab.ru/blog/1394874.php",
           "pubDate": ""
         },
         {
-          "title": "Итоги алготрейдинга за 2026 г.",
+          "title": "Мой прогноз на 2026 год сбылся! Читаем прогноз на 2027!",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394821.php",
+          "link": "https://smart-lab.ru/blog/1394847.php",
           "pubDate": ""
         },
         {
-          "title": "Что подорожало с Нового Года",
+          "title": "Итоги 2026. Фьючерсы",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394837.php",
+          "link": "https://smart-lab.ru/blog/1394895.php",
           "pubDate": ""
         },
         {
           "title": "Пару фактов про дом семьи Макалистеров (Один Дома)",
           "description": "",
           "link": "https://smart-lab.ru/blog/1394890.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Начало эпохи электрокаров?",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394899.php",
           "pubDate": ""
         },
         {
@@ -1016,9 +998,27 @@
           "pubDate": ""
         },
         {
-          "title": "Новые налоги на олигархов и их известные компании - уже скоро....",
+          "title": "Отчет по портфелю за декабрь. Без ралли Деда Мороза, но с рекордным доходом за все время инвестирования",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394907.php",
+          "link": "https://smart-lab.ru/blog/1394924.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Как же так получается??? Утильсбор работает??? Ешкин кот!",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394933.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Как Черных снова уделался со своим \"одобрямсом\" утильсбору.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394961.php",
+          "pubDate": ""
+        },
+        {
+          "title": "⚡Мы разбомбим терминалы после 17:00 - КСИР",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394941.php",
           "pubDate": ""
         },
         {
@@ -1028,39 +1028,9 @@
           "pubDate": ""
         },
         {
-          "title": "США снова бомбят Иран, или Плакали ваши инвестиции?",
+          "title": "Мясорубка . Или как выжить в 2027 !",
           "description": "",
-          "link": "https://smart-lab.ru/blog/1394915.php",
-          "pubDate": ""
-        },
-        {
-          "title": "🎄 Ёлочка 2027 Академа Томска - мне нравится! Артхаус, который мы заслужили.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394904.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Началось. Атака на Иран. Подробности.",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394914.php",
-          "pubDate": ""
-        },
-        {
-          "title": "Мэттью Макконахи назвали возможным кандидатом в президенты США",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394906.php",
-          "pubDate": ""
-        },
-        {
-          "title": "🔓Google официально подтвердила взлом своей облачной среды тестирования и кражу копий кода двух ИИ-моделей",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394913.php",
-          "pubDate": ""
-        },
-        {
-          "title": "⚡Иран должен быть наказан - Трамп",
-          "description": "",
-          "link": "https://smart-lab.ru/blog/1394905.php",
+          "link": "https://smart-lab.ru/blog/1394949.php",
           "pubDate": ""
         },
         {
@@ -1070,13 +1040,37 @@
           "pubDate": ""
         },
         {
+          "title": "Новые налоги на олигархов и их известные компании - уже скоро....",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394907.php",
+          "pubDate": ""
+        },
+        {
+          "title": "🎄 Ёлочка 2027 Академа Томска - мне нравится! Артхаус, который мы заслужили.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394904.php",
+          "pubDate": ""
+        },
+        {
+          "title": "США снова бомбят Иран, или Плакали ваши инвестиции?",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394915.php",
+          "pubDate": ""
+        },
+        {
+          "title": "Началось. Атака на Иран. Подробности.",
+          "description": "",
+          "link": "https://smart-lab.ru/blog/1394914.php",
+          "pubDate": ""
+        },
+        {
           "title": "Торговые сигналы",
           "description": "",
           "link": "https://smart-lab.ru/blog/tradesignals/",
           "pubDate": ""
         }
       ],
-      "count": 77,
+      "count": 76,
       "endpoint": "https://smart-lab.ru/news/",
       "stale": false,
       "error": ""
